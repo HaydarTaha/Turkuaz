@@ -17,3 +17,5 @@ jobs:
         run: swift test
       - name: Build for iOS
         run: xcodebuild build -scheme Turkuaz -destination 'generic/platform=iOS'
+      - name: Build the example
+        run: xcodebuild build -project Example/TurkuazExample.xcodeproj -scheme TurkuazExample -destination 'generic/platform=iOS Simulator'
