@@ -1,4 +1,4 @@
-/// A Turkish IBAN that passed the ISO 13616 check.
+/// A Turkish IBAN that has the central bank's layout and passed the ISO 13616 check.
 ///
 /// Printing the value shows only `masked`. Use `rawValue` or `formatted` when you need all of it.
 public struct TurkishIBAN: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible {
@@ -13,7 +13,9 @@ public struct TurkishIBAN: RawRepresentable, Hashable, Codable, Sendable, Custom
         let values = characters.compactMap { $0.ibanValue }
         // The central bank allows letters, but only in the country code and the 16 character account number.
         guard characters.count == 26, values.count == 26, characters.starts(with: "TR"),
-              values[2..<10].allSatisfy({ $0 < 10 })
+              values[2..<10].allSatisfy({ $0 < 10 }),
+              // The digit after the bank code is reserved, and the central bank sets it to zero in every IBAN.
+              values[9] == 0
         else { return nil }
         // The country code and check digits move to the end before the remainder is taken.
         let remainder = (values[4...] + values[..<4]).reduce(0) { ($0 * ($1 < 10 ? 10 : 100) + $1) % 97 }

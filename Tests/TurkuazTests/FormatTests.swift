@@ -44,6 +44,19 @@ import Testing
         }
     }
 
+    @Test func rejectsAReservedDigitOtherThanZero() {
+        // Exactly one pair of check digits matches each account, so trying them all includes the matching one.
+        func validCount(reserved: Int) -> Int {
+            (2...98).count { check in
+                TurkishIBAN("TR" + (check < 10 ? "0" : "") + "\(check)00061\(reserved)0519786457841326") != nil
+            }
+        }
+        #expect(validCount(reserved: 0) == 1)
+        for reserved in 1...9 {
+            #expect(validCount(reserved: reserved) == 0)
+        }
+    }
+
     @Test func splitsIntoParts() throws {
         let iban = try #require(TurkishIBAN(example))
         #expect(iban.bankCode == "00061")
