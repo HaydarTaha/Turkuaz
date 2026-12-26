@@ -43,6 +43,10 @@ Or add it to `Package.swift`:
 
 Turkuaz needs iOS 15, macOS 12, tvOS 15, watchOS 8 or visionOS 1, and Xcode 16. It has no dependencies.
 
+## Try it
+
+Open `Example/TurkuazExample.xcodeproj` and run it. Type into any field to see whether the value is valid and what Turkuaz reads from it.
+
 ## Personal data
 
 Printing a `TCKN` or a `TurkishIBAN` shows a masked value such as `100********`, so they don't end up in your logs by accident. Use `rawValue` when you need the whole thing. Encoding also writes the whole value.
