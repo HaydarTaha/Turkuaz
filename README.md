@@ -1,6 +1,8 @@
 # Turkuaz
 
 [![Tests](https://github.com/HaydarTaha/Turkuaz/actions/workflows/tests.yml/badge.svg)](https://github.com/HaydarTaha/Turkuaz/actions/workflows/tests.yml)
+[![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FHaydarTaha%2FTurkuaz%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/HaydarTaha/Turkuaz)
+[![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FHaydarTaha%2FTurkuaz%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/HaydarTaha/Turkuaz)
 
 Checks and formats the things people type into Turkish apps: identity numbers, tax numbers, IBANs, phone numbers and licence plates. It also gets i, ı, I and İ right.
 
