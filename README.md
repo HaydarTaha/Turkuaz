@@ -63,6 +63,15 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 - **Phone numbers** are checked against the official list of area codes. Any number starting with 5 is accepted, because new mobile ranges keep opening. Seven digit 444 numbers and short numbers such as 112 aren't covered.
 - **Licence plates** cover the six layouts in the registration regulation, from `34 A 1234` to `34 ABC 123`. Police and diplomatic plates share those layouts, so they are accepted too. Military, protocol, name and work machine plates aren't covered.
 
+## Where the rules come from
+
+- **IBANs:** the central bank's [communiqué 2008/6](https://www.resmigazete.gov.tr/eskiler/2008/10/20081010-8.htm) and its [2021 amendment](https://www.resmigazete.gov.tr/eskiler/2021/08/20210805-17.htm).
+- **Phone numbers:** the regulator's [general numbering plan](https://www.btk.gov.tr/genel-numaralandirma-plani) and [area codes](https://www.btk.gov.tr/cografi-numaralar).
+- **Licence plates:** the [vehicle registration regulation](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.24356.htm).
+- **Identity and tax numbers:** I haven't found an official text that explains their check digits, so Turkuaz uses the widely known calculations.
+
+If you spot a rule that is wrong or out of date, please open an issue.
+
 ## License
 
 MIT
