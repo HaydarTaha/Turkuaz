@@ -1,0 +1,137 @@
+import Testing
+@testable import Turkuaz
+
+@Suite struct TurkishIBANTests {
+    let example = "TR330006100519786457841326"
+
+    @Test(arguments: ["TR330006100519786457841326", "TR33 0006 1005 1978 6457 8413 26", "tr33 0006 1005 1978 6457 8413 26"])
+    func accepts(text: String) {
+        #expect(TurkishIBAN(text)?.rawValue == example)
+    }
+
+    @Test(arguments: ["", "TR", "330006100519786457841326", "DE89370400440532013000", "TR33000610051978645784132", "TR3300061005197864578413260", "TR33000610051978645784132A"])
+    func rejects(text: String) {
+        #expect(TurkishIBAN(text) == nil)
+    }
+
+    @Test func rejectsEverySingleTypo() {
+        var characters = Array(example)
+        for index in characters.indices.dropFirst(2) {
+            let original = characters[index]
+            for digit in "0123456789" where digit != original {
+                characters[index] = digit
+                #expect(TurkishIBAN(String(characters)) == nil)
+            }
+            characters[index] = original
+        }
+    }
+
+    @Test func acceptsTheCentralBankExample() {
+        #expect(TurkishIBAN("TR47 0000 1001 0000 0350 9300 01") != nil)
+    }
+
+    @Test func acceptsLettersOnlyInTheAccountNumber() {
+        #expect(TurkishIBAN("TR26000610ABCD5678901234XY")?.accountNumber == "ABCD5678901234XY")
+        #expect(TurkishIBAN("tr26 0006 10ab cd56 7890 1234 xy")?.rawValue == "TR26000610ABCD5678901234XY")
+        #expect(TurkishIBAN("TR26000610ABCD5678901234XZ") == nil)
+        #expect(TurkishIBAN("TR26000610ÇBCD5678901234XY") == nil)
+        // A letter in the bank code or the reserved digit is wrong even when the check digits match.
+        for start in ["A0061", "0006A", "00061"] {
+            let rest = start == "00061" ? "A0519786457841326" : "00519786457841326"
+            for check in 2...98 {
+                #expect(TurkishIBAN("TR" + (check < 10 ? "0" : "") + "\(check)" + start + rest) == nil)
+            }
+        }
+    }
+
+    @Test func splitsIntoParts() throws {
+        let iban = try #require(TurkishIBAN(example))
+        #expect(iban.bankCode == "00061")
+        #expect(iban.accountNumber == "0519786457841326")
+        #expect(iban.formatted == "TR33 0006 1005 1978 6457 8413 26")
+        #expect("\(iban)" == "TR33 **** 1326")
+    }
+}
+
+@Suite struct PhoneNumberTests {
+    @Test(arguments: ["5321234567", "05321234567", "0532 123 45 67", "(0532) 123-45-67", "+90 532 123 45 67", "+90 (532) 123 45 67", "905321234567", "00905321234567", " +90 532.123.45.67 "])
+    func accepts(text: String) {
+        #expect(PhoneNumber(text)?.rawValue == "5321234567")
+    }
+
+    @Test(arguments: ["", "532123456", "53212345678", "+1 532 123 4567", "+5321234567", "0 632 123 45 67", "0532 123 45 6x", "112", "0532+1234567", "0213 345 67 89", "0238 345 67 89", "0399 345 67 89", "0212 145 67 89", "0212 045 67 89", "444 0 123"])
+    func rejects(text: String) {
+        #expect(PhoneNumber(text) == nil)
+    }
+
+    @Test func formats() throws {
+        let number = try #require(PhoneNumber("5321234567"))
+        #expect(number.formatted == "0532 123 45 67")
+        #expect(number.internationalFormatted == "+90 532 123 45 67")
+        #expect(number.e164 == "+905321234567")
+    }
+
+    @Test func keepsAPrefixThatIsPartOfTheNumber() {
+        // Starts with 90 but already has 10 digits, so the 90 isn't the country code.
+        #expect(PhoneNumber("9001234567")?.rawValue == "9001234567")
+        #expect(PhoneNumber("+90 900 123 45 67")?.rawValue == "9001234567")
+    }
+
+    @Test func mobileNumbersCanStartWithZeroOrOne() {
+        #expect(PhoneNumber("0501 012 34 56")?.kind == .mobile)
+        #expect(PhoneNumber("0532 112 34 56")?.kind == .mobile)
+    }
+
+    @Test func knowsTheKind() {
+        #expect(PhoneNumber("0532 123 45 67")?.kind == .mobile)
+        #expect(PhoneNumber("0216 345 67 89")?.kind == .landline)
+        #expect(PhoneNumber("0392 345 67 89")?.kind == .landline)
+        #expect(PhoneNumber("0512 123 45 67")?.kind == .nonGeographic)
+        #expect(PhoneNumber("0850 123 45 67")?.kind == .nonGeographic)
+    }
+}
+
+@Suite struct LicensePlateTests {
+    @Test(arguments: ["34 A 1234", "34 A 12345", "34 AB 123", "34 AB 1234", "34 ABC 12", "34 ABC 123"])
+    func acceptsEveryLayout(text: String) {
+        #expect(LicensePlate(text)?.formatted == text)
+    }
+
+    @Test(arguments: ["", "34", "34 123", "34 A 123", "34 AB 12", "34 ABC 1234", "34 ABCD 12", "00 AB 123", "82 AB 123", "34 QA 123", "34 AW 123", "34 XB 123", "34 ÇA 123", "34 AB 000", "+3 AB 123", "34 AB 12A", "3A AB 123"])
+    func rejects(text: String) {
+        #expect(LicensePlate(text) == nil)
+    }
+
+    @Test(arguments: ["34ik123", "34 ık 123", "34-İK-123", "34 IK 123"])
+    func readsEveryKindOfI(text: String) {
+        #expect(LicensePlate(text)?.rawValue == "34IK123")
+    }
+
+    @Test func knowsTheProvince() {
+        #expect(LicensePlate.provinces.count == 81)
+        #expect(Set(LicensePlate.provinces).count == 81)
+        #expect(LicensePlate("01 AB 123")?.province == "Adana")
+        #expect(LicensePlate("06 AB 123")?.province == "Ankara")
+        #expect(LicensePlate("34 AB 123")?.province == "İstanbul")
+        #expect(LicensePlate("35 AB 123")?.province == "İzmir")
+        #expect(LicensePlate("81 AB 123")?.province == "Düzce")
+    }
+}
+
+@Suite struct TurkishTextTests {
+    @Test func changesCase() {
+        #expect("ışık istanbul".turkishUppercased() == "IŞIK İSTANBUL")
+        #expect("IŞIK İSTANBUL".turkishLowercased() == "ışık istanbul")
+        // The lowercase result has a plain i, not an i followed by a combining dot.
+        #expect("İ".turkishLowercased().unicodeScalars.count == 1)
+    }
+
+    @Test(arguments: ["istanbul", "Istanbul", "ISTANBUL", "İstanbul", "İSTANBUL", "ıstanbul"])
+    func searchFindsEverySpelling(text: String) {
+        #expect(text.turkishSearchKey() == "istanbul")
+    }
+
+    @Test func searchIgnoresTurkishLetters() {
+        #expect("Çağrı Öğüş".turkishSearchKey() == "cagri ogus")
+    }
+}

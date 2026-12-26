@@ -1,0 +1,78 @@
+/// A Turkish phone number with its three digit area or operator code.
+///
+/// Seven digit 444 numbers and short numbers such as 112 aren't covered.
+public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible {
+    public enum Kind: Sendable {
+        case mobile
+        case landline
+        /// Numbers that aren't tied to a place or a mobile line, such as 0850, 0800 and the 0512 paging range.
+        case nonGeographic
+    }
+
+    /// The 10 digits without a prefix, for example `5321234567`.
+    public let rawValue: String
+    public let kind: Kind
+
+    public init?(rawValue: String) {
+        var text = rawValue[...]
+        while let first = text.first, first == " " || first == "\u{A0}" { text.removeFirst() }
+        let hasPlus = text.first == "+"
+        if hasPlus { text.removeFirst() }
+
+        guard var digits = digits(in: String(text), ignoring: [" ", "\u{A0}", "-", ".", "(", ")"]) else { return nil }
+        if hasPlus {
+            guard digits.starts(with: [9, 0]) else { return nil }
+            digits.removeFirst(2)
+        } else if digits.count == 14, digits.starts(with: [0, 0, 9, 0]) {
+            digits.removeFirst(4)
+        } else if digits.count == 12, digits.starts(with: [9, 0]) {
+            digits.removeFirst(2)
+        } else if digits.count == 11, digits[0] == 0 {
+            digits.removeFirst()
+        }
+        guard digits.count == 10 else { return nil }
+
+        let code = digits[0] * 100 + digits[1] * 10 + digits[2]
+        switch digits[0] {
+        case 2, 3, 4:
+            // Inside an area, numbers start with 2 to 9. Mobile numbers have no such rule.
+            guard Self.areaCodes.contains(code), digits[3] >= 2 else { return nil }
+            kind = .landline
+        case 5:
+            // New mobile ranges keep opening, so any other 5xx code counts as mobile.
+            kind = Self.nonMobileCodes.contains(code) ? .nonGeographic : .mobile
+        case 8, 9:
+            kind = .nonGeographic
+        default:
+            return nil
+        }
+        self.rawValue = digits.text
+    }
+
+    public init?(_ text: String) {
+        self.init(rawValue: text)
+    }
+
+    /// The way it's dialed inside Türkiye, for example `0532 123 45 67`.
+    public var formatted: String { ("0" + rawValue).grouped([4, 3, 2, 2]) }
+
+    /// The way it's written for people abroad, for example `+90 532 123 45 67`.
+    public var internationalFormatted: String { "+90 " + rawValue.grouped([3, 3, 2, 2]) }
+
+    /// The form that servers and `tel:` links expect, for example `+905321234567`.
+    public var e164: String { "+90" + rawValue }
+
+    public var description: String { formatted }
+
+    /// Paging, satellite and railway numbers.
+    private static let nonMobileCodes: Set<Int> = [512, 592, 594]
+
+    /// The area codes BTK lists at https://www.btk.gov.tr/cografi-numaralar, plus 392 for Northern Cyprus.
+    private static let areaCodes: Set<Int> = [
+        212, 216, 222, 224, 226, 228, 232, 236, 242, 246, 248, 252, 256, 258, 262, 264, 266, 272, 274, 276, 282, 284, 286, 288,
+        312, 318, 322, 324, 326, 328, 332, 338, 342, 344, 346, 348, 352, 354, 356, 358, 362, 364, 366, 368, 370, 372, 374, 376,
+        378, 380, 382, 384, 386, 388, 392,
+        412, 414, 416, 422, 424, 426, 428, 432, 434, 436, 438, 442, 446, 452, 454, 456, 458, 462, 464, 466, 472, 474, 476, 478,
+        482, 484, 486, 488,
+    ]
+}

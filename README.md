@@ -1,0 +1,62 @@
+# Turkuaz
+
+[![Tests](https://github.com/HaydarTaha/Turkuaz/actions/workflows/tests.yml/badge.svg)](https://github.com/HaydarTaha/Turkuaz/actions/workflows/tests.yml)
+
+Checks and formats the things people type into Turkish apps: identity numbers, tax numbers, IBANs, phone numbers and licence plates. It also gets i, ı, I and İ right.
+
+```swift
+import Turkuaz
+
+TCKN("10000000146")                 // valid
+TCKN("10000000147")                 // nil, the last digit is wrong
+
+let iban = TurkishIBAN("tr330006100519786457841326")
+iban?.formatted                     // "TR33 0006 1005 1978 6457 8413 26"
+iban?.bankCode                      // "00061"
+
+let phone = PhoneNumber("+90 (532) 123 45 67")
+phone?.formatted                    // "0532 123 45 67"
+phone?.e164                         // "+905321234567"
+phone?.kind                         // .mobile
+
+let plate = LicensePlate("34abc123")
+plate?.formatted                    // "34 ABC 123"
+plate?.province                     // "İstanbul"
+
+VKN("1234567890")                   // valid
+
+"ışık istanbul".turkishUppercased() // "IŞIK İSTANBUL"
+"İSTANBUL".turkishSearchKey()       // "istanbul", same as for "Istanbul"
+```
+
+Each type can only be created from a valid value, so once you have a `TCKN` you don't need to check it again. They are all `Codable`, `Hashable` and `Sendable`, and they are stored as plain strings.
+
+## Install
+
+In Xcode, choose File > Add Package Dependencies and paste `https://github.com/HaydarTaha/Turkuaz`.
+
+Or add it to `Package.swift`:
+
+```swift
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.1.0")
+```
+
+Turkuaz needs iOS 15, macOS 12, tvOS 15, watchOS 8 or visionOS 1, and Xcode 16. It has no dependencies.
+
+## Personal data
+
+Printing a `TCKN` or a `TurkishIBAN` shows a masked value such as `100********`, so they don't end up in your logs by accident. Use `rawValue` when you need the whole thing. Encoding also writes the whole value.
+
+Everything runs on the device. Turkuaz never uses the network.
+
+## What it can't tell you
+
+A valid value is well formed. It doesn't mean that the person, company, account or vehicle exists.
+
+- **Invoice placeholders** such as `11111111111` and `2222222222` are not valid numbers, so they return `nil`. If your app issues e-Arşiv invoices, allow them yourself.
+- **Phone numbers** are checked against the official list of area codes. Any number starting with 5 is accepted, because new mobile ranges keep opening. Seven digit 444 numbers and short numbers such as 112 aren't covered.
+- **Licence plates** cover the six layouts in the registration regulation, from `34 A 1234` to `34 ABC 123`. Police and diplomatic plates share those layouts, so they are accepted too. Military, protocol, name and work machine plates aren't covered.
+
+## License
+
+MIT
