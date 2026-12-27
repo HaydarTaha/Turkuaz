@@ -82,6 +82,21 @@ import Turkuaz
         #expect(message(TurkishMoney.self, "null") != "it opened")
     }
 
+    /// Other decoders than Foundation's can put the value in their own error too.
+    @Test func errorsOfOtherDecodersDoNotGetThrough() {
+        func text<Value: Decodable>(_ type: Value.Type) -> String {
+            do {
+                _ = try Value(from: LeakingDecoder())
+                return "it opened"
+            } catch {
+                return String(reflecting: error)
+            }
+        }
+        for text in [text(TCKN.self), text(TurkishIBAN.self), text(Province.self), text(TurkishMoney.self), text(TurkishDate.self)] {
+            #expect(text.contains("can't be read") && !text.contains("98765"), "\(text)")
+        }
+    }
+
     /// The type from `Docs/MIGRATION.md`.
     private enum Saved<Value: RawRepresentable>: Decodable where Value.RawValue == String {
         case valid(Value)
@@ -110,4 +125,18 @@ import Turkuaz
 
 extension Optional {
     fileprivate func unwrapped() throws -> Wrapped { try #require(self) }
+}
+
+/// Fails for every value, with an error that contains it.
+private struct LeakingDecoder: Decoder, SingleValueDecodingContainer {
+    var codingPath: [any CodingKey] { [] }
+    var userInfo: [CodingUserInfoKey: Any] { [:] }
+
+    func singleValueContainer() -> any SingleValueDecodingContainer { self }
+    func container<Key: CodingKey>(keyedBy type: Key.Type) throws -> KeyedDecodingContainer<Key> { throw failure }
+    func unkeyedContainer() throws -> any UnkeyedDecodingContainer { throw failure }
+    func decodeNil() -> Bool { false }
+    func decode<Value: Decodable>(_ type: Value.Type) throws -> Value { throw failure }
+
+    private var failure: DecodingError { .dataCorrupted(.init(codingPath: [], debugDescription: "98765 is wrong")) }
 }
