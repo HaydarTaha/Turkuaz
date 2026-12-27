@@ -8,6 +8,8 @@ on:
 permissions:
   contents: read
 
+# Every job here has to pass before a merge. The rule for main lists them by name, such as "linux (6.4)",
+# so update it when a name changes.
 jobs:
   test:
     runs-on: macos-latest

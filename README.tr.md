@@ -13,7 +13,7 @@ Xcode'da File > Add Package Dependencies menüsünü açıp şu adresi yapışt�
 Ya da `Package.swift` dosyasındaki bağımlılıklara ekleyin:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.2.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.3.0")
 ```
 
 Sonra hedefinize (target) ekleyin:
