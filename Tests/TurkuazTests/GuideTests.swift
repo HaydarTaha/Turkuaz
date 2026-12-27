@@ -64,6 +64,24 @@ import Turkuaz
         #expect(TurkishMoney(decimalValue: try #require(Decimal(string: "1250.50")))?.kurus == 125_050)
     }
 
+    @Test func holidays() throws {
+        let republicDay = try #require(TurkishDate(year: 2026, month: 10, day: 29)), monday = try #require(TurkishDate(year: 2026, month: 11, day: 2))
+        let friday = try #require(TurkishDate(year: 2026, month: 11, day: 6)), calendar = TurkishCalendar()
+        #expect(try TurkishCalendar.holidays(on: republicDay).first?.name == "Cumhuriyet Bayramı")
+        #expect(try !calendar.isBusinessDay(republicDay))
+        #expect(try calendar.adding(businessDays: 3, to: republicDay) == TurkishDate("2026-11-03"))
+        #expect(throws: TurkishCalendar.UnknownYear(year: 2028)) { try TurkishCalendar.holidays(in: 2028) }
+        #expect(TurkishCalendar.coveredYears == 2025...2027)
+        #expect(try calendar.businessDays(from: monday, to: friday) == 4)
+        #expect(try calendar.businessDays(from: friday, to: monday) == -4)
+        #expect(try calendar.adding(businessDays: 4, to: monday) == friday)
+        #expect(try calendar.adding(businessDays: -4, to: friday) == monday)
+        #expect(try calendar.businessDays(from: republicDay, to: monday) == 2)
+        for year in TurkishCalendar.coveredYears { #expect(try TurkishCalendar.holidays(in: year).filter(\.isHalfDay).count == 3) }
+        let friday30 = try #require(TurkishDate(year: 2026, month: 10, day: 30))
+        #expect(try !TurkishCalendar(weekend: [.sunday], halfDays: .off, extraDaysOff: [friday30]).isBusinessDay(friday30))
+    }
+
     @Test func validationErrors() {
         #expect(throws: ValidationError.invalidLength) { try TCKN(validating: "1000000014") }
         #expect("\(ValidationError.invalidLength)" == "invalidLength")

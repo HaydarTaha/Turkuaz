@@ -39,6 +39,7 @@ Turkuaz has no messages of its own. The right words depend on your app and its l
 | ``Province`` | `unknownCode` |
 | ``PostalCode`` | `invalidCharacters`, `invalidLength`, `unknownCode` |
 | ``TurkishMoney`` | `invalidCharacters`, `invalidLength`, `invalidFormat` |
+| ``TurkishDate`` | `invalidCharacters`, `invalidLength`, `invalidFormat` |
 
 If more than one thing is wrong, you get the first one that Turkuaz finds.
 

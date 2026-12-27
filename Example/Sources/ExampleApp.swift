@@ -17,6 +17,7 @@ struct ExampleView: View {
     @State private var phone = "+90 (532) 123 45 67"
     @State private var plate = "34abc123"
     @State private var amount = "1.250,50"
+    @State private var date = "2026-10-29"
     @State private var province = Province.all[33]
     @State private var district: District?
     @State private var street = "Deneme Cad."
@@ -42,6 +43,7 @@ struct ExampleView: View {
                 CheckedField(title: "Tutar", text: $amount, details: TurkishMoney(amount).map {
                     [Detail("Yazılışı", $0.formatted), Detail("Yazıyla", $0.words())]
                 })
+                CheckedField(title: "Tarih", text: $date, details: TurkishDate(date).map(holidayDetails))
                 Section("İl ve ilçe") {
                     Picker("İl", selection: $province) {
                         ForEach(Province.all, id: \.self) { Text($0.name) }
@@ -70,6 +72,18 @@ struct ExampleView: View {
             .autocorrectionDisabled()
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle("Turkuaz")
+        }
+    }
+
+    private func holidayDetails(_ date: TurkishDate) -> [Detail] {
+        do {
+            let names = try TurkishCalendar.holidays(on: date).map { $0.isHalfDay ? "\($0.name) (13.00'ten sonra)" : $0.name }
+            return [
+                Detail("Resmî tatil", names.isEmpty ? "Yok" : names.joined(separator: ", ")),
+                Detail("İş günü", try TurkishCalendar().isBusinessDay(date) ? "Evet" : "Hayır"),
+            ]
+        } catch {
+            return [Detail("Resmî tatil", "\(error.year) yılı bilinmiyor")]
         }
     }
 }

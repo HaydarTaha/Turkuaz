@@ -32,7 +32,7 @@ What was really checked, and how. Building isn't the same as working, so the two
 
 ## Stored values
 
-Every type is encoded as its `rawValue`: a plain string, or the plate code for `Province`. `District` is an object with `province` and `name`, `TurkishAddress` is an object with its parts, and `TurkishMoney` is a whole number of kuruş. Changing that would break data that apps have already saved, so it counts as a breaking change. The tests read JSON that version 0.2.1 wrote, and check that it's written the same way.
+Every type is encoded as its `rawValue`: a plain string, or the plate code for `Province`. `District` is an object with `province` and `name`, `TurkishAddress` is an object with its parts, `TurkishMoney` is a whole number of kuruş, and `TurkishDate` is text such as `2026-10-29`. Changing that would break data that apps have already saved, so it counts as a breaking change. The tests read JSON that version 0.2.1 wrote, and check that it's written the same way.
 
 ## Before 1.0
 

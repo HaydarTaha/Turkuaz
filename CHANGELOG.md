@@ -6,6 +6,16 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 
 Nothing yet.
 
+## 0.6.0 - 2026-12-27
+
+Nothing that worked in 0.5.0 changes.
+
+### Added
+
+- `TurkishCalendar`, with the public holidays and half days of 2025, 2026 and 2027. It checks, counts and adds business days, with your own weekend and days off. Any other year throws `UnknownYear`.
+- `TurkishDate`, a day without a time, so a device's time zone can't move a holiday.
+- A guide about holidays, and `Docs/HOLIDAYS.md` with the sources and the steps for adding a year.
+
 ## 0.5.0 - 2026-12-27
 
 Nothing that worked in 0.4.0 changes.

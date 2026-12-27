@@ -9,6 +9,7 @@
 - [ ] A separate project that uses the last version compiles with the new one.
 - [ ] [Compatibility](COMPATIBILITY.md) says what was really tested, with dates.
 - [ ] [Data sources](DATA_SOURCES.md) lists every new rule and list, and `Scripts/update_districts.py` finds no new changes to the districts.
+- [ ] [Holidays](HOLIDAYS.md#adding-a-year) has next year, if its dates are out.
 - [ ] In [CHANGELOG.md](../CHANGELOG.md), "Unreleased" has become the new version and its date.
 - [ ] The install line in both README files has the right version, and "from version x" notes match it.
 
