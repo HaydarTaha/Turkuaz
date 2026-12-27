@@ -1,7 +1,7 @@
 # Moving to a newer version
 
 - **From 0.9.1 to 1.0.0-rc.4:** the code is the same, so nothing changes. [Release candidates](VERSIONING.md#release-candidates) shows how to install it.
-- **From 0.9.0 to 0.9.1:** nothing to change in your code. `turkishPrecedes(_:)` puts some rare spaces, punctuation and currency signs in another place, so sort a saved list again if it has them.
+- **From 0.9.0 to 0.9.1:** nothing to change in your code, unless you followed one of the two guides that the [changelog](../CHANGELOG.md#091---2026-12-28) corrects. `turkishPrecedes(_:)` puts some rare spaces, punctuation and currency signs in another place, so sort a saved list again if it has them.
 - **From 0.8.1 to 0.9.0:** nothing to change. There are two new functions.
 - **From 1.0.0-rc.3 or 1.0.0-rc.2:** they have the code of 0.9.0 and 0.8.1, so there is nothing to change in your code. Change the line to `exact: "1.0.0-rc.4"`, or to `from: "0.9.1"` if you don't want a candidate any more. With `from:` and the number of a candidate, the next package update installs rc.4 by itself.
 - **From 0.8.0 to 0.8.1:** nothing to change. An amount multiplied by a rate with many digits can differ by one kuruş, because the old result was wrong. The [changelog](../CHANGELOG.md) has an example.
