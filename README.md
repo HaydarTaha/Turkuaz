@@ -87,7 +87,7 @@ Everything runs on the device. Turkuaz never uses the network.
 A valid value is well formed. It doesn't mean that the person, company, account or vehicle exists.
 
 - **Invoice placeholders** such as `11111111111` and `2222222222` are not valid numbers, so they return `nil`. If your app issues e-Arşiv invoices, allow them yourself.
-- **Phone numbers** are checked against the official list of area codes. Any number starting with 5 is accepted, because new mobile ranges keep opening. Seven digit 444 numbers and short numbers such as 112 aren't covered.
+- **Phone numbers** are checked against the official list of area codes. Any number starting with 5 is accepted, because new mobile ranges keep opening. Of the numbers starting with 8 or 9, only the codes the regulator lists are accepted: 800, 811, 822, 850, 888, 898 and 900. Seven digit 444 numbers and short numbers such as 112 aren't covered.
 - **Licence plates** cover the six layouts in the registration regulation, from `34 A 1234` to `34 ABC 123`. Police and diplomatic plates share those layouts, so they are accepted too. Military, protocol, name and work machine plates aren't covered.
 - **Districts** are a list of names inside the package, as of 17 June 2026. Changes after that need a new version of Turkuaz. Neighbourhoods and postcodes aren't covered.
 

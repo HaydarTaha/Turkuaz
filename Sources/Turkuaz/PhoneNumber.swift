@@ -42,6 +42,7 @@ public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, Custom
             // New mobile ranges keep opening, so any other 5xx code counts as mobile.
             kind = Self.nonMobileCodes.contains(code) ? .nonGeographic : .mobile
         case 8, 9:
+            guard Self.nonGeographicCodes.contains(code) else { return nil }
             kind = .nonGeographic
         default:
             return nil
@@ -64,7 +65,10 @@ public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, Custom
 
     public var description: String { formatted }
 
-    /// Paging, satellite and railway numbers.
+    /// The non-geographic codes BTK lists at https://www.btk.gov.tr/genel-numaralandirma-plani.
+    private static let nonGeographicCodes: Set<Int> = [800, 811, 822, 850, 888, 898, 900]
+
+    /// Paging, satellite and railway numbers. BTK's list leaves out 592, but the numbering regulation gives it to satellite phones.
     private static let nonMobileCodes: Set<Int> = [512, 592, 594]
 
     /// The area codes BTK lists at https://www.btk.gov.tr/cografi-numaralar, plus 392 for Northern Cyprus.

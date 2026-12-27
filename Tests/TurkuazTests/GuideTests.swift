@@ -55,6 +55,7 @@ import Turkuaz
         #expect(PhoneNumber("0216 345 67 89")?.kind == .landline)
         #expect(PhoneNumber("0850 123 45 67")?.kind == .nonGeographic)
         #expect(PhoneNumber("0213 345 67 89") == nil)
+        #expect(PhoneNumber("0823 123 45 67") == nil)
         #expect(PhoneNumber("+1 532 123 4567") == nil)
         #expect(PhoneNumber("444 0 123") == nil)
         #expect(PhoneNumber("112") == nil)

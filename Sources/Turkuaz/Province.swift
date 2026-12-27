@@ -8,7 +8,7 @@ public struct Province: RawRepresentable, Hashable, Codable, Sendable, CustomStr
     public let rawValue: Int
 
     public init?(rawValue: Int) {
-        guard Self.names.indices.contains(rawValue - 1) else { return nil }
+        guard (1...Self.names.count).contains(rawValue) else { return nil }
         self.rawValue = rawValue
     }
 

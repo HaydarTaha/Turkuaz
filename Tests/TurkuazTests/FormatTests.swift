@@ -38,7 +38,7 @@ import Testing
         // A letter in the bank code or the reserved digit is wrong even when the check digits match.
         for start in ["A0061", "0006A", "00061"] {
             let rest = start == "00061" ? "A0519786457841326" : "00519786457841326"
-            for check in 2...98 {
+            for check in 0...99 {
                 #expect(TurkishIBAN("TR" + (check < 10 ? "0" : "") + "\(check)" + start + rest) == nil)
             }
         }
@@ -47,13 +47,25 @@ import Testing
     @Test func rejectsAReservedDigitOtherThanZero() {
         // Exactly one pair of check digits matches each account, so trying them all includes the matching one.
         func validCount(reserved: Int) -> Int {
-            (2...98).count { check in
+            (0...99).count { check in
                 TurkishIBAN("TR" + (check < 10 ? "0" : "") + "\(check)00061\(reserved)0519786457841326") != nil
             }
         }
         #expect(validCount(reserved: 0) == 1)
         for reserved in 1...9 {
             #expect(validCount(reserved: reserved) == 0)
+        }
+    }
+
+    /// 00, 01 and 99 leave the same remainder as 97, 98 and 02, but the calculation only gives 02 to 98.
+    @Test func rejectsCheckDigitsThatAreNeverGivenOut() {
+        #expect(TurkishIBAN("TR020006100000000000000044") != nil)
+        #expect(TurkishIBAN("TR990006100000000000000044") == nil)
+        // Among any 97 accounts in a row, each pair from 02 to 98 comes up once.
+        for account in 0..<97 {
+            let rest = "000610" + String(repeating: "0", count: 16 - String(account).count) + String(account)
+            let valid = (0...99).map { ($0 < 10 ? "0" : "") + String($0) }.filter { TurkishIBAN("TR" + $0 + rest) != nil }
+            #expect(valid.count == 1 && !["00", "01", "99"].contains(valid.first), "\(rest): \(valid)")
         }
     }
 
@@ -75,6 +87,15 @@ import Testing
     @Test(arguments: ["", "532123456", "53212345678", "+1 532 123 4567", "+5321234567", "0 632 123 45 67", "0532 123 45 6x", "112", "0532+1234567", "0213 345 67 89", "0238 345 67 89", "0399 345 67 89", "0212 145 67 89", "0212 045 67 89", "444 0 123"])
     func rejects(text: String) {
         #expect(PhoneNumber(text) == nil)
+    }
+
+    /// The codes BTK's numbering plan lists, and no others.
+    @Test func acceptsOnlyTheListedNonGeographicCodes() {
+        let accepted = (800...999).filter { PhoneNumber("\($0)1234567") != nil }
+        #expect(accepted == [800, 811, 822, 850, 888, 898, 900])
+        #expect(accepted.allSatisfy { PhoneNumber("\($0)1234567")?.kind == .nonGeographic })
+        #expect(PhoneNumber("8230000000") == nil)
+        #expect(PhoneNumber("9990000000") == nil)
     }
 
     @Test func formats() throws {
@@ -100,6 +121,7 @@ import Testing
         #expect(PhoneNumber("0216 345 67 89")?.kind == .landline)
         #expect(PhoneNumber("0392 345 67 89")?.kind == .landline)
         #expect(PhoneNumber("0512 123 45 67")?.kind == .nonGeographic)
+        #expect(PhoneNumber("0592 123 45 67")?.kind == .nonGeographic)
         #expect(PhoneNumber("0850 123 45 67")?.kind == .nonGeographic)
     }
 }

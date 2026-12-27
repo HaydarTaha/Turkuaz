@@ -15,7 +15,10 @@ public struct TurkishIBAN: RawRepresentable, Hashable, Codable, Sendable, Custom
         guard characters.count == 26, values.count == 26, characters.starts(with: "TR"),
               values[2..<10].allSatisfy({ $0 < 10 }),
               // The digit after the bank code is reserved, and the central bank sets it to zero in every IBAN.
-              values[9] == 0
+              values[9] == 0,
+              // The check digits are 98 minus a remainder of 0 to 96, so they are never 00, 01 or 99.
+              // Those three would pass the check below, because they leave the same remainder as 97, 98 and 02.
+              (2...98).contains(values[2] * 10 + values[3])
         else { return nil }
         // The country code and check digits move to the end before the remainder is taken.
         let remainder = (values[4...] + values[..<4]).reduce(0) { ($0 * ($1 < 10 ? 10 : 100) + $1) % 97 }
