@@ -4,14 +4,20 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.3.0 - 2026-12-27
+
 ### Added
 
-- `init(validating:)` on every type. It accepts the same values as before, and throws a `ValidationError` that says what is wrong with the others.
-- `masked` on `VKN` and `PhoneNumber`.
+- `init(validating:)` on `TCKN`, `VKN`, `TurkishIBAN`, `PhoneNumber`, `LicensePlate` and `Province`. It accepts the same values as before, and throws a `ValidationError` that says what is wrong with the others.
+- `masked` on `VKN` and `PhoneNumber`. Printing them still shows the whole number.
+- A guide about telling people what is wrong.
 
 ### Changed
 
 - The error for a value that fails to decode no longer contains that value.
+- The tests also run on an iOS simulator for every change.
 
 ### Fixed
 

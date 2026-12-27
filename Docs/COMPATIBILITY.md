@@ -12,7 +12,7 @@ What was really checked, and how. Building isn't the same as working, so the two
 | --- | --- | --- |
 | macOS | Tested | CI on every pull request, and by hand on macOS 27.3 |
 | Linux | Tested | CI on every pull request, with Swift 6.0 and 6.4 |
-| iOS | Tested by hand | iOS 27.3 simulator on 27 December 2026. CI only builds it. |
+| iOS | Tested in a simulator | CI on every pull request, with iOS 26.5 on 27 December 2026. By hand with iOS 27.3 on the same day. |
 | tvOS, watchOS, visionOS | Only built | [Swift Package Index](https://swiftpackageindex.com/HaydarTaha/Turkuaz/builds) |
 | Android, Wasm | Only built | Swift Package Index |
 | Windows | Not checked | |
