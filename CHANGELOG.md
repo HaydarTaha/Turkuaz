@@ -6,6 +6,27 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 
 Nothing yet.
 
+## 1.0.0-rc.3 - 2026-12-27
+
+The third release candidate, so that people can try 1.0 before it's final. The code of the library is the same as in 0.9.0. If nobody finds a bug, 1.0.0 will have the same code too.
+
+Swift Package Manager doesn't install it by itself. [Release candidates](Docs/VERSIONING.md#release-candidates) shows how to ask for it.
+
+### Since 1.0.0-rc.2
+
+- **Turkish sorting and exact division of money** ([0.9.0](#090---2026-12-27)). Both are new functions, so you don't have to change your code.
+
+If you come from 1.0.0-rc.1, read [what changed since then](#since-100-rc1) too. A printed phone number or tax number now has stars in it.
+
+What 1.0 will promise is [the same as for rc.2](#what-10-will-promise). [Versions and promises](Docs/VERSIONING.md) has the details and the known risks. Nobody outside the project has told us yet that they use it.
+
+### What to try in this one
+
+- Sort a list of your own with `turkishPrecedes(_:)`, and take tax out of your own prices with `divided(by:rounding:)`.
+- Everything in [the list for rc.2](#what-to-try): an update from an older version, values that your app has saved, a real device or an old system, and a library that others depend on.
+
+Then [tell us how it went](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml), also if everything worked. Please use made up values only.
+
 ## 0.9.0 - 2026-12-27
 
 Two additions before 1.0. Nothing else changes, so you don't have to change your code.
