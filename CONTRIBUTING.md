@@ -19,4 +19,5 @@ Every rule and list needs a source, best of all an official one. Add it to [Data
 
 - No dependencies, no network access and no tracking.
 - Existing code keeps compiling, and values that apps have saved stay readable. If a wrong rule has to be fixed, the changelog says which values are affected.
+- [Versions and promises](Docs/VERSIONING.md) says which change goes into which version.
 - Error messages never contain the value that was checked.

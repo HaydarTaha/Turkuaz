@@ -6,6 +6,22 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 
 Nothing yet.
 
+## 0.6.1 - 2026-12-27
+
+Nothing that worked in 0.6.0 changes.
+
+### Added
+
+- Every public name has a description in Xcode.
+- A guide for building a form, and a form in the example app.
+- [Moving from 0.2.1 or older](Docs/MIGRATION.md), with the saved values that no longer open.
+- [Versions and promises](Docs/VERSIONING.md), with the known risks, and answers to [common questions](Docs/FAQ.md).
+
+### Fixed
+
+- When a `TurkishMoney` or a `Province` is decoded from a number that isn't whole or is too large, the error no longer contains that number.
+- The compatibility page said that the newest version was built for Android and Wasm. Only 0.1.2 was.
+
 ## 0.6.0 - 2026-12-27
 
 Nothing that worked in 0.5.0 changes.

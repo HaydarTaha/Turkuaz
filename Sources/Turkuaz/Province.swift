@@ -13,6 +13,7 @@ public struct Province: RawRepresentable, Hashable, Codable, Sendable, CustomStr
         rawValue = plateCode
     }
 
+    /// Accepts the plate codes from 1 to 81, and returns `nil` for the others.
     public init?(rawValue: Int) {
         guard let value = try? Self(validating: rawValue) else { return nil }
         self = value
@@ -23,6 +24,7 @@ public struct Province: RawRepresentable, Hashable, Codable, Sendable, CustomStr
         self = try decodeValidated(from: decoder) { (plateCode: Int) in try Self(validating: plateCode) }
     }
 
+    /// The same as `init(rawValue:)`.
     public init?(plateCode: Int) {
         self.init(rawValue: plateCode)
     }
@@ -47,6 +49,7 @@ public struct Province: RawRepresentable, Hashable, Codable, Sendable, CustomStr
     /// Some names, such as `Merkez` and `Ereğli`, are in more than one province. Use ``District`` when you need to tell them apart.
     public var districts: [String] { Self.districtNames[rawValue - 1] }
 
+    /// The same as `name`.
     public var description: String { name }
 
     /// All 81 provinces in plate order, starting with Adana.

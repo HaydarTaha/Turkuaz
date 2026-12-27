@@ -5,6 +5,7 @@
 ///
 /// An address is personal data, so printing the value shows only the district and the province. Use `formatted` when you need all of it.
 public struct TurkishAddress: Hashable, Codable, Sendable, CustomStringConvertible {
+    /// The district, which also gives the province.
     public let district: District
     /// The neighbourhood or village, for example `Örnek Mah.`
     public let neighborhood: String?
@@ -37,6 +38,7 @@ public struct TurkishAddress: Hashable, Codable, Sendable, CustomStringConvertib
         case district, neighborhood, street, building, number, unit, postalCode
     }
 
+    /// Decodes the parts, and tidies them like the other initializer. An unknown district or a wrong postal code throws.
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(
@@ -49,6 +51,7 @@ public struct TurkishAddress: Hashable, Codable, Sendable, CustomStringConvertib
             postalCode: try container.decodeIfPresent(PostalCode.self, forKey: .postalCode))
     }
 
+    /// The province of the district.
     public var province: Province { district.province }
 
     /// Up to three lines: the neighbourhood, the street with the building, and the postal code with the district and province.

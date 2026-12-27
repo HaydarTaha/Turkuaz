@@ -2,8 +2,11 @@
 ///
 /// Seven digit 444 numbers and short numbers such as 112 aren't covered.
 public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible {
+    /// What the first three digits are used for.
     public enum Kind: Sendable {
+        /// Starts with 5.
         case mobile
+        /// Has an area code, such as 212.
         case landline
         /// Numbers that aren't tied to a place or a mobile line, such as 0850, 0800 and the 0512 paging range.
         case nonGeographic
@@ -11,6 +14,7 @@ public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, Custom
 
     /// The 10 digits without a prefix, for example `5321234567`.
     public let rawValue: String
+    /// Whether it's a mobile number, a landline or neither.
     public let kind: Kind
 
     /// Accepts the same values as `init(rawValue:)`, but says what is wrong with the others.
@@ -52,11 +56,13 @@ public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, Custom
         self.rawValue = digits.text
     }
 
+    /// Reads the same text as `init(validating:)`, and returns `nil` for the rest.
     public init?(rawValue: String) {
         guard let value = try? Self(validating: rawValue) else { return nil }
         self = value
     }
 
+    /// The same as `init(rawValue:)`, but shorter.
     public init?(_ text: String) {
         self.init(rawValue: text)
     }
@@ -80,6 +86,7 @@ public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, Custom
     /// Printing the value shows all of it, so use this in logs.
     public var masked: String { "0\(rawValue.prefix(3)) *** ** \(rawValue.suffix(2))" }
 
+    /// The same as `formatted`, which is the whole number. Use `masked` in logs.
     public var description: String { formatted }
 
     /// The non-geographic codes BTK lists at https://www.btk.gov.tr/genel-numaralandirma-plani.

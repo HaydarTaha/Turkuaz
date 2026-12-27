@@ -2,8 +2,10 @@
 public struct PublicHoliday: Hashable, Sendable {
     /// Which holiday it is. A new law can add one, so this isn't an `enum` that a `switch` could cover completely.
     public struct Kind: RawRepresentable, Hashable, Sendable {
+        /// The name used in code, for example `victoryDay`.
         public let rawValue: String
 
+        /// Creates a kind that may be unknown to this version of Turkuaz. Use the constants below instead.
         public init(rawValue: String) {
             self.rawValue = rawValue
         }
@@ -28,7 +30,9 @@ public struct PublicHoliday: Hashable, Sendable {
         public static let kurbanBayrami = Kind(rawValue: "kurbanBayrami")
     }
 
+    /// The day it falls on.
     public let date: TurkishDate
+    /// Which holiday it is.
     public let kind: Kind
     /// The name in Turkish, for example `Zafer Bayramı`, or `Ramazan Bayramı arifesi` for the day before.
     public let name: String

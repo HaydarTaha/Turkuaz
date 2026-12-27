@@ -97,7 +97,7 @@ In Xcode, choose File > Add Package Dependencies and paste `https://github.com/H
 Or add it to the dependencies in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.6.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.6.1")
 ```
 
 and to your target:
@@ -114,7 +114,7 @@ The full [documentation](https://swiftpackageindex.com/HaydarTaha/Turkuaz/docume
 
 ## Try it
 
-Open `Example/TurkuazExample.xcodeproj` and run it. Type into any field to see whether the value is valid and what Turkuaz reads from it.
+Open `Example/TurkuazExample.xcodeproj` and run it. Type into any field to see whether the value is valid and what Turkuaz reads from it. It also has a whole form, and [Building a form](Sources/Turkuaz/Turkuaz.docc/Forms.md) explains how it works.
 
 ## Personal data
 
@@ -124,7 +124,7 @@ Printing a `VKN` or a `PhoneNumber` shows all of it. From version 0.3.0 they hav
 
 Printing a `TurkishAddress` shows only its district and province.
 
-From version 0.3.0, the error for a value that fails to decode doesn't contain it.
+From version 0.3.0, the error for a value that fails to decode doesn't contain it. Version 0.6.0 and older had one exception: an amount or plate code that comes as a number that isn't whole or is too large.
 
 Everything runs on the device. Turkuaz never uses the network.
 
@@ -156,6 +156,12 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 [Data sources](Docs/DATA_SOURCES.md) has the details, with dates and what each source allows.
 
 If you spot a rule that is wrong or out of date, please open an issue. [Contributing](CONTRIBUTING.md) explains how to send a fix, and the [changelog](CHANGELOG.md) lists what changed in each version.
+
+## Questions and updates
+
+- [Questions](Docs/FAQ.md) has short answers, and says how to get help.
+- [Moving from 0.2.1 or older](Docs/MIGRATION.md) lists the saved values that no longer open.
+- [Versions and promises](Docs/VERSIONING.md) says what can change in an update, and which risks we know of.
 
 ## License
 

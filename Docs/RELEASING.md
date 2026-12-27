@@ -5,6 +5,8 @@
 - [ ] Every check is green on the last commit of `main`.
 - [ ] `swift package diagnose-api-breaking-changes <last version>` finds nothing that the changelog doesn't mention.
 - [ ] Values saved by the last version still decode. Exceptions are in the changelog.
+- [ ] If a district was renamed, a value saved with the old name still opens.
+- [ ] [Versions and promises](VERSIONING.md) still says the right thing, also under known risks.
 - [ ] The Swift examples in the README files and guides compile.
 - [ ] A separate project that uses the last version compiles with the new one.
 - [ ] [Compatibility](COMPATIBILITY.md) says what was really tested, with dates.

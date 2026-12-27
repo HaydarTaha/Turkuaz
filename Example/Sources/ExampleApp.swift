@@ -27,6 +27,7 @@ struct ExampleView: View {
     var body: some View {
         NavigationStack {
             Form {
+                NavigationLink("Örnek başvuru formu") { ApplicationForm() }
                 CheckedField(title: "TC kimlik no", text: $identity, keyboard: .numberPad, details: TCKN(identity).map {
                     [Detail("Maskeli", $0.masked), Detail("Yabancı", $0.isForeignNational ? "Evet" : "Hayır")]
                 })

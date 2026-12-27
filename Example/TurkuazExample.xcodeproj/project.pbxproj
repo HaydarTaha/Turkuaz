@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8EB1A5C95CD50E09AF8EB84A /* ApplicationForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E14F7FD9703572710FE3E5 /* ApplicationForm.swift */; };
 		ACDD84BB71C45E78F9D97442 /* Turkuaz in Frameworks */ = {isa = PBXBuildFile; productRef = 5274D642A3883B1DE6416A1E /* Turkuaz */; };
 		DDF115493E76004E6D0D6216 /* ExampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D5A546487D8C5614C24C7B6 /* ExampleApp.swift */; };
 /* End PBXBuildFile section */
@@ -15,6 +16,7 @@
 		2D5A546487D8C5614C24C7B6 /* ExampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleApp.swift; sourceTree = "<group>"; };
 		C5D79BE248948D4A063B808A /* TurkuazExample.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TurkuazExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D13E07E119FD8B5538A14D96 /* Turkuaz */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Turkuaz; path = ..; sourceTree = SOURCE_ROOT; };
+		D4E14F7FD9703572710FE3E5 /* ApplicationForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationForm.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -49,6 +51,7 @@
 		AFA259C8FD564730299E3040 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				D4E14F7FD9703572710FE3E5 /* ApplicationForm.swift */,
 				2D5A546487D8C5614C24C7B6 /* ExampleApp.swift */,
 			);
 			path = Sources;
@@ -125,6 +128,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8EB1A5C95CD50E09AF8EB84A /* ApplicationForm.swift in Sources */,
 				DDF115493E76004E6D0D6216 /* ExampleApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

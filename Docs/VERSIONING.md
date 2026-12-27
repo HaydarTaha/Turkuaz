@@ -1,0 +1,61 @@
+# Versions and promises
+
+Turkuaz follows [semantic versioning](https://semver.org). This page says what that means for its code, its rules and its yearly data. The part about 1.0 is a plan until 1.0.0 is out.
+
+## What a version number tells you
+
+| | Now, before 1.0 | From 1.0 |
+| --- | --- | --- |
+| Your code stops compiling | A new minor version, such as 0.7.0 | A new major version, such as 2.0.0 |
+| Something new in the public API | Minor | Minor |
+| Holidays for one more year | Minor | Minor |
+| New provinces, districts or phone codes | Minor | Minor |
+| A rule becomes stricter because it was wrong, so a saved value may no longer open | Patch, with a note | Minor, with a note |
+| A wrong holiday date | Patch, with a note | Patch, with a note |
+| A crash, or personal data in an error | Patch | Patch |
+
+A higher minimum version of iOS, another platform or Swift counts as a change that stops your code from compiling.
+
+Swift Package Manager installs new minor and patch versions by itself with `from:`. If your app must not get new rules or dates without a review, use `exact:` and read the [changelog](../CHANGELOG.md) before each update.
+
+## What stays the same
+
+- **Saved values.** Each type keeps the form it's stored in. [Compatibility](COMPATIBILITY.md#stored-values) lists them.
+- **District names.** They are part of the stored value. If a district gets a new name, the old one has to keep opening. This hasn't happened yet.
+- **Personal data.** Printing a `TCKN`, `TurkishIBAN` or `TurkishAddress` never shows all of it, and errors never contain the value.
+
+These can change in any version: the words of an error's description, the order of the checks when several things are wrong, and how fast something is.
+
+## Enums
+
+A new case breaks every `switch` that lists all of them, so each public enum needs a rule.
+
+| Enum | Can it get new cases? |
+| --- | --- |
+| `ValidationError` | Before 1.0, yes, so keep a `default`. For 1.0 this isn't decided yet. |
+| `PhoneNumber.Kind` | Not before a new major version. `nonGeographic` is for everything that is neither a mobile number nor a landline. |
+| `TurkishDate.Weekday` | No. |
+| `TurkishCalendar.HalfDays` | Not before a new major version. |
+| `TurkishMoney.Style` | Yes, in a minor version. You pass it in and never get it back, so there is no reason to `switch` over it. |
+
+`PublicHoliday.Kind` isn't an enum, because a new law can add a holiday. Compare it with `==`, and keep a `default` if you `switch` over it.
+
+## Holidays
+
+A new year comes in a minor version, usually in the summer, after the ministry has published its calendar. [Holidays](HOLIDAYS.md#adding-a-year) explains how. An app that isn't updated gets `UnknownYear` for the new year. It never gets a wrong answer by accident.
+
+Years that are already covered stay. If the law or a date changes after a release, a new version corrects it and the changelog says which days are different.
+
+## Known risks
+
+As of 27 December 2026. We would rather say these now than after 1.0.
+
+- **Nobody else has checked it yet.** No independent developer has given feedback. All tests and trial apps were written by the project itself.
+- **It's very new.** The first version came out on 26 December 2026, and addresses, money and holidays one day later. No version has been used for long, as far as we know.
+- **One maintainer.** If the project stops, nobody adds the next year of holidays or a new area code.
+- **The holidays end with 2027.** From 1 January 2028, `TurkishCalendar` throws until the app has a newer version. An app that isn't updated has to handle that error.
+- **Two rules have no official source.** We found no official text for the check digits of the identity number and the tax number. Turkuaz uses the widely known calculations.
+- **Rules can change without notice.** The regulators don't tell us when they open a new phone code or change a district. Until someone notices, a valid value can be refused.
+- **Old systems weren't tried.** The minimum versions, such as iOS 15, are only checked by the compiler. tvOS, watchOS and visionOS were only built.
+- **The sources are read by developers, not lawyers.** That goes for the rules and for what may be copied.
+- **`ValidationError` is a common name.** Apple's ArgumentParser has one too. A file that imports both has to write `Turkuaz.ValidationError` in some places.
