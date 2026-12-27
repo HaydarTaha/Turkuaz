@@ -5,6 +5,7 @@ import Foundation
 /// There is no official number for a district in the source that Turkuaz uses, so a district is its province and its name together.
 /// `Ereğli` in Konya and `Ereğli` in Zonguldak are two different values. It's stored the same way: `{"province": 34, "name": "Kadıköy"}`.
 public struct District: Hashable, Codable, Sendable, CustomStringConvertible {
+    /// The province that the district belongs to.
     public let province: Province
 
     /// The name as it's written in ``Province/districts``, for example `Kadıköy`.

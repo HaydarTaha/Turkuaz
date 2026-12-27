@@ -18,11 +18,13 @@ public struct VKN: RawRepresentable, Hashable, Codable, Sendable, CustomStringCo
         self.rawValue = digits.text
     }
 
+    /// Reads the same text as `init(validating:)`, and returns `nil` for the rest.
     public init?(rawValue: String) {
         guard let value = try? Self(validating: rawValue) else { return nil }
         self = value
     }
 
+    /// The same as `init(rawValue:)`, but shorter.
     public init?(_ text: String) {
         self.init(rawValue: text)
     }
@@ -35,5 +37,6 @@ public struct VKN: RawRepresentable, Hashable, Codable, Sendable, CustomStringCo
     /// The first three digits, for example `123*******`. Printing the value shows all of it, so use this in logs.
     public var masked: String { rawValue.prefix(3) + "*******" }
 
+    /// The whole number. Use `masked` in logs.
     public var description: String { rawValue }
 }

@@ -7,7 +7,9 @@ public struct LicensePlate: RawRepresentable, Hashable, Codable, Sendable, Custo
     public let rawValue: String
     /// The province code, from 1 to 81.
     public let provinceCode: Int
+    /// The one to three letters in the middle, for example `ABC`.
     public let letters: String
+    /// The digits at the end as text, because they can start with a zero.
     public let number: String
 
     /// Accepts the same values as `init(rawValue:)`, but says what is wrong with the others.
@@ -37,11 +39,13 @@ public struct LicensePlate: RawRepresentable, Hashable, Codable, Sendable, Custo
         self.rawValue = String(characters)
     }
 
+    /// Reads the same text as `init(validating:)`, and returns `nil` for the rest.
     public init?(rawValue: String) {
         guard let value = try? Self(validating: rawValue) else { return nil }
         self = value
     }
 
+    /// The same as `init(rawValue:)`, but shorter.
     public init?(_ text: String) {
         self.init(rawValue: text)
     }
@@ -59,6 +63,7 @@ public struct LicensePlate: RawRepresentable, Hashable, Codable, Sendable, Custo
     /// The plate as it's printed, for example `34 ABC 123`.
     public var formatted: String { "\(rawValue.prefix(2)) \(letters) \(number)" }
 
+    /// The same as `formatted`.
     public var description: String { formatted }
 
     /// How many digits can follow one, two or three letters.

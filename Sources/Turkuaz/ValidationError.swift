@@ -18,13 +18,27 @@ public enum ValidationError: Error, Hashable, Sendable {
 
 /// Decodes a raw value and validates it.
 ///
-/// The standard library would do this too, but its error message contains the whole invalid value.
+/// The standard library would do this too, but its error message contains the whole invalid value. So does Foundation's message for a number
+/// that isn't whole or is too large.
 func decodeValidated<Raw: Decodable, Value>(from decoder: any Decoder, _ validate: (Raw) throws -> Value) throws -> Value {
-    let raw = try decoder.singleValueContainer().decode(Raw.self)
+    let raw: Raw
+    do {
+        raw = try decoder.singleValueContainer().decode(Raw.self)
+    } catch let error as DecodingError {
+        // The other cases, such as a wrong type or a missing value, don't contain it.
+        guard case .dataCorrupted = error else { throw error }
+        throw unreadable(Value.self, at: decoder.codingPath)
+    } catch {
+        throw unreadable(Value.self, at: decoder.codingPath)
+    }
     do {
         return try validate(raw)
     } catch {
         throw DecodingError.dataCorrupted(
             .init(codingPath: decoder.codingPath, debugDescription: "Invalid \(Value.self): \(error)", underlyingError: error))
     }
+}
+
+private func unreadable(_ type: Any.Type, at path: [any CodingKey]) -> DecodingError {
+    .dataCorrupted(.init(codingPath: path, debugDescription: "Invalid \(type): it can't be read"))
 }

@@ -22,7 +22,7 @@ What we noticed:
 
 - Circular 2024/39 has two slips in its text. It leaves out the word March, and it writes 2024 for June 2025. The calendar that came with it has both right.
 - We only found the calendars of the circulars for 2026 and 2027, not the signed letters. [Konya's calendar](https://konya.meb.gov.tr/meb_iys_dosyalar/2025_08/01155916_20252026calismatakvimi.pdf) gives the number 2025/61. We don't have the number for 2027.
-- The calendars also say how many working days each holiday takes. Five of the six numbers match ours, and the tests check them. For Kurban Bayramı in 2027 the ministry has 2.5 and the dates give 3. We don't know why.
+- The calendars also say how many working days each holiday takes. Five of the six numbers match ours, and the tests check them. For Kurban Bayramı in 2027 the ministry has 2.5 and the dates give 3. That looks like a slip in the ministry's note: the same calendar counts 18 working days in May 2027. The month has 21 weekdays, so the holiday takes 3 of them, as in our dates.
 
 Diyanet's lists of public holidays for the three years have the same days as ours, half days included.
 

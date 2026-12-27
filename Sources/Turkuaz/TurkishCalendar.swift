@@ -15,8 +15,10 @@ public struct TurkishCalendar: Hashable, Sendable {
 
     /// There is no holiday data for this year.
     public struct UnknownYear: Error, Hashable, Sendable {
+        /// The year without data.
         public let year: Int
 
+        /// Useful for comparing in your own tests.
         public init(year: Int) {
             self.year = year
         }
@@ -24,10 +26,12 @@ public struct TurkishCalendar: Hashable, Sendable {
 
     /// The days of the week without work.
     public var weekend: Set<TurkishDate.Weekday>
+    /// How a day counts when the holiday starts at 13:00.
     public var halfDays: HalfDays
     /// Your own days off, such as administrative leave or a company holiday.
     public var extraDaysOff: Set<TurkishDate>
 
+    /// Without arguments, Saturday and Sunday are free and half days are business days.
     public init(weekend: Set<TurkishDate.Weekday> = [.saturday, .sunday], halfDays: HalfDays = .worked, extraDaysOff: Set<TurkishDate> = []) {
         self.weekend = weekend
         self.halfDays = halfDays

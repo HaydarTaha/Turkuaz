@@ -20,6 +20,7 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 
 ### Guides
 
+- <doc:Forms>
 - <doc:IdentityAndTaxNumbers>
 - <doc:IBANs>
 - <doc:PhoneNumbers>

@@ -8,6 +8,7 @@ import Foundation
 ///
 /// It's stored as text such as `2026-10-29`.
 public struct TurkishDate: RawRepresentable, Hashable, Comparable, Codable, Sendable, CustomStringConvertible {
+    /// 1 to 9999
     public let year: Int
     /// 1 to 12
     public let month: Int
@@ -32,12 +33,13 @@ public struct TurkishDate: RawRepresentable, Hashable, Comparable, Codable, Send
         self = value
     }
 
+    /// Reads the same text as `init(validating:)`, and returns `nil` for the rest.
     public init?(rawValue: String) {
         guard let value = try? Self(validating: rawValue) else { return nil }
         self = value
     }
 
-    /// Reads the same text as `init(validating:)`, and returns `nil` for the rest.
+    /// The same as `init(rawValue:)`, but shorter.
     public init?(_ text: String) {
         self.init(rawValue: text)
     }
@@ -50,6 +52,7 @@ public struct TurkishDate: RawRepresentable, Hashable, Comparable, Codable, Send
         self.init(dayNumber: Int(days))
     }
 
+    /// Decodes a string. The error for an invalid one doesn't contain it.
     public init(from decoder: any Decoder) throws {
         self = try decodeValidated(from: decoder) { try Self(validating: $0) }
     }
@@ -84,6 +87,7 @@ public struct TurkishDate: RawRepresentable, Hashable, Comparable, Codable, Send
         return calendar.startOfDay(for: Date(timeIntervalSince1970: Double(dayNumber) * 86_400 + 9 * 3600))
     }
 
+    /// Whether the left day is earlier.
     public static func < (left: TurkishDate, right: TurkishDate) -> Bool {
         (left.year, left.month, left.day) < (right.year, right.month, right.day)
     }
@@ -94,9 +98,23 @@ public struct TurkishDate: RawRepresentable, Hashable, Comparable, Codable, Send
 extension TurkishDate {
     /// A day of the week. The numbers start with Monday as 1, unlike in Foundation's `Calendar`, where Sunday is 1.
     public enum Weekday: Int, CaseIterable, Codable, Sendable {
-        case monday = 1, tuesday, wednesday, thursday, friday, saturday, sunday
+        /// Pazartesi
+        case monday = 1
+        /// Salı
+        case tuesday
+        /// Çarşamba
+        case wednesday
+        /// Perşembe
+        case thursday
+        /// Cuma
+        case friday
+        /// Cumartesi
+        case saturday
+        /// Pazar
+        case sunday
     }
 
+    /// The day of the week.
     public var weekday: Weekday {
         // 1 January 1970 was a Thursday.
         let index = (dayNumber + 3) % 7

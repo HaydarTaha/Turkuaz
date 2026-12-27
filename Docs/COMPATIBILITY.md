@@ -10,11 +10,12 @@ What was really checked, and how. Building isn't the same as working, so the two
 
 | Platform | Status | How |
 | --- | --- | --- |
-| macOS | Tested | CI on every pull request, and by hand on macOS 27.3 |
+| macOS | Tested | CI on every pull request with Xcode 26.6, and by hand on macOS 27.3 with Xcode 27.3 |
 | Linux | Tested | CI on every pull request, with Swift 6.0 and 6.4 |
 | iOS | Tested in a simulator | CI on every pull request, with iOS 26.5 on 27 December 2026. By hand with iOS 27.3 on the same day. |
-| tvOS, watchOS, visionOS | Only built | [Swift Package Index](https://swiftpackageindex.com/HaydarTaha/Turkuaz/builds) |
-| Android, Wasm | Only built | Swift Package Index |
+| iPhone, iPad and other devices | Only built | Nobody has run the tests on a real device. |
+| tvOS, watchOS, visionOS, Mac Catalyst | Only built | By hand on 27 December 2026 with Xcode 27.3, for simulators and devices |
+| Android, Wasm | Only built, an old version | [Swift Package Index](https://swiftpackageindex.com/HaydarTaha/Turkuaz/builds) built 0.1.2. We haven't tried a newer version. |
 | Windows | Not checked | |
 
 ## Oldest versions
@@ -26,9 +27,35 @@ What was really checked, and how. Building isn't the same as working, so the two
 | Swift | Status | How |
 | --- | --- | --- |
 | 6.4 | Tested | macOS by hand with Xcode 27.3, Linux in CI |
-| 6.3, 6.2 | Only built | Swift Package Index. CI on macOS tests with the Xcode that GitHub's runner has. |
+| 6.3 | Tested on macOS and in an iOS simulator | CI, with the Xcode that GitHub's runner has. On 27 December 2026 that was Xcode 26.6. |
+| 6.2 | Only built, an old version | Swift Package Index built 0.1.2. |
 | 6.1 | Not checked | |
 | 6.0 | Tested on Linux | CI. This is the oldest version `Package.swift` allows. Xcode 16 itself wasn't tried. |
+
+Your own code can use the Swift 5 language mode. We tried that in a library.
+
+## Projects that use it
+
+Tried on 27 December 2026 with Xcode 27.3. Each one was a new project outside this repository that downloaded the version from GitHub.
+
+| Project | Version | Result |
+| --- | --- | --- |
+| A Swift package for a command line app on macOS | 0.6.0 | Built and run |
+| A library that depends on Turkuaz, in the Swift 5 language mode, and an app that uses both | 0.6.0 | Built and run. Both got the same copy of Turkuaz. |
+| An Xcode project for an iOS app, the example app with the package link changed to GitHub | 0.6.0 | Only built |
+| The example app, with the code of 0.6.1 from this repository | 0.6.1 | Built and run in a simulator with iOS 27.3 |
+
+CocoaPods and Carthage aren't supported.
+
+## Size and speed
+
+Measured on 27 December 2026 on a Mac with Apple silicon, in a release build with Swift 6.4.
+
+- Turkuaz adds about 200 KB to a small command line app. The size is the same whether you use one type or all of them.
+- The first search for a district takes about a millisecond, because it builds an index. The first use of every other type took less than that.
+- Checking 10,000 IBANs took 25 milliseconds.
+
+These are only one measurement each, so expect other numbers on your device.
 
 ## Stored values
 
@@ -36,4 +63,4 @@ Every type is encoded as its `rawValue`: a plain string, or the plate code for `
 
 ## Before 1.0
 
-The version is still 0.x. Breaking changes are avoided, and if one is needed it goes into a new minor version with a note in the release.
+The version is still 0.x. Breaking changes are avoided, and if one is needed it goes into a new minor version with a note in the release. [Versions and promises](VERSIONING.md) has the rules and the known risks.

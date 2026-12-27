@@ -1,0 +1,52 @@
+# Questions
+
+### Does a valid number mean that the person or account exists?
+
+No. It only means that the number is well formed. Turkuaz never asks a server, so don't use it to prove who someone is.
+
+### Why is 11111111111 refused?
+
+It's a placeholder for invoices, not an identity number. The same goes for `2222222222`. Allow them yourself, before you create a `TCKN` or a `VKN`.
+
+### A real number is refused. What now?
+
+Please [open an issue](https://github.com/HaydarTaha/Turkuaz/issues/new/choose), but never post the real number. Describe it, for example "a landline with area code 212", or make up one with the same problem. `init(validating:)` tells you the reason, which helps us.
+
+### Which bank does an IBAN belong to?
+
+`bankCode` gives the code, but not the name. We haven't found a list of names that we may copy.
+
+### Why are there no neighbourhoods, or a full list of postal codes?
+
+The post doesn't allow copying its lists. [Data sources](DATA_SOURCES.md) has the details.
+
+### What happens in 2028?
+
+`TurkishCalendar` throws `UnknownYear` until a new version has the dates. They are usually published in the summer of the year before. [Versions and promises](VERSIONING.md#holidays) has more.
+
+### Can the app work out the religious holidays itself?
+
+Turkuaz doesn't, because a calculated date can be a day off. If you already know a date, add it to `extraDaysOff`. That only works inside the covered years.
+
+### Is it safe to store these values?
+
+They are stored as plain text or numbers, without encryption. An identity number is personal data, so where you keep it and for how long is up to your app. Printing one shows only a part of it, but encoding and `dump` write all of it.
+
+### Does it work with UIKit, on a server, or with Objective-C?
+
+It has no user interface, so it works with UIKit and SwiftUI. The tests run on Linux too. There is no support for Objective-C, because its types are Swift structs.
+
+### Does it collect anything?
+
+No. It has no network code, no tracking and no dependencies.
+
+### Which version should I use?
+
+The latest. Only that one gets fixes. [Versions and promises](VERSIONING.md) says what can change, and [Moving from 0.2.1 or older](MIGRATION.md) helps with an old one.
+
+## Get help
+
+- **A question, a bug or an idea:** [open an issue](https://github.com/HaydarTaha/Turkuaz/issues/new/choose), in English or Turkish.
+- **A crash, or personal data that shows up where it shouldn't:** use the [private form](../SECURITY.md) instead.
+
+One person looks after Turkuaz in their free time, so an answer can take a while.

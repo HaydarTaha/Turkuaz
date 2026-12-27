@@ -13,7 +13,7 @@ Xcode'da File > Add Package Dependencies menüsünü açıp şu adresi yapışt�
 Ya da `Package.swift` dosyasındaki bağımlılıklara ekleyin:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.6.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.6.1")
 ```
 
 Sonra hedefinize (target) ekleyin:
@@ -195,10 +195,18 @@ address.formatted
 
 Geçerli bir değer, yalnızca kurallara uygun yazılmış demektir. Kişinin, şirketin, hesabın, telefon hattının veya aracın gerçekten var olduğunu göstermez.
 
+## Bilmeniz gerekenler
+
+- **Eski sürümden geçiş:** 0.2.1 ve öncesinin kaydettiği bazı hatalı IBAN, telefon ve plakalar artık açılmaz. [Geçiş sayfası](Docs/MIGRATION.md) hangileri olduğunu ve ne yapmanız gerektiğini anlatır (İngilizce).
+- **2028 tatilleri:** Tarihler yayımlanınca yeni bir sürümle gelir. Uygulamanızı güncellemezseniz `TurkishCalendar` 2028 için hata verir.
+- **Bilinen riskler:** Paket çok yeni ve henüz bağımsız bir geliştiriciden geri bildirim almadı. Hepsi [bu sayfada](Docs/VERSIONING.md#known-risks) (İngilizce).
+- **Yardım:** Sorunuzu Türkçe olarak [issue açıp](https://github.com/HaydarTaha/Turkuaz/issues/new/choose) sorabilirsiniz. Gerçek kişilere ait numara paylaşmayın.
+
 ## Daha fazlası
 
 Ayrıntılı rehberler İngilizcedir:
 
+- [Form hazırlama](Sources/Turkuaz/Turkuaz.docc/Forms.md)
 - [Kimlik ve vergi numaraları](Sources/Turkuaz/Turkuaz.docc/IdentityAndTaxNumbers.md)
 - [IBAN](Sources/Turkuaz/Turkuaz.docc/IBANs.md)
 - [Telefon numaraları](Sources/Turkuaz/Turkuaz.docc/PhoneNumbers.md)

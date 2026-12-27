@@ -16,11 +16,13 @@ public struct PostalCode: RawRepresentable, Hashable, Codable, Sendable, CustomS
         rawValue = digits.text
     }
 
+    /// Reads the same text as `init(validating:)`, and returns `nil` for the rest.
     public init?(rawValue: String) {
         guard let value = try? Self(validating: rawValue) else { return nil }
         self = value
     }
 
+    /// The same as `init(rawValue:)`, but shorter.
     public init?(_ text: String) {
         self.init(rawValue: text)
     }
@@ -30,5 +32,6 @@ public struct PostalCode: RawRepresentable, Hashable, Codable, Sendable, CustomS
         self = try decodeValidated(from: decoder) { try Self(validating: $0) }
     }
 
+    /// The same as `rawValue`.
     public var description: String { rawValue }
 }

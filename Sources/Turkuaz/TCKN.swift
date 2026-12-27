@@ -19,11 +19,13 @@ public struct TCKN: RawRepresentable, Hashable, Codable, Sendable, CustomStringC
         self.rawValue = digits.text
     }
 
+    /// Reads the same text as `init(validating:)`, and returns `nil` for the rest.
     public init?(rawValue: String) {
         guard let value = try? Self(validating: rawValue) else { return nil }
         self = value
     }
 
+    /// The same as `init(rawValue:)`, but shorter.
     public init?(_ text: String) {
         self.init(rawValue: text)
     }
@@ -43,5 +45,6 @@ public struct TCKN: RawRepresentable, Hashable, Codable, Sendable, CustomStringC
     /// The last two are hidden as well, because they are check digits and would narrow down the hidden ones.
     public var masked: String { rawValue.prefix(3) + "********" }
 
+    /// The same as `masked`, so that the number doesn't end up in logs.
     public var description: String { masked }
 }

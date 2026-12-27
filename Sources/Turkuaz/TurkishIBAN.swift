@@ -28,11 +28,13 @@ public struct TurkishIBAN: RawRepresentable, Hashable, Codable, Sendable, Custom
         self.rawValue = String(characters)
     }
 
+    /// Reads the same text as `init(validating:)`, and returns `nil` for the rest.
     public init?(rawValue: String) {
         guard let value = try? Self(validating: rawValue) else { return nil }
         self = value
     }
 
+    /// The same as `init(rawValue:)`, but shorter.
     public init?(_ text: String) {
         self.init(rawValue: text)
     }
@@ -54,6 +56,7 @@ public struct TurkishIBAN: RawRepresentable, Hashable, Codable, Sendable, Custom
     /// The first and last four characters, for example `TR33 **** 1326`.
     public var masked: String { rawValue.prefix(4) + " **** " + rawValue.suffix(4) }
 
+    /// The same as `masked`, so that the IBAN doesn't end up in logs.
     public var description: String { masked }
 }
 

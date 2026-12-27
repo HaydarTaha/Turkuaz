@@ -10,6 +10,7 @@ public struct TurkishMoney: RawRepresentable, Hashable, Comparable, Codable, Sen
     /// The whole amount in kuruş, the same as `kurus`.
     public let rawValue: Int64
 
+    /// Creates an amount from the whole number of kuruş, the same as `init(kurus:)`.
     public init(rawValue: Int64) {
         self.rawValue = rawValue
     }
@@ -52,12 +53,18 @@ public struct TurkishMoney: RawRepresentable, Hashable, Comparable, Codable, Sen
         self = value
     }
 
+    /// Decodes a whole number of kuruş. The error for anything else doesn't contain it.
+    public init(from decoder: any Decoder) throws {
+        self = try decodeValidated(from: decoder) { (kurus: Int64) in Self(kurus: kurus) }
+    }
+
     private init?(wholeKurus: Decimal) {
         // Plain digits on every platform, or `NaN`. The number conversions of NSDecimalNumber wrap around instead of failing.
         guard let kurus = Int64(wholeKurus.description) else { return nil }
         self.init(kurus: kurus)
     }
 
+    /// ₺0,00
     public static let zero = TurkishMoney(kurus: 0)
 
     /// The whole amount in kuruş, for example `125050` for 1.250,50 lira.
@@ -68,6 +75,7 @@ public struct TurkishMoney: RawRepresentable, Hashable, Comparable, Codable, Sen
         Decimal(sign: kurus < 0 ? .minus : .plus, exponent: -2, significand: Decimal(kurus.magnitude))
     }
 
+    /// Whether the left amount is smaller.
     public static func < (left: TurkishMoney, right: TurkishMoney) -> Bool { left.kurus < right.kurus }
 }
 
@@ -138,6 +146,7 @@ extension TurkishMoney {
     /// The amount with the lira sign, for example `₺1.250,50` or `-₺1.250,50`. It's the same on every device and in every language.
     public var formatted: String { formatted(.sign) }
 
+    /// The amount with the currency written the way you choose. Every style can be read back.
     public func formatted(_ style: Style) -> String {
         let (lira, kurus) = kurus.magnitude.quotientAndRemainder(dividingBy: 100)
         let digits = Array(String(lira))
