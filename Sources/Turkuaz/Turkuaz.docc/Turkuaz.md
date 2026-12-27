@@ -25,6 +25,7 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 - <doc:PhoneNumbers>
 - <doc:LicensePlates>
 - <doc:TurkishText>
+- <doc:ValidationErrors>
 
 ### Identity
 
@@ -43,3 +44,7 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 ### Vehicles
 
 - ``LicensePlate``
+
+### Errors
+
+- ``ValidationError``

@@ -13,15 +13,16 @@ public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, Custom
     public let rawValue: String
     public let kind: Kind
 
-    public init?(rawValue: String) {
-        var text = rawValue[...]
+    /// Accepts the same values as `init(rawValue:)`, but says what is wrong with the others.
+    public init(validating text: String) throws(ValidationError) {
+        var text = text[...]
         while let first = text.first, first == " " || first == "\u{A0}" { text.removeFirst() }
         let hasPlus = text.first == "+"
         if hasPlus { text.removeFirst() }
 
-        guard var digits = digits(in: String(text), ignoring: [" ", "\u{A0}", "-", ".", "(", ")"]) else { return nil }
+        guard var digits = digits(in: String(text), ignoring: [" ", "\u{A0}", "-", ".", "(", ")"]) else { throw .invalidCharacters }
         if hasPlus {
-            guard digits.starts(with: [9, 0]) else { return nil }
+            guard digits.starts(with: [9, 0]) else { throw .invalidPrefix }
             digits.removeFirst(2)
         } else if digits.count == 14, digits.starts(with: [0, 0, 9, 0]) {
             digits.removeFirst(4)
@@ -30,28 +31,39 @@ public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, Custom
         } else if digits.count == 11, digits[0] == 0 {
             digits.removeFirst()
         }
-        guard digits.count == 10 else { return nil }
+        guard digits.count == 10 else { throw .invalidLength }
 
         let code = digits[0] * 100 + digits[1] * 10 + digits[2]
         switch digits[0] {
         case 2, 3, 4:
             // Inside an area, numbers start with 2 to 9. Mobile numbers have no such rule.
-            guard Self.areaCodes.contains(code), digits[3] >= 2 else { return nil }
+            guard Self.areaCodes.contains(code) else { throw .unknownCode }
+            guard digits[3] >= 2 else { throw .invalidFormat }
             kind = .landline
         case 5:
             // New mobile ranges keep opening, so any other 5xx code counts as mobile.
             kind = Self.nonMobileCodes.contains(code) ? .nonGeographic : .mobile
         case 8, 9:
-            guard Self.nonGeographicCodes.contains(code) else { return nil }
+            guard Self.nonGeographicCodes.contains(code) else { throw .unknownCode }
             kind = .nonGeographic
         default:
-            return nil
+            throw .unknownCode
         }
         self.rawValue = digits.text
     }
 
+    public init?(rawValue: String) {
+        guard let value = try? Self(validating: rawValue) else { return nil }
+        self = value
+    }
+
     public init?(_ text: String) {
         self.init(rawValue: text)
+    }
+
+    /// Decodes a string. The error for an invalid one doesn't contain it.
+    public init(from decoder: any Decoder) throws {
+        self = try decodeValidated(from: decoder) { try Self(validating: $0) }
     }
 
     /// The way it's dialed inside Türkiye, for example `0532 123 45 67`.

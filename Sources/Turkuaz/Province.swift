@@ -7,9 +7,20 @@ public struct Province: RawRepresentable, Hashable, Codable, Sendable, CustomStr
     /// The plate code, from 1 to 81.
     public let rawValue: Int
 
+    /// Accepts the plate codes from 1 to 81, and throws `ValidationError.unknownCode` for the others.
+    public init(validating plateCode: Int) throws(ValidationError) {
+        guard (1...Self.names.count).contains(plateCode) else { throw .unknownCode }
+        rawValue = plateCode
+    }
+
     public init?(rawValue: Int) {
-        guard (1...Self.names.count).contains(rawValue) else { return nil }
-        self.rawValue = rawValue
+        guard let value = try? Self(validating: rawValue) else { return nil }
+        self = value
+    }
+
+    /// Decodes a plate code. The error for an invalid one doesn't contain it.
+    public init(from decoder: any Decoder) throws {
+        self = try decodeValidated(from: decoder) { (plateCode: Int) in try Self(validating: plateCode) }
     }
 
     public init?(plateCode: Int) {

@@ -10,20 +10,26 @@ public struct LicensePlate: RawRepresentable, Hashable, Codable, Sendable, Custo
     public let letters: String
     public let number: String
 
-    public init?(rawValue: String) {
-        let compact = rawValue.filter { $0 != " " && $0 != "\u{A0}" && $0 != "-" }
+    /// Accepts the same values as `init(rawValue:)`, but says what is wrong with the others.
+    public init(validating text: String) throws(ValidationError) {
+        let compact = text.filter { $0 != " " && $0 != "\u{A0}" && $0 != "-" }
         // Plates have a plain I and never İ. Turkish keyboards make it easy to type either, so both are read as I.
         let characters = compact.map { $0 == "ı" || $0 == "İ" ? "I" : Character($0.isASCII ? $0.uppercased() : String($0)) }
+
+        // The ASCII check comes first because "B" with an accent also sorts between A and Z.
+        guard characters.allSatisfy({ $0.isASCII && ($0.isWholeNumber || ("A"..."Z").contains($0)) && !["Q", "W", "X"].contains($0) }) else {
+            throw .invalidCharacters
+        }
 
         let province = characters.prefix(2)
         let letters = characters.dropFirst(2).prefix { !$0.isWholeNumber }
         let number = characters.dropFirst(2 + letters.count)
 
-        guard province.allSatisfy({ ("0"..."9").contains($0) }), let code = Int(String(province)), Self.provinces.indices.contains(code - 1),
-              letters.allSatisfy({ ("A"..."Z").contains($0) && !["Q", "W", "X"].contains($0) }),
-              number.allSatisfy({ ("0"..."9").contains($0) }), number.contains(where: { $0 != "0" }),
+        guard province.count == 2, let code = Int(String(province)) else { throw .invalidFormat }
+        guard Self.provinces.indices.contains(code - 1) else { throw .unknownCode }
+        guard number.allSatisfy({ $0.isWholeNumber }), number.contains(where: { $0 != "0" }),
               Self.digitCounts[letters.count]?.contains(number.count) == true
-        else { return nil }
+        else { throw .invalidFormat }
 
         self.provinceCode = code
         self.letters = String(letters)
@@ -31,8 +37,18 @@ public struct LicensePlate: RawRepresentable, Hashable, Codable, Sendable, Custo
         self.rawValue = String(characters)
     }
 
+    public init?(rawValue: String) {
+        guard let value = try? Self(validating: rawValue) else { return nil }
+        self = value
+    }
+
     public init?(_ text: String) {
         self.init(rawValue: text)
+    }
+
+    /// Decodes a string. The error for an invalid one doesn't contain it.
+    public init(from decoder: any Decoder) throws {
+        self = try decodeValidated(from: decoder) { try Self(validating: $0) }
     }
 
     /// The province the vehicle was registered in, for example `İstanbul`.
