@@ -116,7 +116,7 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 
 [Data sources](Docs/DATA_SOURCES.md) has the details, with dates and what each source allows.
 
-If you spot a rule that is wrong or out of date, please open an issue.
+If you spot a rule that is wrong or out of date, please open an issue. [Contributing](CONTRIBUTING.md) explains how to send a fix, and the [changelog](CHANGELOG.md) lists what changed in each version.
 
 ## License
 

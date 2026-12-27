@@ -1,0 +1,55 @@
+# Changelog
+
+Versions follow [semantic versioning](https://semver.org). Before 1.0, a breaking change goes into a new minor version. A rule that becomes stricter because the old one was wrong goes into a patch, and is listed here.
+
+## Unreleased
+
+### Added
+
+- `init(validating:)` on every type. It accepts the same values as before, and throws a `ValidationError` that says what is wrong with the others.
+- `masked` on `VKN` and `PhoneNumber`.
+
+### Changed
+
+- The error for a value that fails to decode no longer contains that value.
+
+### Fixed
+
+- `LicensePlate` no longer accepts letters and digits with an extra accent mark on them. If you stored such a plate, decoding it now fails.
+
+## 0.2.1 - 2026-12-27
+
+Some values that 0.2.0 accepted now return `nil`, and stored copies of them fail to decode.
+
+### Fixed
+
+- `Province` no longer crashes on `Int.min`, also when it comes from JSON.
+- `TurkishIBAN` rejects the check digits 00, 01 and 99, which are never given out.
+- `PhoneNumber` accepts only the codes starting with 8 or 9 that the regulator lists.
+
+## 0.2.0 - 2026-12-27
+
+### Added
+
+- `Province`, with the 81 provinces and their 973 districts.
+- A guide for each type, and a Turkish page.
+
+### Changed
+
+- The tests also run on Linux.
+
+## 0.1.2 - 2026-12-26
+
+### Fixed
+
+- `TurkishIBAN` rejects IBANs whose reserved digit isn't zero. Stored copies of them fail to decode.
+
+## 0.1.1 - 2026-12-26
+
+### Added
+
+- Documentation and badges for the Swift Package Index.
+
+## 0.1.0 - 2026-12-26
+
+First version, with `TCKN`, `VKN`, `TurkishIBAN`, `PhoneNumber`, `LicensePlate` and the Turkish text methods.

@@ -1,0 +1,32 @@
+name: Wrong result
+description: A valid value is rejected, an invalid one is accepted, or something is formatted wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public. Please don't post a real identity number, IBAN, phone number or plate.** Use a made up value, or replace digits that don't matter with `x`. Türkçe de yazabilirsiniz.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+      placeholder: |
+        PhoneNumber("0xxx 123 45 67") returns nil. I expected a landline number.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to an official page that shows the right rule, if you know one.
+  - type: input
+    id: version
+    attributes:
+      label: Turkuaz version
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and Swift version
+      placeholder: iOS 27.3, Swift 6.4
