@@ -4,7 +4,7 @@
 [![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FHaydarTaha%2FTurkuaz%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/HaydarTaha/Turkuaz)
 [![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FHaydarTaha%2FTurkuaz%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/HaydarTaha/Turkuaz)
 
-Turkuaz is a Swift package that checks and formats what people type into Turkish apps: identity numbers (TCKN), tax numbers (VKN), IBANs, phone numbers and licence plates. It also knows the 81 provinces and their districts, and gets i, ı, I and İ right.
+Turkuaz is a Swift package that checks and formats what people type into Turkish apps: identity numbers (TCKN), tax numbers (VKN), IBANs, phone numbers and licence plates. It also knows the 81 provinces and their districts, writes addresses, and gets i, ı, I and İ right.
 
 [Türkçe](README.tr.md)
 
@@ -76,7 +76,7 @@ In Xcode, choose File > Add Package Dependencies and paste `https://github.com/H
 Or add it to the dependencies in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.3.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.4.0")
 ```
 
 and to your target:

@@ -4,11 +4,19 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.4.0 - 2026-12-27
+
+Nothing that worked in 0.3.0 changes.
+
 ### Added
 
 - `District`, a district together with its province. `Province.districts` still gives plain names.
 - `TurkishAddress`, which writes an address the way the post asks. Printing it shows only the district and province.
 - `PostalCode`, which checks for five digits that start with the plate code of a province.
+- Guides for provinces and districts, and for addresses.
+- `Scripts/update_districts.py`, which rebuilds the district list from the official page. It isn't part of the package that apps use.
 
 ## 0.3.0 - 2026-12-27
 
