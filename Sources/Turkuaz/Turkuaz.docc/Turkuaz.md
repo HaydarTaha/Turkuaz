@@ -1,6 +1,6 @@
 # ``Turkuaz``
 
-Checks and formats the things people type into Turkish apps.
+Checks and formats Turkish identity numbers, tax numbers, IBANs, phone numbers and licence plates.
 
 ## Overview
 
@@ -17,6 +17,14 @@ Province(plateCode: 34)?.districts        // the 39 districts of İstanbul
 A valid value is well formed. It doesn't mean that the person, company, account or vehicle exists.
 
 ## Topics
+
+### Guides
+
+- <doc:IdentityAndTaxNumbers>
+- <doc:IBANs>
+- <doc:PhoneNumbers>
+- <doc:LicensePlates>
+- <doc:TurkishText>
 
 ### Identity
 
