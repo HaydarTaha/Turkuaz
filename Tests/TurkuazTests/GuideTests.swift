@@ -1,0 +1,86 @@
+import Foundation
+import Testing
+import Turkuaz
+
+/// Keeps the examples in the guides and in README.tr.md true. All numbers are made up or published as examples.
+@Suite struct GuideTests {
+    @Test func identityNumbers() throws {
+        let id = try #require(TCKN("100 000 001 46"))
+        #expect(id.rawValue == "10000000146")
+        #expect("\(id)" == "100********")
+        #expect(TCKN("10000000147") == nil)
+        #expect(TCKN("1000000014") == nil)
+        #expect(TCKN("01000000146") == nil)
+        #expect(TCKN("11111111111") == nil)
+
+        #expect(VKN("123 456 7890")?.rawValue == "1234567890")
+        #expect(VKN("1234567891") == nil)
+        #expect(VKN("2222222222") == nil)
+        // Unlike an identity number, a tax number is printed in full.
+        #expect(VKN("1234567890")?.description == "1234567890")
+    }
+
+    @Test func decoding() throws {
+        struct Customer: Codable {
+            var id: TCKN
+            var iban: TurkishIBAN
+        }
+        let good = Data(#"{"id":"10000000146","iban":"TR330006100519786457841326"}"#.utf8)
+        #expect(try JSONDecoder().decode(Customer.self, from: good).id.rawValue == "10000000146")
+        let bad = Data(#"{"id":"10000000147","iban":"TR330006100519786457841326"}"#.utf8)
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(Customer.self, from: bad) }
+    }
+
+    @Test func ibans() throws {
+        let iban = try #require(TurkishIBAN("tr33 0006 1005 1978 6457 8413 26"))
+        #expect(iban.rawValue == "TR330006100519786457841326")
+        #expect(iban.formatted == "TR33 0006 1005 1978 6457 8413 26")
+        #expect(iban.bankCode == "00061")
+        #expect(iban.accountNumber == "0519786457841326")
+        #expect("\(iban)" == "TR33 **** 1326")
+        #expect(TurkishIBAN("TR340006100519786457841326") == nil)
+        #expect(TurkishIBAN("DE89370400440532013000") == nil)
+        #expect(TurkishIBAN("330006100519786457841326") == nil)
+        #expect(TurkishIBAN("TR33-0006-1005-1978-6457-8413-26") == nil)
+    }
+
+    @Test func phoneNumbers() throws {
+        for text in ["5321234567", "0532 123 45 67", "+90 (532) 123 45 67", "00905321234567"] {
+            #expect(PhoneNumber(text)?.e164 == "+905321234567")
+        }
+        let phone = try #require(PhoneNumber("5321234567"))
+        #expect(phone.formatted == "0532 123 45 67")
+        #expect(phone.internationalFormatted == "+90 532 123 45 67")
+        #expect(phone.kind == .mobile)
+        #expect(PhoneNumber("0216 345 67 89")?.kind == .landline)
+        #expect(PhoneNumber("0850 123 45 67")?.kind == .nonGeographic)
+        #expect(PhoneNumber("0213 345 67 89") == nil)
+        #expect(PhoneNumber("+1 532 123 4567") == nil)
+        #expect(PhoneNumber("444 0 123") == nil)
+        #expect(PhoneNumber("112") == nil)
+    }
+
+    @Test func licensePlates() throws {
+        let plate = try #require(LicensePlate("34abc123"))
+        #expect(plate.rawValue == "34ABC123")
+        #expect(plate.formatted == "34 ABC 123")
+        #expect(plate.provinceCode == 34)
+        #expect(plate.province == "İstanbul")
+        #expect(plate.letters == "ABC")
+        #expect(plate.number == "123")
+        #expect(LicensePlate("34 ık 123")?.formatted == "34 IK 123")
+        #expect(LicensePlate("82 AB 123") == nil)
+        #expect(LicensePlate("34 AW 123") == nil)
+        #expect(LicensePlate("34 ABC 1234") == nil)
+    }
+
+    @Test func turkishText() {
+        #expect("ışık istanbul".turkishUppercased() == "IŞIK İSTANBUL")
+        #expect("IŞIK İSTANBUL".turkishLowercased() == "ışık istanbul")
+
+        let cities = ["İstanbul", "Iğdır", "Şanlıurfa"]
+        let query = "SANLI".turkishSearchKey()
+        #expect(cities.filter { $0.turkishSearchKey().contains(query) } == ["Şanlıurfa"])
+        #expect("kız".turkishSearchKey() == "kiz")
+    }
+}

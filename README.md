@@ -4,7 +4,9 @@
 [![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FHaydarTaha%2FTurkuaz%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/HaydarTaha/Turkuaz)
 [![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FHaydarTaha%2FTurkuaz%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/HaydarTaha/Turkuaz)
 
-Checks and formats the things people type into Turkish apps: identity numbers, tax numbers, IBANs, phone numbers and licence plates. It also gets i, ı, I and İ right.
+Turkuaz is a Swift package that checks and formats what people type into Turkish apps: identity numbers (TCKN), tax numbers (VKN), IBANs, phone numbers and licence plates. It also gets i, ı, I and İ right.
+
+[Türkçe](README.tr.md)
 
 ```swift
 import Turkuaz
@@ -33,14 +35,29 @@ VKN("1234567890")                   // valid
 
 Each type can only be created from a valid value, so once you have a `TCKN` you don't need to check it again. They are all `Codable`, `Hashable` and `Sendable`, and they are stored as plain strings.
 
+| What | Use | Guide |
+| --- | --- | --- |
+| Identity number (T.C. kimlik no) | `TCKN` | [Identity and tax numbers](Sources/Turkuaz/Turkuaz.docc/IdentityAndTaxNumbers.md) |
+| Tax number (vergi kimlik no) | `VKN` | [Identity and tax numbers](Sources/Turkuaz/Turkuaz.docc/IdentityAndTaxNumbers.md) |
+| IBAN | `TurkishIBAN` | [IBANs](Sources/Turkuaz/Turkuaz.docc/IBANs.md) |
+| Phone number | `PhoneNumber` | [Phone numbers](Sources/Turkuaz/Turkuaz.docc/PhoneNumbers.md) |
+| Licence plate | `LicensePlate` | [Licence plates](Sources/Turkuaz/Turkuaz.docc/LicensePlates.md) |
+| Turkish upper and lower case, search | `String` methods | [Turkish text](Sources/Turkuaz/Turkuaz.docc/TurkishText.md) |
+
 ## Install
 
 In Xcode, choose File > Add Package Dependencies and paste `https://github.com/HaydarTaha/Turkuaz`.
 
-Or add it to `Package.swift`:
+Or add it to the dependencies in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.1.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.1.2")
+```
+
+and to your target:
+
+```swift
+.product(name: "Turkuaz", package: "Turkuaz")
 ```
 
 Turkuaz needs iOS 15, macOS 12, tvOS 15, watchOS 8 or visionOS 1, and Xcode 16. It has no dependencies.
