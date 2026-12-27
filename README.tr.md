@@ -1,0 +1,108 @@
+# Turkuaz
+
+[English](README.md)
+
+Turkuaz; TC kimlik numarası (TCKN), vergi kimlik numarası (VKN), Türk IBAN'ı, telefon numarası ve araç plakası doğrulayan ve biçimlendiren bir Swift paketidir. i, ı, I ve İ harflerini de doğru çevirir.
+
+Her şey cihazda çalışır, ağ bağlantısı kullanmaz. Başka bir pakete bağımlı değildir ve MIT lisanslıdır.
+
+## Kurulum
+
+Xcode'da File > Add Package Dependencies menüsünü açıp şu adresi yapıştırın: `https://github.com/HaydarTaha/Turkuaz`
+
+Ya da `Package.swift` dosyasındaki bağımlılıklara ekleyin:
+
+```swift
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.1.2")
+```
+
+Sonra hedefinize (target) ekleyin:
+
+```swift
+.product(name: "Turkuaz", package: "Turkuaz")
+```
+
+En az iOS 15, macOS 12, tvOS 15, watchOS 8 veya visionOS 1 ve Xcode 16 gerekir.
+
+## TC kimlik ve vergi numarası doğrulama
+
+```swift
+import Turkuaz
+
+TCKN("10000000146")      // geçerli
+TCKN("10000000147")      // nil, son hane yanlış
+VKN("1234567890")        // geçerli
+VKN("1234567891")        // nil
+
+if let id = TCKN("100 000 001 46") {
+    id.rawValue          // "10000000146"
+    print(id)            // 100********
+}
+```
+
+- Boşluk ve kısa çizgi yok sayılır. Başka bir karakter varsa sonuç `nil` olur.
+- `TCKN` yazdırıldığında yalnızca ilk üç hane görünür. `VKN` ise olduğu gibi yazdırılır.
+- Faturalarda kullanılan `11111111111` ve `2222222222` geçerli numara değildir, `nil` döner. Gerekiyorsa bunlara siz izin verin.
+
+SwiftUI'da bir alanı şöyle kontrol edebilirsiniz:
+
+```swift
+import SwiftUI
+import Turkuaz
+
+struct IdentityField: View {
+    @State private var text = ""
+
+    var body: some View {
+        TextField("TC kimlik no", text: $text)
+        if !text.isEmpty, TCKN(text) == nil {
+            Text("Geçersiz kimlik numarası")
+        }
+    }
+}
+```
+
+## IBAN doğrulama
+
+```swift
+let iban = TurkishIBAN("tr33 0006 1005 1978 6457 8413 26")
+iban?.rawValue         // "TR330006100519786457841326"
+iban?.formatted        // "TR33 0006 1005 1978 6457 8413 26"
+iban?.bankCode         // "00061"
+iban?.masked           // "TR33 **** 1326"
+
+TurkishIBAN("TR340006100519786457841326")    // nil, kontrol haneleri yanlış
+```
+
+- Yalnızca `TR` ile başlayan 26 karakterlik IBAN'lar kabul edilir.
+- Boşluklar yok sayılır, kısa çizgi kabul edilmez.
+- Banka kodunu verir, bankanın adını veya SWIFT (BIC) kodunu vermez.
+
+## Telefon, plaka ve Türkçe metin
+
+```swift
+PhoneNumber("+90 (532) 123 45 67")?.formatted    // "0532 123 45 67"
+PhoneNumber("0532 123 45 67")?.e164              // "+905321234567"
+
+LicensePlate("34abc123")?.formatted              // "34 ABC 123"
+LicensePlate("34abc123")?.province               // "İstanbul"
+
+"ışık istanbul".turkishUppercased()              // "IŞIK İSTANBUL"
+"İSTANBUL".turkishSearchKey()                    // "istanbul"
+```
+
+## Neyi garanti etmez?
+
+Geçerli bir değer, yalnızca kurallara uygun yazılmış demektir. Kişinin, şirketin, hesabın, telefon hattının veya aracın gerçekten var olduğunu göstermez.
+
+## Daha fazlası
+
+Ayrıntılı rehberler İngilizcedir:
+
+- [Kimlik ve vergi numaraları](Sources/Turkuaz/Turkuaz.docc/IdentityAndTaxNumbers.md)
+- [IBAN](Sources/Turkuaz/Turkuaz.docc/IBANs.md)
+- [Telefon numaraları](Sources/Turkuaz/Turkuaz.docc/PhoneNumbers.md)
+- [Plakalar](Sources/Turkuaz/Turkuaz.docc/LicensePlates.md)
+- [Türkçe metin](Sources/Turkuaz/Turkuaz.docc/TurkishText.md)
+
+Kuralların kaynakları [README](README.md#where-the-rules-come-from) içindedir. Yanlış veya eski bir kural görürseniz lütfen bir issue açın.
