@@ -30,7 +30,7 @@ Turkuaz doesn't, because a calculated date can be a day off. If you already know
 
 ### Is it safe to store these values?
 
-They are stored as plain text or numbers, without encryption. An identity number is personal data, so where you keep it and for how long is up to your app. Printing one shows only a part of it, but encoding and `dump` write all of it.
+They are stored as plain text or numbers, without encryption. An identity number is personal data, so where you keep it and for how long is up to your app. Printing one shows only a part of it, but encoding, `dump` and `Mirror` give all of it.
 
 ### Does it work with UIKit, on a server, or with Objective-C?
 

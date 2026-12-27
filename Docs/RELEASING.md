@@ -12,6 +12,7 @@
 - [ ] [Compatibility](COMPATIBILITY.md) says what was really tested, with dates.
 - [ ] [Data sources](DATA_SOURCES.md) lists every new rule and list, and `Scripts/update_districts.py` finds no new changes to the districts.
 - [ ] [Holidays](HOLIDAYS.md#adding-a-year) has next year, if its dates are out.
+- [ ] [Law 2429](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2429.pdf) still has the same holidays. Read it again right before 1.0.0: bills in parliament want to add 21 March (Nevruz), and it could already count in 2027. On 27 December 2026 the law didn't have it.
 - [ ] In [CHANGELOG.md](../CHANGELOG.md), "Unreleased" has become the new version and its date.
 - [ ] The install line in both README files has the right version, and "from version x" notes match it.
 

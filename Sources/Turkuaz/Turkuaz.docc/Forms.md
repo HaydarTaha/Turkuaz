@@ -101,6 +101,7 @@ Clear the district when the province changes. A ``District`` knows its province,
 
 ### Before you send it
 
-- Send `rawValue`, or the encoded value, which is the same. `formatted` is only for people.
+- Encoding a value writes its `rawValue`, which is right for a server in most cases. `formatted` is only for people.
+- A phone number is the exception. Its `rawValue` has no country code: `5321234567`, also when the person typed `+905321234567`. Most servers expect `e164`, so send that unless yours asks for the 10 digits. <doc:PhoneNumbers> has an example.
 - Check everything again on your server. A request doesn't have to come from your app.
 - Show `masked` on a summary screen, and keep the whole numbers out of your logs.

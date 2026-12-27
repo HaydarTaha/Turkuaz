@@ -53,7 +53,7 @@ func warning(for address: TurkishAddress) -> String? {
 
 ### Personal data
 
-Printing an address shows only the district and province, such as `Kadıköy/İstanbul`, so a whole address doesn't end up in your logs by accident. `formatted`, encoding and `dump` give all of it.
+Printing an address shows only the district and province, such as `Kadıköy/İstanbul`, so a whole address doesn't end up in your logs by accident. `formatted`, encoding, `dump` and `Mirror` give all of it.
 
 ### What it can't tell you
 

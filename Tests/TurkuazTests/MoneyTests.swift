@@ -161,7 +161,7 @@ private let samples: [TurkishMoney] = {
         (",50", .invalidFormat), ("5,", .invalidFormat), ("5,,5", .invalidFormat), ("1 250", .invalidFormat), ("--5", .invalidFormat), ("5-", .invalidFormat),
         ("₺-5", .invalidFormat), ("- 5", .invalidFormat), ("₺5 TL", .invalidFormat), ("5 TL TL", .invalidFormat), ("LT 5", .invalidFormat),
         ("5 USD", .invalidCharacters), ("$5", .invalidCharacters), ("٥", .invalidCharacters), ("5\u{301}", .invalidCharacters), ("1e5", .invalidCharacters),
-        ("+5", .invalidCharacters), ("5\n", .invalidCharacters),
+        ("+5", .invalidCharacters), ("5\n5", .invalidCharacters),
         ("", .invalidLength), ("  ", .invalidLength), ("-", .invalidLength), ("TL", .invalidLength),
         ("92233720368547758,08", .invalidLength), ("-92233720368547758,09", .invalidLength), ("92233720368547759", .invalidLength),
     ] as [(String, ValidationError)])

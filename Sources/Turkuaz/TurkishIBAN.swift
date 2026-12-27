@@ -7,7 +7,7 @@ public struct TurkishIBAN: RawRepresentable, Hashable, Codable, Sendable, Custom
 
     /// Accepts the same values as `init(rawValue:)`, but says what is wrong with the others.
     public init(validating text: String) throws(ValidationError) {
-        let characters = text
+        let characters = text.trimmed
             .filter { $0 != " " && $0 != "\u{A0}" }
             .map { $0.isASCII ? Character($0.uppercased()) : $0 }
         // Digits stand for themselves and letters count up from A = 10, as ISO 13616 asks.

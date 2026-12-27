@@ -4,7 +4,23 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 
 ## Unreleased
 
-Nothing yet.
+These came out of a review of 1.0.0-rc.1.
+
+### Changed
+
+- `PhoneNumber` also reads a 0 after the country code and a plus inside the parentheses, as in `+90 (0312) 345 67 89` and `(+90 312) 345 67 89`. Official pages write numbers like that.
+- Spaces and line breaks around a value are ignored in every type that reads what people type. Before, a line break at the end of copied text made most of them fail. `TurkishDate` stays strict.
+
+### Fixed
+
+- `kind` of a `PhoneNumber` that starts with 570 to 575 is `nonGeographic`. It was `mobile`, but the regulator gives these codes to lines between machines. The numbers are still accepted, and stored the same way.
+- An empty `LicensePlate` throws `invalidLength`, like the other types. It was `invalidFormat`.
+
+### Documentation
+
+- The section about 1.0.0-rc.1 below promised too much: that all code keeps compiling. [Versions and promises](Docs/VERSIONING.md) now says what we can keep.
+- The guides explain what to send to a server for a phone number, and what happens when a server sends lira.
+- The tests passed on an iPhone.
 
 ## 1.0.0-rc.1 - 2026-12-27
 
@@ -14,7 +30,7 @@ Swift Package Manager doesn't install it by itself. [Trying a release candidate]
 
 ### What 1.0 will promise
 
-- Code that compiles with 1.0.0 keeps compiling with every 1.x version. The one exception is a `switch` that lists every `TurkishMoney.Style`.
+- Nothing public is removed or changed in 1.x. Something new can in rare cases need a small change in your code, such as in a `switch` that lists every `TurkishMoney.Style`.
 - Values saved by 1.0.0 keep the form they are stored in.
 - `ValidationError` gets no new cases in 1.x.
 - A rule that becomes stricter goes into a minor version, with a note about the saved values that no longer open.

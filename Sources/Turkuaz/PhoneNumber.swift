@@ -4,11 +4,12 @@
 public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible {
     /// What the first three digits are used for.
     public enum Kind: Sendable {
-        /// Starts with 5.
+        /// Starts with 5, apart from the few codes that are `nonGeographic`.
         case mobile
         /// Has an area code, such as 212.
         case landline
-        /// Numbers that aren't tied to a place or a mobile line, such as 0850, 0800 and the 0512 paging range.
+        /// Numbers that belong neither to a place nor to a person's mobile line: codes such as 0850 and 0800, paging (0512), and
+        /// lines between machines (0570 to 0575).
         case nonGeographic
     }
 
@@ -19,22 +20,24 @@ public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, Custom
 
     /// Accepts the same values as `init(rawValue:)`, but says what is wrong with the others.
     public init(validating text: String) throws(ValidationError) {
-        var text = text[...]
-        while let first = text.first, first == " " || first == "\u{A0}" { text.removeFirst() }
-        let hasPlus = text.first == "+"
-        if hasPlus { text.removeFirst() }
+        // The plus can also be inside the parentheses, as in `(+90 312) 345 67 89`.
+        let start = text.trimmed.drop { $0 == "(" || $0 == " " || $0 == "\u{A0}" }
+        let hasPlus = start.first == "+"
 
-        guard var digits = digits(in: String(text), ignoring: [" ", "\u{A0}", "-", ".", "(", ")"]) else { throw .invalidCharacters }
+        guard var digits = digits(in: String(hasPlus ? start.dropFirst() : start), ignoring: [" ", "\u{A0}", "-", ".", "(", ")"]) else {
+            throw .invalidCharacters
+        }
+        // Without a plus, 90 is only the country code if there are too many digits for a number that starts with 900.
         if hasPlus {
             guard digits.starts(with: [9, 0]) else { throw .invalidPrefix }
             digits.removeFirst(2)
-        } else if digits.count == 14, digits.starts(with: [0, 0, 9, 0]) {
+        } else if (14...15).contains(digits.count), digits.starts(with: [0, 0, 9, 0]) {
             digits.removeFirst(4)
-        } else if digits.count == 12, digits.starts(with: [9, 0]) {
+        } else if (12...13).contains(digits.count), digits.starts(with: [9, 0]) {
             digits.removeFirst(2)
-        } else if digits.count == 11, digits[0] == 0 {
-            digits.removeFirst()
         }
+        // Many people also write the 0 after the country code, as in `+90 (0312) 345 67 89`.
+        if digits.count == 11, digits[0] == 0 { digits.removeFirst() }
         guard digits.count == 10 else { throw .invalidLength }
 
         let code = digits[0] * 100 + digits[1] * 10 + digits[2]
@@ -92,8 +95,9 @@ public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, Custom
     /// The non-geographic codes BTK lists at https://www.btk.gov.tr/genel-numaralandirma-plani.
     private static let nonGeographicCodes: Set<Int> = [800, 811, 822, 850, 888, 898, 900]
 
-    /// Paging, satellite and railway numbers. BTK's list leaves out 592, but the numbering regulation gives it to satellite phones.
-    private static let nonMobileCodes: Set<Int> = [512, 592, 594]
+    /// Paging, machine to machine, satellite and railway numbers, from the same list. It leaves out 592, but the numbering regulation gives
+    /// that to satellite phones.
+    private static let nonMobileCodes: Set<Int> = [512, 570, 571, 572, 573, 574, 575, 592, 594]
 
     /// The area codes BTK lists at https://www.btk.gov.tr/cografi-numaralar, plus 392 for Northern Cyprus.
     private static let areaCodes: Set<Int> = [

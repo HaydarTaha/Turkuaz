@@ -4,7 +4,7 @@
 public enum ValidationError: Error, Hashable, Sendable {
     /// There is a character that can't be in this kind of value.
     case invalidCharacters
-    /// There are too few or too many characters.
+    /// There are too few or too many characters, or an amount of money is too large.
     case invalidLength
     /// The start is wrong: a `TCKN` that starts with 0, an IBAN without `TR`, or a phone number with another country's code.
     case invalidPrefix

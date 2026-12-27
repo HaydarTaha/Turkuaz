@@ -6,7 +6,7 @@ Turkuaz follows [semantic versioning](https://semver.org). This page says what t
 
 | | Now, before 1.0 | From 1.0 |
 | --- | --- | --- |
-| Your code stops compiling | A new minor version, such as 0.7.0 | A new major version, such as 2.0.0 |
+| Something public is removed or changed | A new minor version, such as 0.7.0 | A new major version, such as 2.0.0 |
 | Something new in the public API | Minor | Minor |
 | Holidays for one more year | Minor | Minor |
 | New provinces, districts or phone codes | Minor | Minor |
@@ -14,7 +14,9 @@ Turkuaz follows [semantic versioning](https://semver.org). This page says what t
 | A wrong holiday date | Patch, with a note | Patch, with a note |
 | A crash, or personal data in an error | Patch | Patch |
 
-A higher minimum version of iOS, another platform or Swift counts as a change that stops your code from compiling.
+A higher minimum version of iOS, another platform or Swift counts as such a change too.
+
+Something new can in rare cases need a small change in your code, even in a minor version. For example, `let f = TurkishMoney.multiplied(by:)` stops compiling if there is ever a second `multiplied(by:)`, because Swift can't tell which one you mean. Normal calls such as `price.multiplied(by: 3)` go on working.
 
 Swift Package Manager installs new minor and patch versions by itself with `from:`. If your app must not get new rules or dates without a review, use `exact:` and read the [changelog](../CHANGELOG.md) before each update.
 

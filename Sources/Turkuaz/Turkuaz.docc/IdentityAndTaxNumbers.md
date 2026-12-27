@@ -64,7 +64,7 @@ Printing a ``TCKN`` shows only the first three digits. Printing a ``VKN`` shows 
 VKN("1234567890")?.masked    // "123*******"
 ```
 
-`rawValue`, encoding and `dump` always give the whole number.
+`rawValue`, encoding, `dump` and `Mirror` always give the whole number.
 
 ### What it can't tell you
 

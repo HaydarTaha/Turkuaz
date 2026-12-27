@@ -5,7 +5,7 @@ public struct VKN: RawRepresentable, Hashable, Codable, Sendable, CustomStringCo
 
     /// Accepts the same values as `init(rawValue:)`, but says what is wrong with the others.
     public init(validating text: String) throws(ValidationError) {
-        guard let digits = digits(in: text) else { throw .invalidCharacters }
+        guard let digits = digits(in: text.trimmed) else { throw .invalidCharacters }
         guard digits.count == 10 else { throw .invalidLength }
         var sum = 0
         for (index, digit) in digits[..<9].enumerated() {

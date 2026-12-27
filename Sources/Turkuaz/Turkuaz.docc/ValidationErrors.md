@@ -35,13 +35,17 @@ Turkuaz has no messages of its own. The right words depend on your app and its l
 | ``VKN`` | `invalidCharacters`, `invalidLength`, `invalidChecksum` |
 | ``TurkishIBAN`` | `invalidCharacters`, `invalidLength`, `invalidPrefix`, `invalidFormat`, `invalidChecksum` |
 | ``PhoneNumber`` | `invalidCharacters`, `invalidLength`, `invalidPrefix`, `unknownCode`, `invalidFormat` |
-| ``LicensePlate`` | `invalidCharacters`, `unknownCode`, `invalidFormat` |
+| ``LicensePlate`` | `invalidCharacters`, `invalidLength`, `unknownCode`, `invalidFormat` |
 | ``Province`` | `unknownCode` |
 | ``PostalCode`` | `invalidCharacters`, `invalidLength`, `unknownCode` |
 | ``TurkishMoney`` | `invalidCharacters`, `invalidLength`, `invalidFormat` |
 | ``TurkishDate`` | `invalidCharacters`, `invalidLength`, `invalidFormat` |
 
 If more than one thing is wrong, you get the first one that Turkuaz finds.
+
+Empty text is `invalidLength` for every type that reads text. For a ``LicensePlate`` that is the only case: one with too few or too many digits is `invalidFormat`. An amount that is too large for ``TurkishMoney`` is `invalidLength` too, because there is no separate reason for it.
+
+Spaces and line breaks around the value are ignored, because copied text often has them. Only ``TurkishDate`` refuses them.
 
 ### Decode JSON
 
