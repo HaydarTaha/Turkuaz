@@ -54,7 +54,7 @@ No. It has no network code, no tracking and no dependencies.
 
 ### Which version should I use?
 
-The latest one without a hyphen. Only that one gets fixes. A version such as `1.0.0-rc.4` is for [trying the next one](VERSIONING.md#release-candidates). [Versions and promises](VERSIONING.md) says what can change, and [Moving to a newer version](MIGRATION.md) helps with an old one.
+The latest one without a hyphen. Only that one gets fixes. A version such as `1.1.0-rc.1` is for [trying the next one](VERSIONING.md#release-candidates). [Versions and promises](VERSIONING.md) says what can change, and [Moving to a newer version](MIGRATION.md) helps with an old one.
 
 ## Get help
 

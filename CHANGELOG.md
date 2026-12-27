@@ -1,10 +1,41 @@
 # Changelog
 
-Versions follow [semantic versioning](https://semver.org). Before 1.0, a breaking change goes into a new minor version. A rule that becomes stricter because the old one was wrong goes into a patch, and is listed here. [Versions and promises](Docs/VERSIONING.md) says what changes with 1.0.
+Versions follow [semantic versioning](https://semver.org). [Versions and promises](Docs/VERSIONING.md) says what a new version can change.
 
 ## Unreleased
 
 Nothing yet.
+
+## 1.0.0 - 2026-12-28
+
+**You have to change the line in your project to get this version.** `from: "0.9.1"` doesn't install it, and neither does `exact:` with a release candidate:
+
+```swift
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "1.0.0")
+```
+
+If another package in your project uses Turkuaz, that package has to change its line first.
+
+The code is the same as in 0.9.1 and 1.0.0-rc.4, so nothing else changes if you come from one of them. If you come from an older version, read [Moving to a newer version](Docs/MIGRATION.md) first. From 0.7.0 or older, printed phone numbers and tax numbers change, and the compiler doesn't tell you.
+
+### What 1.0 promises
+
+- Nothing public is removed or changed before 2.0.0. Something new can in rare cases need a small change in your code.
+- Values saved by 1.0.0 keep the form they are stored in.
+- `ValidationError` gets no new cases before 2.0.0.
+- A rule that becomes stricter goes into a minor version, with a note about the saved values that no longer open.
+- Printing a `TCKN`, `VKN`, `TurkishIBAN`, `PhoneNumber` or `TurkishAddress` never shows all of it.
+
+[Versions and promises](Docs/VERSIONING.md) has the details.
+
+### What you should know
+
+- As far as we know, no independent developer has used Turkuaz yet. It's also very new: the first version came out on 26 December 2026.
+- `TurkishCalendar` covers 2025 to 2027. For 2028 it throws an error until there is a new version, and your app has to install that one. Bills in parliament want to make 21 March (Nevruz) a holiday. If one becomes law, the days for 2027 need a new version too.
+- We found no official source for the check digits of the identity number and the tax number.
+- The tests ran on macOS, Linux, an iOS simulator and one iPhone. For tvOS, watchOS and visionOS it was only built.
+
+[Known risks](Docs/VERSIONING.md#known-risks) has the whole list. If you try it, please [tell us how it went](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml), also if everything worked.
 
 ## 1.0.0-rc.4 - 2026-12-28
 

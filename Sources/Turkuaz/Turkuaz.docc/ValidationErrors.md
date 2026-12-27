@@ -23,7 +23,7 @@ func problem(with text: String) -> String? {
 }
 ```
 
-The compiler knows that the error is a ``ValidationError``, so there is nothing to cast. Keep a `default` case for now, because a version before 1.0 may add more reasons. From 1.0 on, only a new major version can.
+The compiler knows that the error is a ``ValidationError``, so there is nothing to cast. Only a new major version can add more reasons.
 
 Turkuaz has no messages of its own. The right words depend on your app and its language.
 

@@ -46,7 +46,7 @@ VKN("1234567890")                   // valid
 
 Each of these can only be created from a valid value, so once you have a `TCKN` you don't need to check it again. They are all `Codable`, `Hashable` and `Sendable`. Most are stored as plain strings, and `Province` as its plate code.
 
-From version 0.4.0 there are also `District` and `TurkishAddress`. They are stored as objects with their parts. The district of an address exists, but the street isn't checked, and the postal code isn't compared with the district. `TurkishMoney`, from version 0.5.0, is stored as a whole number of kuruş, and `TurkishDate`, from version 0.6.0, as text such as `2026-10-29`.
+`District` and `TurkishAddress` are stored as objects with their parts. The district of an address exists, but the street isn't checked, and the postal code isn't compared with the district. `TurkishMoney` is stored as a whole number of kuruş, and `TurkishDate` as text such as `2026-10-29`.
 
 | What | Use | Guide |
 | --- | --- | --- |
@@ -56,14 +56,14 @@ From version 0.4.0 there are also `District` and `TurkishAddress`. They are stor
 | Phone number | `PhoneNumber` | [Phone numbers](Sources/Turkuaz/Turkuaz.docc/PhoneNumbers.md) |
 | Licence plate | `LicensePlate` | [Licence plates](Sources/Turkuaz/Turkuaz.docc/LicensePlates.md) |
 | Provinces and districts | `Province`, `District` | [Provinces and districts](Sources/Turkuaz/Turkuaz.docc/ProvincesAndDistricts.md) |
-| Addresses and postal codes, from 0.4.0 | `TurkishAddress`, `PostalCode` | [Addresses](Sources/Turkuaz/Turkuaz.docc/Addresses.md) |
-| Amounts in lira, from 0.5.0 | `TurkishMoney` | [Money](Sources/Turkuaz/Turkuaz.docc/Money.md) |
-| Public holidays and business days, from 0.6.0 | `TurkishCalendar`, `TurkishDate` | [Holidays and business days](Sources/Turkuaz/Turkuaz.docc/HolidaysAndBusinessDays.md) |
+| Addresses and postal codes | `TurkishAddress`, `PostalCode` | [Addresses](Sources/Turkuaz/Turkuaz.docc/Addresses.md) |
+| Amounts in lira | `TurkishMoney` | [Money](Sources/Turkuaz/Turkuaz.docc/Money.md) |
+| Public holidays and business days | `TurkishCalendar`, `TurkishDate` | [Holidays and business days](Sources/Turkuaz/Turkuaz.docc/HolidaysAndBusinessDays.md) |
 | Turkish upper and lower case, sorting and search | `String` methods | [Turkish text](Sources/Turkuaz/Turkuaz.docc/TurkishText.md) |
 
 ## Sorting and dividing
 
-From version 0.9.0, lists can follow the Turkish alphabet, and an amount can be divided without a rounding error on the way:
+Lists can follow the Turkish alphabet, and an amount can be divided without a rounding error on the way:
 
 ```swift
 import Foundation
@@ -78,7 +78,7 @@ The order is the same on every device and on Linux. If you split an amount into 
 
 ## Public holidays
 
-From version 0.6.0, `TurkishCalendar` knows the public holidays of 2025, 2026 and 2027.
+`TurkishCalendar` knows the public holidays of 2025, 2026 and 2027.
 
 ```swift
 let calendar = TurkishCalendar()
@@ -93,7 +93,7 @@ A day whose afternoon is a holiday, such as 28 October, counts as a business day
 
 ## Say what is wrong
 
-From version 0.3.0, `init(validating:)` tells you why a value isn't valid. It accepts the same values as the examples above.
+`init(validating:)` tells you why a value isn't valid. It accepts the same values as the examples above.
 
 ```swift
 do {
@@ -112,7 +112,7 @@ In Xcode, choose File > Add Package Dependencies and paste `https://github.com/H
 Or add it to the dependencies in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.9.1")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "1.0.0")
 ```
 
 and to your target:
@@ -127,16 +127,6 @@ The tests also run on Linux. [Compatibility](Docs/COMPATIBILITY.md) lists what w
 
 The [documentation](https://swiftpackageindex.com/HaydarTaha/Turkuaz/documentation/turkuaz) is also on the Swift Package Index, but it can be for an older version. The guides linked above are always up to date.
 
-### Try 1.0 early
-
-1.0.0-rc.4 is a release candidate. It has the same code as 0.9.1, so you only need it if you want to help test 1.0. You have to ask for exactly this version:
-
-```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", exact: "1.0.0-rc.4")
-```
-
-In Xcode, choose Exact Version and type `1.0.0-rc.4`. Change the line back when you are done, because `exact` never updates. [Release candidates](Docs/VERSIONING.md#release-candidates) has more, and [this form](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml) is the place to tell us how it went.
-
 ## Try it
 
 Open `Example/TurkuazExample.xcodeproj` and run it. Type into any field to see whether the value is valid and what Turkuaz reads from it. It also has a whole form, and [Building a form](Sources/Turkuaz/Turkuaz.docc/Forms.md) explains how it works.
@@ -145,11 +135,9 @@ Open `Example/TurkuazExample.xcodeproj` and run it. Type into any field to see w
 
 Printing a `TCKN`, `VKN`, `TurkishIBAN` or `PhoneNumber` shows a masked value such as `100********` or `0532 *** ** 67`, so they don't end up in your logs by accident. That also goes for `"\(phone)"`. Use `rawValue` when you need the whole thing, or `formatted` to show a phone number or an IBAN on screen. Encoding, `dump` and `Mirror` also give the whole value.
 
-Before version 0.8.0, printing a `VKN` or a `PhoneNumber` showed all of it. [Moving to a newer version](Docs/MIGRATION.md#from-070-or-older-to-080) shows what to change.
-
 Printing a `TurkishAddress` shows only its district and province. Printing a `LicensePlate` shows the whole plate.
 
-From version 0.3.0, the error for a value that fails to decode doesn't contain it. Version 0.6.0 and older had one exception: an amount or plate code that comes as a number that isn't whole or is too large.
+The error for a value that fails to decode doesn't contain it.
 
 Everything runs on the device. Turkuaz never uses the network.
 
@@ -186,8 +174,8 @@ If you spot a rule that is wrong or out of date, please open an issue. [Contribu
 ## Questions and updates
 
 - [Questions](Docs/FAQ.md) has short answers, and says how to get help.
-- [Moving to a newer version](Docs/MIGRATION.md) shows what to change for 0.8.0, where a printed phone number or tax number is masked, and for 0.7.0, where a plate's `province` is a `Province`. It also lists old saved values that no longer open.
-- [Versions and promises](Docs/VERSIONING.md) says what can change in an update, and which risks we know of.
+- [Moving to a newer version](Docs/MIGRATION.md) is for projects that already use Turkuaz. A line such as `from: "0.9.1"` doesn't install 1.0.0, so you have to change it yourself. The page also shows what to change for 0.8.0, where a printed phone number or tax number is masked, and for 0.7.0, where a plate's `province` is a `Province`. It also lists old saved values that no longer open.
+- [Versions and promises](Docs/VERSIONING.md) says what can change in an update, and which risks we know of. Turkuaz is very new, and no independent developer has told us yet that they use it.
 - Did you try it? [Tell us how it went](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml), also if everything worked. Please use made up values only.
 
 ## License
