@@ -17,9 +17,10 @@ let phone = PhoneNumber("5321234567")
 phone?.formatted                            // "0532 123 45 67"
 phone?.internationalFormatted               // "+90 532 123 45 67"
 phone?.kind                                 // .mobile
+phone?.masked                               // "0532 *** ** 67"
 ```
 
-Use `e164` for servers and `tel:` links, and `formatted` on screen.
+Use `e164` for servers and `tel:` links, and `formatted` on screen. Printing the value shows the whole number, so use `masked` in logs. It needs version 0.3.0 or later.
 
 ### Mobile or landline
 

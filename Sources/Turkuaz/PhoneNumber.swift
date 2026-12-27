@@ -75,6 +75,11 @@ public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, Custom
     /// The form that servers and `tel:` links expect, for example `+905321234567`.
     public var e164: String { "+90" + rawValue }
 
+    /// The area or operator code and the last two digits, for example `0532 *** ** 67`.
+    ///
+    /// Printing the value shows all of it, so use this in logs.
+    public var masked: String { "0\(rawValue.prefix(3)) *** ** \(rawValue.suffix(2))" }
+
     public var description: String { formatted }
 
     /// The non-geographic codes BTK lists at https://www.btk.gov.tr/genel-numaralandirma-plani.

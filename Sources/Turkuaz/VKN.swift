@@ -32,5 +32,8 @@ public struct VKN: RawRepresentable, Hashable, Codable, Sendable, CustomStringCo
         self = try decodeValidated(from: decoder) { try Self(validating: $0) }
     }
 
+    /// The first three digits, for example `123*******`. Printing the value shows all of it, so use this in logs.
+    public var masked: String { rawValue.prefix(3) + "*******" }
+
     public var description: String { rawValue }
 }

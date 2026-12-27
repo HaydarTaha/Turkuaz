@@ -92,7 +92,11 @@ Open `Example/TurkuazExample.xcodeproj` and run it. Type into any field to see w
 
 ## Personal data
 
-Printing a `TCKN` or a `TurkishIBAN` shows a masked value such as `100********`, so they don't end up in your logs by accident. Use `rawValue` when you need the whole thing. Encoding also writes the whole value. From version 0.3.0, the error for a value that fails to decode doesn't contain it.
+Printing a `TCKN` or a `TurkishIBAN` shows a masked value such as `100********`, so they don't end up in your logs by accident. Use `rawValue` when you need the whole thing. Encoding and `dump` also write the whole value.
+
+Printing a `VKN` or a `PhoneNumber` shows all of it. From version 0.3.0 they have `masked` too, for example `0532 *** ** 67`, which is safer in logs.
+
+From version 0.3.0, the error for a value that fails to decode doesn't contain it.
 
 Everything runs on the device. Turkuaz never uses the network.
 
