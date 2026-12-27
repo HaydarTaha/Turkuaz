@@ -62,7 +62,7 @@ struct IdentityField: View {
 }
 ```
 
-0.3.0 sürümünden itibaren `init(validating:)` değerin neden geçersiz olduğunu da söyler. Hata, girilen değeri içermez.
+`init(validating:)` değerin neden geçersiz olduğunu da söyler. Hata, girilen değeri içermez.
 
 ```swift
 do {

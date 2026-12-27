@@ -176,7 +176,6 @@ If you spot a rule that is wrong or out of date, please open an issue. [Contribu
 - [Questions](Docs/FAQ.md) has short answers, and says how to get help.
 - [Moving to a newer version](Docs/MIGRATION.md) is for projects that already use Turkuaz. A line such as `from: "0.9.1"` doesn't install 1.0.0, so you have to change it yourself. The page also shows what to change for 0.8.0, where a printed phone number or tax number is masked, and for 0.7.0, where a plate's `province` is a `Province`. It also lists old saved values that no longer open.
 - [Versions and promises](Docs/VERSIONING.md) says what can change in an update, and which risks we know of. Turkuaz is very new, and no independent developer has told us yet that they use it.
-- [This form](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml) is the place to tell us how it went, also if everything worked.
 - Did you try it? [Tell us how it went](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml), also if everything worked. Please use made up values only.
 
 ## License
