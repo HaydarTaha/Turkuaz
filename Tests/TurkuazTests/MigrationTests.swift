@@ -84,17 +84,22 @@ import Turkuaz
 
     /// Other decoders than Foundation's can put the value in their own error too.
     @Test func errorsOfOtherDecodersDoNotGetThrough() {
-        func text<Value: Decodable>(_ type: Value.Type) -> String {
+        func check<Value: Decodable>(_ type: Value.Type) {
             do {
                 _ = try Value(from: LeakingDecoder())
-                return "it opened"
+                Issue.record("\(type) opened")
+            } catch DecodingError.dataCorrupted(let context) {
+                #expect(context.debugDescription == "Invalid \(type): it can't be read")
+                #expect(context.underlyingError == nil)
             } catch {
-                return String(reflecting: error)
+                Issue.record("\(type) let another error through")
             }
         }
-        for text in [text(TCKN.self), text(TurkishIBAN.self), text(Province.self), text(TurkishMoney.self), text(TurkishDate.self)] {
-            #expect(text.contains("can't be read") && !text.contains("98765"), "\(text)")
-        }
+        check(TCKN.self)
+        check(TurkishIBAN.self)
+        check(Province.self)
+        check(TurkishMoney.self)
+        check(TurkishDate.self)
     }
 
     /// The type from `Docs/MIGRATION.md`.
