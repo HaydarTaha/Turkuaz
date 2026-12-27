@@ -39,9 +39,17 @@ import Testing
     }
 
     @Test func agreesWithLicensePlates() throws {
+        for province in Province.all {
+            let code = province.plateCode < 10 ? "0\(province.plateCode)" : "\(province.plateCode)"
+            let plate = try #require(LicensePlate("\(code) AB 123"))
+            #expect(plate.province == province && plate.provinceCode == province.plateCode)
+        }
+    }
+
+    /// Deprecated, but it has to keep working until 2.0.
+    @available(*, deprecated)
+    @Test func theOldListOfNamesStillWorks() {
         #expect(LicensePlate.provinces == Province.all.map(\.name))
-        let plate = try #require(LicensePlate("06 AB 123"))
-        #expect(Province(plateCode: plate.provinceCode)?.name == plate.province)
     }
 
     @Test func isStoredAsThePlateCode() throws {

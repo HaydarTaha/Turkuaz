@@ -41,8 +41,7 @@ import Turkuaz
 
     @Test func worksWithPlates() throws {
         let plate = try #require(LicensePlate("06 AB 123"))
-        let province = try #require(Province(plateCode: plate.provinceCode))
-        #expect(District(name: "Çankaya", in: province)?.description == "Çankaya/Ankara")
+        #expect(District(name: "Çankaya", in: plate.province)?.description == "Çankaya/Ankara")
     }
 
     @Test func isStoredWithItsProvince() throws {

@@ -43,7 +43,7 @@ Tried on 27 December 2026 with Xcode 27.3. Each one was a new project outside th
 | A Swift package for a command line app on macOS | 0.6.0 | Built and run |
 | A library that depends on Turkuaz, in the Swift 5 language mode, and an app that uses both | 0.6.0 | Built and run. Both got the same copy of Turkuaz. |
 | An Xcode project for an iOS app, the example app with the package link changed to GitHub | 0.6.0 | Only built |
-| The example app, with the code of 0.6.1 from this repository | 0.6.1 | Built and run in a simulator with iOS 27.3 |
+| The example app, with the code of 0.7.0 from this repository | 0.7.0 | Built and run in a simulator with iOS 27.3 |
 
 CocoaPods and Carthage aren't supported.
 

@@ -146,13 +146,13 @@ import Testing
     }
 
     @Test func knowsTheProvince() {
-        #expect(LicensePlate.provinces.count == 81)
-        #expect(Set(LicensePlate.provinces).count == 81)
-        #expect(LicensePlate("01 AB 123")?.province == "Adana")
-        #expect(LicensePlate("06 AB 123")?.province == "Ankara")
-        #expect(LicensePlate("34 AB 123")?.province == "İstanbul")
-        #expect(LicensePlate("35 AB 123")?.province == "İzmir")
-        #expect(LicensePlate("81 AB 123")?.province == "Düzce")
+        #expect(Province.all.count == 81)
+        #expect(Set(Province.all.map(\.name)).count == 81)
+        #expect(LicensePlate("01 AB 123")?.province.name == "Adana")
+        #expect(LicensePlate("06 AB 123")?.province.name == "Ankara")
+        #expect(LicensePlate("34 AB 123")?.province.name == "İstanbul")
+        #expect(LicensePlate("35 AB 123")?.province.name == "İzmir")
+        #expect(LicensePlate("81 AB 123")?.province.name == "Düzce")
     }
 }
 

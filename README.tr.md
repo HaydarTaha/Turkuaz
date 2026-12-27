@@ -13,7 +13,7 @@ Xcode'da File > Add Package Dependencies menüsünü açıp şu adresi yapışt�
 Ya da `Package.swift` dosyasındaki bağımlılıklara ekleyin:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.6.1")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.7.0")
 ```
 
 Sonra hedefinize (target) ekleyin:
@@ -97,7 +97,7 @@ PhoneNumber("+90 (532) 123 45 67")?.formatted    // "0532 123 45 67"
 PhoneNumber("0532 123 45 67")?.e164              // "+905321234567"
 
 LicensePlate("34abc123")?.formatted              // "34 ABC 123"
-LicensePlate("34abc123")?.province               // "İstanbul"
+LicensePlate("34abc123")?.province.name          // "İstanbul"
 
 "ışık istanbul".turkishUppercased()              // "IŞIK İSTANBUL"
 "İSTANBUL".turkishSearchKey()                    // "istanbul"
@@ -197,7 +197,8 @@ Geçerli bir değer, yalnızca kurallara uygun yazılmış demektir. Kişinin, �
 
 ## Bilmeniz gerekenler
 
-- **Eski sürümden geçiş:** 0.2.1 ve öncesinin kaydettiği bazı hatalı IBAN, telefon ve plakalar artık açılmaz. [Geçiş sayfası](Docs/MIGRATION.md) hangileri olduğunu ve ne yapmanız gerektiğini anlatır (İngilizce).
+- **0.7.0'a geçiş:** Plakanın `province` değeri artık metin değil, `Province`. İl adı için `plate.province.name` yazın. Bazı eski kodlar derlenir ama farklı çalışır, örneğin değeri `UserDefaults`'a yazan kod çöker. [Geçiş sayfasında](Docs/MIGRATION.md#from-061-or-older-to-070) hepsi var (İngilizce).
+- **Eski kayıtlar:** 0.2.1 ve öncesinin kaydettiği bazı hatalı IBAN, telefon ve plakalar artık açılmaz. [Aynı sayfa](Docs/MIGRATION.md#saved-values-that-no-longer-open) hangileri olduğunu ve ne yapmanız gerektiğini anlatır (İngilizce).
 - **2028 tatilleri:** Tarihler yayımlanınca yeni bir sürümle gelir. Uygulamanızı güncellemezseniz `TurkishCalendar` 2028 için hata verir.
 - **Bilinen riskler:** Paket çok yeni ve henüz bağımsız bir geliştiriciden geri bildirim almadı. Hepsi [bu sayfada](Docs/VERSIONING.md#known-risks) (İngilizce).
 - **Yardım:** Sorunuzu Türkçe olarak [issue açıp](https://github.com/HaydarTaha/Turkuaz/issues/new/choose) sorabilirsiniz. Gerçek kişilere ait numara paylaşmayın.

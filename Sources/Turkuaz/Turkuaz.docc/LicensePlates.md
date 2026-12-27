@@ -11,8 +11,8 @@ import Turkuaz
 
 let plate = LicensePlate("34abc123")
 plate?.formatted       // "34 ABC 123"
+plate?.province.name   // "İstanbul"
 plate?.provinceCode    // 34
-plate?.province        // "İstanbul"
 plate?.letters         // "ABC"
 plate?.number          // "123"
 ```
@@ -22,6 +22,19 @@ Spaces and hyphens are ignored. Plates have a plain I and never İ, so every kin
 ```swift
 LicensePlate("34 ık 123")?.formatted    // "34 IK 123"
 ```
+
+### The province
+
+`province` is a ``Province``, so you can go on to its districts, or compare it with the province of an address:
+
+```swift
+if let plate = LicensePlate("34 ABC 123") {
+    District.all(in: plate.province)                          // the 39 districts of İstanbul
+    plate.province == PostalCode("34000")?.province           // true
+}
+```
+
+Before 0.7.0, `province` was the name as a `String`. [Moving to a newer version](https://github.com/HaydarTaha/Turkuaz/blob/main/Docs/MIGRATION.md) shows what to change.
 
 ### Accepted layouts
 

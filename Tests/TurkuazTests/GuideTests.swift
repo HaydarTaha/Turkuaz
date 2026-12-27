@@ -133,7 +133,7 @@ import Turkuaz
         #expect(plate.rawValue == "34ABC123")
         #expect(plate.formatted == "34 ABC 123")
         #expect(plate.provinceCode == 34)
-        #expect(plate.province == "İstanbul")
+        #expect(plate.province.name == "İstanbul")
         #expect(plate.letters == "ABC")
         #expect(plate.number == "123")
         #expect(LicensePlate("34 ık 123")?.formatted == "34 IK 123")

@@ -9,7 +9,7 @@ Each type can only be created from a valid value, so once you have one you don't
 ```swift
 TCKN("10000000146")                       // valid
 TCKN("10000000147")                       // nil, the last digit is wrong
-LicensePlate("34abc123")?.province        // "İstanbul"
+LicensePlate("34abc123")?.province.name   // "İstanbul"
 PhoneNumber("+90 (532) 123 45 67")?.e164  // "+905321234567"
 Province(plateCode: 34)?.districts        // the 39 districts of İstanbul
 ```

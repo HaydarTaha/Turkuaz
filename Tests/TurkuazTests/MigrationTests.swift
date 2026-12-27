@@ -25,6 +25,29 @@ import Turkuaz
         #expect(try decode(TurkishDate.self, #""2026-10-29""#).month == 10)
     }
 
+    /// In 0.7.0, `province` became a `Province`. A plate is still stored as one string, exactly as 0.6.1 wrote it.
+    @Test func platesAreStoredTheSameWay() throws {
+        struct Car: Codable {
+            let plate: LicensePlate
+            let old: LicensePlate?
+        }
+        let json = #"{"old":"01A12345","plate":"34ABC123"}"#
+        let car = try JSONDecoder().decode(Car.self, from: Data(json.utf8))
+        #expect(car.plate.province.name == "İstanbul" && car.old?.province.name == "Adana")
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        #expect(String(decoding: try encoder.encode(car), as: UTF8.self) == json)
+    }
+
+    /// Code that used the name of a plate's province, and still compiles now that it's a `Province`. `Docs/MIGRATION.md` lists it.
+    @Test func aPlatesProvinceInOldCode() throws {
+        let plate = try #require(LicensePlate("34ABC123"))
+        #expect("\(plate.province)" == "İstanbul")
+        #expect(String(decoding: try JSONEncoder().encode(["province": plate.province]), as: UTF8.self) == #"{"province":34}"#)
+        let value: Any = plate.province
+        #expect(value as? String == nil)
+    }
+
     /// The three rules that were corrected. `Docs/MIGRATION.md` lists them.
     @Test func noLongerOpens() {
         // 0.1.0 and 0.1.1 accepted any reserved digit.
