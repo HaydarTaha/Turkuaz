@@ -1,6 +1,6 @@
 # ``Turkuaz``
 
-Checks and formats Turkish identity numbers, tax numbers, IBANs, phone numbers, licence plates, addresses and amounts of money.
+Checks and formats Turkish identity numbers, tax numbers, IBANs, phone numbers, licence plates, addresses and amounts of money. Knows Turkey's public holidays.
 
 ## Overview
 
@@ -27,6 +27,7 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 - <doc:ProvincesAndDistricts>
 - <doc:Addresses>
 - <doc:Money>
+- <doc:HolidaysAndBusinessDays>
 - <doc:TurkishText>
 - <doc:ValidationErrors>
 
@@ -47,6 +48,12 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 - ``District``
 - ``TurkishAddress``
 - ``PostalCode``
+
+### Dates
+
+- ``TurkishDate``
+- ``TurkishCalendar``
+- ``PublicHoliday``
 
 ### Vehicles
 

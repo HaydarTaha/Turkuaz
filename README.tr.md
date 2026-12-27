@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Turkuaz; TC kimlik numarası (TCKN), vergi kimlik numarası (VKN), Türk IBAN'ı, telefon numarası ve araç plakası doğrulayan ve biçimlendiren bir Swift paketidir. 81 ili ve ilçelerini de bilir, adresleri PTT düzeninde yazar, lira tutarlarını kuruşu kuruşuna hesaplar, i, ı, I ve İ harflerini doğru çevirir.
+Turkuaz; TC kimlik numarası (TCKN), vergi kimlik numarası (VKN), Türk IBAN'ı, telefon numarası ve araç plakası doğrulayan ve biçimlendiren bir Swift paketidir. 81 ili ve ilçelerini de bilir, adresleri PTT düzeninde yazar, lira tutarlarını kuruşu kuruşuna hesaplar, resmî tatilleri ve iş günlerini bilir, i, ı, I ve İ harflerini doğru çevirir.
 
 Her şey cihazda çalışır, ağ bağlantısı kullanmaz. Başka bir pakete bağımlı değildir ve MIT lisanslıdır.
 
@@ -13,7 +13,7 @@ Xcode'da File > Add Package Dependencies menüsünü açıp şu adresi yapışt�
 Ya da `Package.swift` dosyasındaki bağımlılıklara ekleyin:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.5.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.6.0")
 ```
 
 Sonra hedefinize (target) ekleyin:
@@ -126,6 +126,32 @@ price?.multiplied(by: 3)?.formatted              // "₺3.751,50"
 - Tutar kuruş olarak saklanır: 1.250,50 lira, `125050` olur.
 - Yazıyla tutar TDK'nin yazım kurallarına uyar. Bu, bir çekin veya faturanın hukuken geçerli olduğu anlamına gelmez.
 
+## Resmî tatiller ve iş günleri
+
+`TurkishCalendar`; 2025, 2026 ve 2027 yıllarının resmî tatillerini yarım günleriyle bilir (0.6.0 ve sonrası):
+
+```swift
+let calendar = TurkishCalendar()
+let date = TurkishDate(year: 2026, month: 10, day: 29)!
+
+try TurkishCalendar.holidays(in: 2026)                 // yılın bütün tatilleri
+try TurkishCalendar.holidays(on: date).first?.name     // "Cumhuriyet Bayramı"
+try calendar.isBusinessDay(date)                       // false
+try calendar.adding(businessDays: 3, to: date)         // 2026-11-03
+
+let monday = TurkishDate(year: 2026, month: 11, day: 2)!
+try calendar.businessDays(from: date, to: monday)      // 2
+```
+
+- Bu yılların dışında `UnknownYear` hatası verir. Bilmediği bir yıl için "tatil değil" demez, dinî bayram tarihini tahmin etmez.
+- `TurkishDate` saatsiz bir gündür. `TurkishDate(Date())`, cihazın saat dilimi ne olursa olsun Türkiye'deki günü verir.
+- İş günü sayarken başlangıç günü sayılmaz, bitiş günü sayılır.
+- Hafta sonu varsayılan olarak cumartesi ve pazardır, arife ve 28 Ekim iş günü sayılır. İkisini de değiştirebilir, `extraDaysOff` ile kendi izin günlerinizi ekleyebilirsiniz.
+- İdari izinler kanunda resmî tatil olmadığı için listede yoktur. Bankaların, okulların ve mahkemelerin takvimi farklı olabilir.
+- Kimin çalışacağı veya ücret alacağı konusunda bilgi vermez.
+
+Tarihlerin kaynağı [şu sayfada](Docs/HOLIDAYS.md) (İngilizce).
+
 ## İller ve ilçeler
 
 ```swift
@@ -179,6 +205,7 @@ Ayrıntılı rehberler İngilizcedir:
 - [İller ve ilçeler](Sources/Turkuaz/Turkuaz.docc/ProvincesAndDistricts.md)
 - [Adresler](Sources/Turkuaz/Turkuaz.docc/Addresses.md)
 - [Para tutarları](Sources/Turkuaz/Turkuaz.docc/Money.md)
+- [Resmî tatiller ve iş günleri](Sources/Turkuaz/Turkuaz.docc/HolidaysAndBusinessDays.md)
 - [Plakalar](Sources/Turkuaz/Turkuaz.docc/LicensePlates.md)
 - [Türkçe metin](Sources/Turkuaz/Turkuaz.docc/TurkishText.md)
 
