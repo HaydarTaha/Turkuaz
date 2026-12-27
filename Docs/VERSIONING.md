@@ -16,7 +16,7 @@ Turkuaz follows [semantic versioning](https://semver.org). This page says what t
 
 A higher minimum version of iOS, another platform or Swift counts as such a change too.
 
-Something new can in rare cases need a small change in your code, even in a minor version. For example, `let f = TurkishMoney.multiplied(by:)` stops compiling if there is ever a second `multiplied(by:)`, because Swift can't tell which one you mean. Normal calls such as `price.multiplied(by: 3)` go on working.
+Something new can in rare cases need a small change in your code, even in a minor version. For example, `let f = TurkishMoney.multiplied(by:)` stops compiling if there is ever a second `multiplied(by:)` for another type of number, because Swift can't tell which one you mean.
 
 Swift Package Manager installs new minor and patch versions by itself with `from:`. If your app must not get new rules or dates without a review, use `exact:` and read the [changelog](../CHANGELOG.md) before each update.
 
