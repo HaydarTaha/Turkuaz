@@ -1,0 +1,16 @@
+name: Idea
+description: Suggest something that Turkuaz should do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need it for?
+      description: Tell us about the app or the problem. Türkçe de yazabilirsiniz.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: If it needs a rule or a list, a link to where it comes from.
