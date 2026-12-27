@@ -8,13 +8,13 @@ Nothing yet.
 
 ## 1.0.0-rc.2 - 2026-12-27
 
-The second release candidate, so that people can try 1.0 before it's final. The code of the library is the same as in 0.8.0. If nobody finds a bug, 1.0.0 will have the same code too.
+The second release candidate, so that people can try 1.0 before it's final. The code of the library is the same as in 0.8.1. If nobody finds a bug, 1.0.0 will have the same code too.
 
 Swift Package Manager doesn't install it by itself. [Release candidates](Docs/VERSIONING.md#release-candidates) shows how to ask for it.
 
 ### Since 1.0.0-rc.1
 
-Everything in [0.8.0](#080---2026-12-27). Most of all, printing a `PhoneNumber` or a `VKN` now shows stars, also in `"\(phone)"`. If you come from rc.1, read [what to change](Docs/MIGRATION.md#from-070-or-older-to-080) first. Phone numbers are also read in more ways, and spaces and line breaks around a value are ignored.
+Everything in [0.8.0](#080---2026-12-27) and [0.8.1](#081---2026-12-27). Most of all, printing a `PhoneNumber` or a `VKN` now shows stars, also in `"\(phone)"`. If you come from rc.1, read [what to change](Docs/MIGRATION.md#from-070-or-older-to-080) first. Phone numbers are also read in more ways, and spaces and line breaks around a value are ignored. An amount times a rate with many digits is always rounded to the right kuruş.
 
 ### What 1.0 will promise
 
@@ -34,6 +34,17 @@ Everything in [0.8.0](#080---2026-12-27). Most of all, printing a `PhoneNumber` 
 - Use it in a library that other projects depend on.
 
 Then [tell us how it went](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml), also if everything worked. Please use made up values only.
+
+## 0.8.1 - 2026-12-27
+
+### Fixed
+
+- `multiplied(by:rounding:)` of `TurkishMoney` rounds the exact product. Since 0.5.0, `Decimal` first cut the product off after about 38 digits, so `.bankers`, `.up` and `.down` could give an amount that was one kuruş off. For example, 6310305856 kuruş times `0.81113373025068152893031497457735905979` with `.up` gave 5118501928 kuruş, and now gives 5118501929. It only happened with rates of many digits, such as the result of a division. `.plain` wasn't affected on Apple platforms. If you saved such amounts, calculate them again.
+
+### Documentation
+
+- The guide about money shows how to take tax out of a price. Multiplying by `1 / 1.2` isn't exact, and makes one in six amounts one kuruş too low.
+- The texts about addresses and holidays say more clearly that a postal code isn't compared with the district, that a day with a holiday in the afternoon counts as a business day unless you change it, that `extraDaysOff` can't add a year, and that counting from December 2027 into January 2028 throws.
 
 ## 0.8.0 - 2026-12-27
 

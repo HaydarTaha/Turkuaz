@@ -13,7 +13,7 @@ Xcode'da File > Add Package Dependencies menüsünü açıp şu adresi yapışt�
 Ya da `Package.swift` dosyasındaki bağımlılıklara ekleyin:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.8.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.8.1")
 ```
 
 Sonra hedefinize (target) ekleyin:
@@ -26,7 +26,7 @@ En az iOS 15, macOS 12, tvOS 15, watchOS 8 veya visionOS 1 ve Xcode 16 gerekir.
 
 ### 1.0'ı erken deneyin
 
-1.0.0-rc.2 bir sürüm adayıdır. Kodu 0.8.0 ile aynıdır, yani yalnızca 1.0'ı denemeye yardım etmek isterseniz gerekir. Tam olarak bu sürümü istemeniz gerekir:
+1.0.0-rc.2 bir sürüm adayıdır. Kodu 0.8.1 ile aynıdır, yani yalnızca 1.0'ı denemeye yardım etmek isterseniz gerekir. Tam olarak bu sürümü istemeniz gerekir:
 
 ```swift
 .package(url: "https://github.com/HaydarTaha/Turkuaz", exact: "1.0.0-rc.2")
@@ -133,6 +133,7 @@ price?.multiplied(by: 3)?.formatted              // "₺3.751,50"
 - Nokta yalnızca binlik ayırıcı, virgül yalnızca kuruş ayırıcı sayılır. Başka türlü yazılmış bir tutar tahmin edilmez, `nil` döner. İkiden fazla ondalık basamak da kabul edilmez.
 - Sonuç sığmayacak kadar büyükse hesaplama `nil` döner, uygulama çökmez.
 - Yalnızca bir oranla çarparken yuvarlama yapılır, yöntemini siz seçersiniz.
+- %20 KDV dahil bir fiyattan KDV'yi çıkarmak için `1 / 1.2` ile çarpmayın, 1,2'ye bölün. Çarpınca bazı tutarlar 1 kuruş eksik çıkar. Kodu [rehberde](Sources/Turkuaz/Turkuaz.docc/Money.md#take-tax-out-of-a-price) (İngilizce).
 - Tutar kuruş olarak saklanır: 1.250,50 lira, `125050` olur.
 - Yazıyla tutar TDK'nin yazım kurallarına uyar. Bu, bir çekin veya faturanın hukuken geçerli olduğu anlamına gelmez.
 
@@ -195,7 +196,7 @@ address.formatted
 // 34000 Kadıköy/İstanbul
 ```
 
-- Posta kodunun yalnızca beş haneli olduğu ve bir il koduyla başladığı kontrol edilir. Pakette posta kodu veya mahalle listesi yoktur, çünkü PTT kendi listesinin izinsiz kopyalanmasına izin vermiyor.
+- Posta kodunun yalnızca beş haneli olduğu ve bir il koduyla başladığı kontrol edilir, adresteki ille karşılaştırılmaz. Pakette posta kodu veya mahalle listesi yoktur, çünkü PTT kendi listesinin izinsiz kopyalanmasına izin vermiyor.
 - Adres yazdırıldığında (`print`) yalnızca ilçe ve il görünür.
 - İl adını tam yazmak gerekir. `Urfa` ve `İçel` gibi kısa veya eski adlar `nil` döner.
 - Büyükşehir olmayan 51 ilde merkez ilçenin adı `Merkez` olarak geçer.
@@ -210,7 +211,7 @@ Geçerli bir değer, yalnızca kurallara uygun yazılmış demektir. Kişinin, �
 - **0.8.0'a geçiş:** Telefon ve vergi numarası artık yazdırıldığında yıldızlı görünür. `"\(phone)"` yerine `phone.formatted`, `"\(vkn)"` yerine `vkn.rawValue` yazın. Derleyici bunu size söylemez. Böyle bir metni adreste (URL), istekte, dosyada veya sözlük anahtarında kullanıyorsanız güncellemeden önce düzeltin. [Geçiş sayfası](Docs/MIGRATION.md#from-070-or-older-to-080) bunları nasıl bulacağınızı gösterir (İngilizce).
 - **0.7.0'a geçiş:** Plakanın `province` değeri artık metin değil, `Province`. İl adı için `plate.province.name` yazın. Bazı eski kodlar derlenir ama farklı çalışır, örneğin değeri `UserDefaults`'a yazan kod çöker. [Geçiş sayfasında](Docs/MIGRATION.md#from-061-or-older-to-070) hepsi var (İngilizce).
 - **Eski kayıtlar:** 0.2.1 ve öncesinin kaydettiği bazı hatalı IBAN, telefon ve plakalar artık açılmaz. [Aynı sayfa](Docs/MIGRATION.md#saved-values-that-no-longer-open) hangileri olduğunu ve ne yapmanız gerektiğini anlatır (İngilizce).
-- **2028 tatilleri:** Tarihler yayımlanınca yeni bir sürümle gelir. Uygulamanızı güncellemezseniz `TurkishCalendar` 2028 için hata verir.
+- **2028 tatilleri:** Tarihler yayımlanınca yeni bir sürümle gelir. Uygulamanızı güncellemezseniz `TurkishCalendar` 2028 için hata verir. 2027'nin sonunda başlayıp 2028'e geçen iş günü hesapları da buna dahildir.
 - **Bilinen riskler:** Paket çok yeni ve henüz bağımsız bir geliştiriciden geri bildirim almadı. Hepsi [bu sayfada](Docs/VERSIONING.md#known-risks) (İngilizce).
 - **Geri bildirim:** Paketi denediyseniz sonucu [bu formdan](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml) Türkçe olarak yazabilirsiniz. Gerçek kişilere ait numara veya adres paylaşmayın.
 - **Yardım:** Sorunuzu Türkçe olarak [issue açıp](https://github.com/HaydarTaha/Turkuaz/issues/new/choose) sorabilirsiniz. Gerçek kişilere ait numara paylaşmayın.

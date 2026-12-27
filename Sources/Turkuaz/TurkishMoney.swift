@@ -100,9 +100,50 @@ extension TurkishMoney {
 
     /// This amount times any number, such as a rate, rounded to a whole kuruş in the way you choose. Returns `nil` if the result is too large.
     ///
+    /// The product is exact and is rounded only once. The factor has to be exact too: `1 / 1.2` isn't, so divide instead to take 20% tax out of
+    /// a price. The guide about money shows how.
+    ///
     /// `.plain` rounds half a kuruş away from zero, and `.bankers` rounds it to the even kuruş. Which one is right depends on your rules.
     public func multiplied(by factor: Decimal, rounding: NSDecimalNumber.RoundingMode) -> TurkishMoney? {
-        Self(wholeKurus: (Decimal(kurus) * factor).rounded(to: 0, rounding))
+        guard !factor.isNaN else { return nil }
+        // `Decimal` keeps about 38 digits of a product and cuts off the rest, and rounding that can give the wrong kuruş. So this multiplies the
+        // way it's done on paper, with every digit. All digits here are in reverse, the last one first.
+        let left = kurus.magnitude.description.reversed().compactMap(\.wholeNumberValue)
+        let right = factor.significand.description.reversed().compactMap(\.wholeNumberValue)
+        var product = [Int](repeating: 0, count: left.count + right.count)
+        for (i, a) in left.enumerated() { for (j, b) in right.enumerated() { product[i + j] += a * b } }
+        for i in product.indices.dropLast() {
+            product[i + 1] += product[i] / 10
+            product[i] %= 10
+        }
+
+        // The exponent says how many digits come after the comma, or how many zeros are missing at the end.
+        let decimals = max(0, -factor.exponent)
+        let firstDecimal = product.indices.contains(decimals - 1) ? product[decimals - 1] : 0
+        let hasMore = product.prefix(max(0, decimals - 1)).contains { $0 != 0 }
+        let whole = [Int](repeating: 0, count: max(0, factor.exponent)) + product.dropFirst(decimals)
+        var total: UInt64 = 0
+        for digit in whole.reversed() {
+            let (tenfold, tooLarge) = total.multipliedReportingOverflow(by: 10)
+            let (next, overflow) = tenfold.addingReportingOverflow(UInt64(digit))
+            guard !tooLarge, !overflow else { return nil }
+            total = next
+        }
+
+        // `total` has no sign, so rounding up makes it larger only above zero, and rounding down only below.
+        let isNegative = (kurus < 0) != (factor.sign == .minus)
+        let addsOne = switch rounding {
+        case .up: !isNegative && (firstDecimal > 0 || hasMore)
+        case .down: isNegative && (firstDecimal > 0 || hasMore)
+        case .bankers: firstDecimal > 5 || (firstDecimal == 5 && (hasMore || total % 2 == 1))
+        default: firstDecimal >= 5
+        }
+        if addsOne {
+            guard total < .max else { return nil }
+            total += 1
+        }
+        guard total <= (isNegative ? Int64.min : .max).magnitude else { return nil }
+        return Self(kurus: isNegative ? Int64(truncatingIfNeeded: 0 &- total) : Int64(total))
     }
 
     /// The same amount with the other sign. Returns `nil` only for the lowest possible amount.

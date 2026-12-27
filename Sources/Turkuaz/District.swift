@@ -18,7 +18,7 @@ public struct District: Hashable, Codable, Sendable, CustomStringConvertible {
 
     /// Finds a district by its full name. Case, Turkish letters and spaces around the name don't matter, so `kadikoy` works too.
     ///
-    /// Old names such as `Eyüp` aren't covered.
+    /// Names that changed before Turkuaz 0.4.0, such as `Eyüp`, aren't covered.
     public init?(name: String, in province: Province) {
         let key = name.trimmingCharacters(in: .whitespacesAndNewlines).turkishSearchKey()
         guard let district = Self.index[key]?.first(where: { $0.province == province }) else { return nil }

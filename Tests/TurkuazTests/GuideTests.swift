@@ -70,7 +70,36 @@ import Turkuaz
         #expect(throws: DecodingError.self) { try amounts(in: "[1250.50]") }
     }
 
-    @Test func holidays() throws {
+    /// The guide about money shows this function.
+private func withoutTax(_ price: TurkishMoney) -> TurkishMoney? {
+    var exact = price.decimalValue / Decimal(string: "1.2")!
+    var rounded = Decimal()
+    NSDecimalRound(&rounded, &exact, 2, .plain)
+    return TurkishMoney(decimalValue: rounded)
+}
+
+@Test func takesTaxOutOfAPrice() throws {
+    #expect(withoutTax(TurkishMoney(kurus: 15))?.formatted == "₺0,13")
+    #expect(withoutTax(TurkishMoney(kurus: 12_000))?.formatted == "₺100,00")
+
+    // Without tax, a price is 5/6 of what it was. Whole numbers give the exact result, with a half rounded away from zero.
+    func exact(_ kurus: Int64) -> Int64 {
+        let (whole, rest) = kurus.magnitude.quotientAndRemainder(dividingBy: 6)
+        let result = Int64(whole * 5 + (rest * 5 + 3) / 6)
+        return kurus < 0 ? -result : result
+    }
+    let huge = (0..<1000).flatMap { [Int64.max - $0, .min + $0] }
+    let wrong = (Array(-30_000...30_000) + huge).filter { withoutTax(TurkishMoney(kurus: $0))?.kurus != exact($0) }
+    #expect(wrong.isEmpty, "\(wrong.count) wrong, for example \(wrong.first ?? 0)")
+
+    // The guide warns about this one: `Decimal` cuts off 1 / 1.2.
+    let cutOff = try Decimal(1) / #require(Decimal(string: "1.2"))
+    #expect(TurkishMoney(kurus: 15).multiplied(by: cutOff, rounding: .plain)?.formatted == "₺0,12")
+    let low = (1...30_000).filter { TurkishMoney(kurus: $0).multiplied(by: cutOff, rounding: .plain)?.kurus == exact($0) - 1 }
+    #expect(low.count == 5000)
+}
+
+@Test func holidays() throws {
         let republicDay = try #require(TurkishDate(year: 2026, month: 10, day: 29)), monday = try #require(TurkishDate(year: 2026, month: 11, day: 2))
         let friday = try #require(TurkishDate(year: 2026, month: 11, day: 6)), calendar = TurkishCalendar()
         #expect(try TurkishCalendar.holidays(on: republicDay).first?.name == "Cumhuriyet Bayramı")
