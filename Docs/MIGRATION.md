@@ -1,7 +1,8 @@
 # Moving to a newer version
 
 - **To 0.8.0, from any older version:** a printed phone number or tax number now has stars in it. **The compiler doesn't tell you.** Read the next part before you update.
-- **From 1.0.0-rc.1:** it's the same code as 0.7.0, so the next part is for you too. Change the line to `from: "0.8.0"` yourself, because 1.0.0-rc.1 counts as the higher version.
+- **From 0.8.0 to 1.0.0-rc.2:** the code is the same, so nothing changes. [Release candidates](VERSIONING.md#release-candidates) shows how to install it.
+- **From 1.0.0-rc.1:** it has the code of 0.7.0, so the next part is for you too. Change the line to `exact: "1.0.0-rc.2"`, or to `from: "0.8.0"` if you don't want a candidate any more. With `from: "1.0.0-rc.1"`, the next package update installs rc.2 by itself.
 - **From 0.6.1 or older:** `province` of a licence plate has another type as well.
 - **From 0.2.1 or older:** some saved values no longer open, and decoding errors have another text. Read the rest too.
 
