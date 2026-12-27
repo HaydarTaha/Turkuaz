@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Turkuaz; TC kimlik numarası (TCKN), vergi kimlik numarası (VKN), Türk IBAN'ı, telefon numarası ve araç plakası doğrulayan ve biçimlendiren bir Swift paketidir. i, ı, I ve İ harflerini de doğru çevirir.
+Turkuaz; TC kimlik numarası (TCKN), vergi kimlik numarası (VKN), Türk IBAN'ı, telefon numarası ve araç plakası doğrulayan ve biçimlendiren bir Swift paketidir. 81 ili ve ilçelerini de bilir, i, ı, I ve İ harflerini doğru çevirir.
 
 Her şey cihazda çalışır, ağ bağlantısı kullanmaz. Başka bir pakete bağımlı değildir ve MIT lisanslıdır.
 
@@ -13,7 +13,7 @@ Xcode'da File > Add Package Dependencies menüsünü açıp şu adresi yapışt�
 Ya da `Package.swift` dosyasındaki bağımlılıklara ekleyin:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.1.2")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.2.0")
 ```
 
 Sonra hedefinize (target) ekleyin:
@@ -90,6 +90,20 @@ LicensePlate("34abc123")?.province               // "İstanbul"
 "ışık istanbul".turkishUppercased()              // "IŞIK İSTANBUL"
 "İSTANBUL".turkishSearchKey()                    // "istanbul"
 ```
+
+## İller ve ilçeler
+
+```swift
+let province = Province(plateCode: 34)
+province?.name                                   // "İstanbul"
+province?.districts                              // 39 ilçe adı
+Province(name: "istanbul")                       // aynı il
+Province.all                                     // plaka sırasıyla 81 il
+```
+
+- İl adını tam yazmak gerekir. `Urfa` ve `İçel` gibi kısa veya eski adlar `nil` döner.
+- Büyükşehir olmayan 51 ilde merkez ilçenin adı `Merkez` olarak geçer.
+- İlçe listesi 17 Haziran 2026 tarihli resmî cetvele dayanır. Düzeltilen adlar [veri kaynakları](Docs/DATA_SOURCES.md#districts) sayfasındadır.
 
 ## Neyi garanti etmez?
 
