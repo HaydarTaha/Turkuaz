@@ -1,8 +1,8 @@
 extension Province {
     /// District names in plate order, starting with Adana. Each list follows the Turkish alphabet.
     ///
-    /// From annex II of the regulation on provincial administrators, with the central districts added.
-    /// Docs/DATA_SOURCES.md lists the source and every name that differs from it.
+    /// Written by Scripts/update_districts.py from annex II of the regulation on provincial administrators, with the
+    /// central districts added. Docs/DATA_SOURCES.md lists the source and every name that differs from it.
     static let districtNames: [[String]] = [
         // 01 Adana
         [
