@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Turkuaz; TC kimlik numarası (TCKN), vergi kimlik numarası (VKN), Türk IBAN'ı, telefon numarası ve araç plakası doğrulayan ve biçimlendiren bir Swift paketidir. 81 ili ve ilçelerini de bilir, adresleri PTT düzeninde yazar, i, ı, I ve İ harflerini doğru çevirir.
+Turkuaz; TC kimlik numarası (TCKN), vergi kimlik numarası (VKN), Türk IBAN'ı, telefon numarası ve araç plakası doğrulayan ve biçimlendiren bir Swift paketidir. 81 ili ve ilçelerini de bilir, adresleri PTT düzeninde yazar, lira tutarlarını kuruşu kuruşuna hesaplar, i, ı, I ve İ harflerini doğru çevirir.
 
 Her şey cihazda çalışır, ağ bağlantısı kullanmaz. Başka bir pakete bağımlı değildir ve MIT lisanslıdır.
 
@@ -13,7 +13,7 @@ Xcode'da File > Add Package Dependencies menüsünü açıp şu adresi yapışt�
 Ya da `Package.swift` dosyasındaki bağımlılıklara ekleyin:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.4.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.5.0")
 ```
 
 Sonra hedefinize (target) ekleyin:
@@ -103,6 +103,29 @@ LicensePlate("34abc123")?.province               // "İstanbul"
 "İSTANBUL".turkishSearchKey()                    // "istanbul"
 ```
 
+## Para tutarları
+
+`TurkishMoney` tutarı tam kuruş olarak tutar, bu yüzden yuvarlama hatası olmaz (0.5.0 ve sonrası):
+
+```swift
+let price = TurkishMoney("1.250,50")
+price?.kurus                                     // 125050
+price?.formatted                                 // "₺1.250,50"
+price?.formatted(.abbreviation)                  // "1.250,50 TL"
+price?.words()                                   // "bin iki yüz elli lira elli kuruş"
+price?.words(joined: true)                       // "binikiyüzelli lira elli kuruş"
+
+TurkishMoney("1.25")                             // nil
+TurkishMoney("1,250.50")                         // nil
+price?.multiplied(by: 3)?.formatted              // "₺3.751,50"
+```
+
+- Nokta yalnızca binlik ayırıcı, virgül yalnızca kuruş ayırıcı sayılır. Başka türlü yazılmış bir tutar tahmin edilmez, `nil` döner. İkiden fazla ondalık basamak da kabul edilmez.
+- Sonuç sığmayacak kadar büyükse hesaplama `nil` döner, uygulama çökmez.
+- Yalnızca bir oranla çarparken yuvarlama yapılır, yöntemini siz seçersiniz.
+- Tutar kuruş olarak saklanır: 1.250,50 lira, `125050` olur.
+- Yazıyla tutar TDK'nin yazım kurallarına uyar. Bu, bir çekin veya faturanın hukuken geçerli olduğu anlamına gelmez.
+
 ## İller ve ilçeler
 
 ```swift
@@ -155,6 +178,7 @@ Ayrıntılı rehberler İngilizcedir:
 - [Telefon numaraları](Sources/Turkuaz/Turkuaz.docc/PhoneNumbers.md)
 - [İller ve ilçeler](Sources/Turkuaz/Turkuaz.docc/ProvincesAndDistricts.md)
 - [Adresler](Sources/Turkuaz/Turkuaz.docc/Addresses.md)
+- [Para tutarları](Sources/Turkuaz/Turkuaz.docc/Money.md)
 - [Plakalar](Sources/Turkuaz/Turkuaz.docc/LicensePlates.md)
 - [Türkçe metin](Sources/Turkuaz/Turkuaz.docc/TurkishText.md)
 

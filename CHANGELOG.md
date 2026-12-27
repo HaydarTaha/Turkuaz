@@ -6,6 +6,15 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 
 Nothing yet.
 
+## 0.5.0 - 2026-12-27
+
+Nothing that worked in 0.4.0 changes.
+
+### Added
+
+- `TurkishMoney`, an exact amount of lira counted in kuruş. It reads and writes amounts the Turkish way, also in words. Calculations return `nil` instead of crashing when a result is too large.
+- A guide about money, and `Docs/MONEY.md` with the reasons behind it.
+
 ## 0.4.0 - 2026-12-27
 
 Nothing that worked in 0.3.0 changes.

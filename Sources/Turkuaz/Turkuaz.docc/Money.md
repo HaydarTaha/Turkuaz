@@ -1,0 +1,95 @@
+# Working with amounts of money
+
+Read, calculate and write amounts in Turkish lira in Swift, without rounding errors.
+
+## Overview
+
+``TurkishMoney`` counts whole kuruş, so `0,10 + 0,20` is exactly `0,30`. It needs Turkuaz 0.5.0 or later.
+
+```swift
+import Turkuaz
+
+let price = TurkishMoney("1.250,50")
+price?.kurus                      // 125050
+price?.formatted                  // "₺1.250,50"
+price?.formatted(.abbreviation)   // "1.250,50 TL"
+price?.words()                    // "bin iki yüz elli lira elli kuruş"
+
+TurkishMoney(kurus: 125_050)      // the same amount
+TurkishMoney(lira: 1250, kurus: 50)
+```
+
+The text is the same on every device and platform, whatever its language is.
+
+### Read what people type
+
+In Turkish, a dot separates groups of three digits and a comma comes before the kuruş. ``TurkishMoney`` follows that and doesn't guess.
+
+```swift
+TurkishMoney("1250,5")        // 1.250,50
+TurkishMoney("1.250")         // 1.250,00
+TurkishMoney("₺1.250,50")     // `₺`, `TL` and `TRY` can be before or after the number
+
+TurkishMoney("1.25")          // nil
+TurkishMoney("1,250.50")      // nil
+TurkishMoney("1,005")         // nil, more than two decimals
+```
+
+More than two decimals is an error and never rounded, also when the extra digits are zeros. To tell people what is wrong, use `init(validating:)`. It throws `invalidFormat` for the three above, `invalidCharacters` for something like `5 USD`, and `invalidLength` for empty text and for amounts that are too large.
+
+A number with a dot and three digits, such as `1.250`, is always read the Turkish way. If your text can come from English forms, ask for the format first.
+
+### Calculate
+
+An amount can be up to about 92 quadrillion lira. A calculation that goes past that returns `nil` instead of crashing, so a strange number from a server can't stop your app.
+
+```swift
+func total(price: TurkishMoney, count: Int64, shipping: TurkishMoney) -> TurkishMoney? {
+    price.multiplied(by: count)?.adding(shipping)
+}
+
+let cart = [TurkishMoney(kurus: 19_990), TurkishMoney(kurus: 5_010)]
+TurkishMoney.sum(cart)?.formatted    // "₺250,00"
+```
+
+There are no `+` and `*` operators, because in Swift they stop the app when a number is too large.
+
+Multiplying by a rate can give a part of a kuruş. You choose how to round it:
+
+```swift
+import Foundation
+
+let rate = Decimal(string: "0.175")!
+TurkishMoney(kurus: 9_999).multiplied(by: rate, rounding: .plain)?.formatted    // "₺17,50"
+```
+
+`.plain` rounds half a kuruş away from zero, and `.bankers` rounds it to the even kuruş. Turkuaz doesn't know which one your contract or tax rule asks for.
+
+Write rates as text, as above. Swift turns a literal such as `0.175` into a `Double` first, even for a `Decimal`.
+
+### Amounts in words
+
+```swift
+TurkishMoney(kurus: 65_035).words()                // "altı yüz elli lira otuz beş kuruş"
+TurkishMoney(kurus: 65_035).words(joined: true)    // "altıyüzelli lira otuzbeş kuruş"
+TurkishMoney(kurus: -50).words()                   // "eksi elli kuruş"
+TurkishMoney.zero.words()                          // "sıfır lira"
+```
+
+The language institute asks for joined numbers on cheques and other commercial papers. That is a spelling rule. Turkuaz can't promise that a document is valid, so check what yours needs.
+
+### What is stored
+
+An amount is stored as its whole number of kuruş: 1.250,50 lira is `125050`. If a server sends lira, convert it when you read it:
+
+```swift
+import Foundation
+
+TurkishMoney(decimalValue: Decimal(string: "1250.50")!)?.kurus    // 125050
+```
+
+JavaScript reads whole numbers exactly only up to 9007199254740991, which is about 90 trillion lira.
+
+### What it doesn't do
+
+It has no exchange rates, taxes or interest, and no other currencies.
