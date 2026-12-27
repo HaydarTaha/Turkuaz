@@ -22,20 +22,20 @@ Swift Package Manager installs new minor and patch versions by itself with `from
 
 ## Release candidates
 
-A version such as `1.0.0-rc.3` is a trial of the version before the hyphen. It can still change, so don't ship an app with it unless you have tested it yourself.
+A version such as `1.0.0-rc.4` is a trial of the version before the hyphen. It can still change, so don't ship an app with it unless you have tested it yourself.
 
-The one to try now is `1.0.0-rc.3`. It has the same code as 0.9.0. Don't use the older candidates any more. They are older than 0.9.0, although their numbers are higher: both have no sorting and no division, and `1.0.0-rc.1` still prints phone numbers and tax numbers in full.
+The one to try now is `1.0.0-rc.4`. It has the same code as 0.9.1. Don't use the older candidates any more. They are older than 0.9.1, although their numbers are higher. `1.0.0-rc.3` sorts some rare characters in the wrong place, `1.0.0-rc.2` and `1.0.0-rc.1` have no sorting and no division, and `1.0.0-rc.1` still prints phone numbers and tax numbers in full.
 
 Swift Package Manager treats these versions differently. We tried this on 27 December 2026 with Swift 6.4, in a local copy with made up tags:
 
 | You write | You get |
 | --- | --- |
-| `from: "0.9.0"` | Never a release candidate, and never 1.0.0. You have to change the line for 1.0. |
-| `exact: "1.0.0-rc.3"` | Only this one, also after 1.0.0 is out |
-| `from: "1.0.0-rc.3"` | The next candidates and then 1.0.0, but later on also trial versions such as `1.2.0-beta.1` |
+| `from: "0.9.1"` | Never a release candidate, and never 1.0.0. You have to change the line for 1.0. |
+| `exact: "1.0.0-rc.4"` | Only this one, also after 1.0.0 is out |
+| `from: "1.0.0-rc.4"` | The next candidates and then 1.0.0, but later on also trial versions such as `1.2.0-beta.1` |
 | `from: "1.0.0"` | An error until 1.0.0 is out |
 
-If a library in your project asks for `from: "0.9.0"`, your app can't use 1.0.0-rc.3 or 1.0.0 at the same time. The library has to change its line first.
+If a library in your project asks for `from: "0.9.1"`, your app can't use 1.0.0-rc.4 or 1.0.0 at the same time. The library has to change its line first.
 
 ## What stays the same
 
@@ -77,7 +77,7 @@ Years that are already covered stay. If the law or a date changes after a releas
 
 As of 27 December 2026. We would rather say these now than after 1.0.
 
-- **Nobody else has checked it yet.** No independent developer has used it or given feedback, as far as we know. All tests and trial apps were written by the project itself. A separate AI session that had no part in the project reviewed 1.0.0-rc.1, and 0.8.0 fixes what it found. That doesn't replace a person who uses it in an app.
+- **Nobody else has checked it yet.** No independent developer has used it or given feedback, as far as we know. All tests and trial apps were written by the project itself. A separate AI session that had no part in the project reviewed 1.0.0-rc.1, and 0.8.0 fixes what it found. Two later reviews led to 0.8.1 and 0.9.1, but we don't know who did them. None of that replaces a person who uses it in an app.
 - **It's very new.** The first version came out on 26 December 2026, and addresses, money and holidays one day later. No version has been used for long, as far as we know.
 - **One maintainer.** If the project stops, nobody adds the next year of holidays or a new area code.
 - **The holidays end with 2027.** For 2028, `TurkishCalendar` throws until the app has a newer version. That can start in December 2027, when an app counts business days into January. An app that isn't updated has to handle that error.

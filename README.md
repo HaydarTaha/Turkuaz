@@ -44,9 +44,9 @@ VKN("1234567890")                   // valid
 "İSTANBUL".turkishSearchKey()       // "istanbul", same as for "Istanbul"
 ```
 
-Each type can only be created from a valid value, so once you have a `TCKN` you don't need to check it again. They are all `Codable`, `Hashable` and `Sendable`. Most are stored as plain strings, and `Province` as its plate code.
+Each of these can only be created from a valid value, so once you have a `TCKN` you don't need to check it again. They are all `Codable`, `Hashable` and `Sendable`. Most are stored as plain strings, and `Province` as its plate code.
 
-From version 0.4.0 there are also `District` and `TurkishAddress`. They are stored as objects with their parts. `TurkishMoney`, from version 0.5.0, is stored as a whole number of kuruş, and `TurkishDate`, from version 0.6.0, as text such as `2026-10-29`.
+From version 0.4.0 there are also `District` and `TurkishAddress`. They are stored as objects with their parts. The district of an address exists, but the street isn't checked, and the postal code isn't compared with the district. `TurkishMoney`, from version 0.5.0, is stored as a whole number of kuruş, and `TurkishDate`, from version 0.6.0, as text such as `2026-10-29`.
 
 | What | Use | Guide |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ In Xcode, choose File > Add Package Dependencies and paste `https://github.com/H
 Or add it to the dependencies in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.9.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.9.1")
 ```
 
 and to your target:
@@ -129,13 +129,13 @@ The [documentation](https://swiftpackageindex.com/HaydarTaha/Turkuaz/documentati
 
 ### Try 1.0 early
 
-1.0.0-rc.3 is a release candidate. It has the same code as 0.9.0, so you only need it if you want to help test 1.0. You have to ask for exactly this version:
+1.0.0-rc.4 is a release candidate. It has the same code as 0.9.1, so you only need it if you want to help test 1.0. You have to ask for exactly this version:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", exact: "1.0.0-rc.3")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", exact: "1.0.0-rc.4")
 ```
 
-In Xcode, choose Exact Version and type `1.0.0-rc.3`. Change the line back when you are done, because `exact` never updates. [Release candidates](Docs/VERSIONING.md#release-candidates) has more, and [this form](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml) is the place to tell us how it went.
+In Xcode, choose Exact Version and type `1.0.0-rc.4`. Change the line back when you are done, because `exact` never updates. [Release candidates](Docs/VERSIONING.md#release-candidates) has more, and [this form](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml) is the place to tell us how it went.
 
 ## Try it
 

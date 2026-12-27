@@ -150,6 +150,51 @@ import Turkuaz
         #expect(try !message(Province.self, "8282").contains("8282"))
     }
 
+    /// The table in the guide.
+    @Test func hasAnUnderlyingErrorOnlyForABrokenRule() {
+        func problem<Value: Decodable>(_ type: Value.Type, _ json: String) -> String {
+            do {
+                _ = try JSONDecoder().decode([String: Value].self, from: Data(#"{"field":\#(json)}"#.utf8))
+                return "none"
+            } catch let error as DecodingError {
+                let (kind, context) = switch error {
+                case .dataCorrupted(let context): ("dataCorrupted", context)
+                case .typeMismatch(_, let context): ("typeMismatch", context)
+                case .valueNotFound(_, let context): ("valueNotFound", context)
+                case .keyNotFound(_, let context): ("keyNotFound", context)
+                @unknown default: ("unknown", DecodingError.Context(codingPath: [], debugDescription: ""))
+                }
+                let reason = (context.underlyingError as? ValidationError).map { "\($0)" }
+                return ([kind, reason] + context.codingPath.dropFirst().map(\.stringValue)).compactMap { $0 }.joined(separator: " ")
+            } catch { return "\(error)" }
+        }
+        #expect(problem(TCKN.self, #""10000000147""#) == "dataCorrupted invalidChecksum")
+        #expect(problem(Province.self, "82") == "dataCorrupted unknownCode")
+        for json in ["1.25", "99999999999999999999"] {
+            #expect(problem(TurkishMoney.self, json) == "dataCorrupted")
+            #expect(problem(Province.self, json) == "dataCorrupted")
+        }
+        for json in [#""5""#, "{}", "[]", "true"] {
+            #expect(problem(TurkishMoney.self, json) == "typeMismatch")
+            #expect(problem(Province.self, json) == "typeMismatch")
+        }
+        #expect(problem(PhoneNumber.self, "5321234567") == "typeMismatch")
+        #expect(problem(TurkishDate.self, "20261029") == "typeMismatch")
+        #expect(problem(TurkishMoney.self, "null") == "valueNotFound")
+
+        #expect(problem(District.self, #"{"province":34,"name":"Yok"}"#) == "dataCorrupted name")
+        #expect(problem(District.self, #"{"province":82,"name":"Yok"}"#) == "dataCorrupted unknownCode province")
+        #expect(problem(District.self, #"{"province":1.5,"name":"Yok"}"#) == "dataCorrupted province")
+        #expect(problem(District.self, #"{"province":34}"#) == "keyNotFound")
+
+        let district = #""district":{"province":34,"name":"Kadıköy"}"#
+        #expect(problem(TurkishAddress.self, "{\(district)}") == "none")
+        #expect(problem(TurkishAddress.self, #"{\#(district),"postalCode":"34"}"#) == "dataCorrupted invalidLength postalCode")
+        #expect(problem(TurkishAddress.self, #"{\#(district),"postalCode":34710}"#) == "typeMismatch postalCode")
+        #expect(problem(TurkishAddress.self, #"{"district":{"province":34,"name":"Yok"}}"#) == "dataCorrupted district name")
+        #expect(problem(TurkishAddress.self, #"{"street":"Deneme Cad."}"#) == "keyNotFound")
+    }
+
     @Test func saysWhatIsWrong() throws {
         #expect(try message(TCKN.self, #""10000000147""#).contains("Invalid TCKN: invalidChecksum"))
     }

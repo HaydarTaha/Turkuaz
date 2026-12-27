@@ -5,7 +5,9 @@ extension String {
     ///
     /// The order is part of Turkuaz. It's the same on every device and platform, whatever the language is.
     ///
-    /// - Spaces come first, then punctuation, digits, and the letters of the Turkish alphabet with q, w and x. Everything else is at the end.
+    /// - Spaces come first, then punctuation and currency signs, the digits 0 to 9, and the letters of the Turkish alphabet with q, w and x.
+    /// - Everything else is at the end, such as emoji, other scripts with their digits, and most other symbols, for example ≤ and ™. Signs such as
+    ///   `+`, `=` and `°` count as punctuation here. A sign with a mark on it goes with the plain one, so ≠ is next to `=`.
     /// - Accents such as the one in â, and then capital letters, only matter between texts that are the same without them. The plain letter and the
     ///   small letter come first.
     /// - Digits are compared one by one, so `10` comes before `2`.
@@ -50,6 +52,9 @@ private struct SortWeight {
     /// For emoji, other scripts and everything else without a place of its own. They come last, in the order of Unicode.
     static let unknown = Int.max
 
+    // Unicode's numbers end at 0x10FFFF, so each group has room for all of them.
+    private static let otherMarks = 0x200000, digits = 0x400000, letters = 0x500000
+
     init(place: Int, hasAccent: Bool = false, isCapital: Bool = false) {
         self.place = place
         self.hasAccent = hasAccent
@@ -65,14 +70,25 @@ private struct SortWeight {
             // Perhaps a letter with a mark that isn't in the table, such as é. In lower case first, because Í is the capital of í and not of ı.
             let small = character.lowercased()
             let parts = small.decomposedStringWithCanonicalMapping.unicodeScalars
-            guard let first = parts.first, let base = Self.known[Character(first)] else {
+            guard let first = parts.first, let base = Self.known[Character(first)]?.place ?? Self.placeOfOtherMark(first) else {
                 self.init(place: Self.unknown, isCapital: small != String(character))
                 return
             }
             // ǘ belongs to ü and not to u.
             let letter = parts.dropFirst().lazy.map { "\(first)\($0)" }.first { $0.count == 1 && Self.known[Character($0)] != nil }
-            let place = letter.flatMap { Self.known[Character($0)] }?.place ?? base.place
-            self.init(place: place, hasAccent: true, isCapital: small != String(character))
+            let place = letter.flatMap { Self.known[Character($0)] }?.place ?? base
+            self.init(place: place, hasAccent: parts.count > 1, isCapital: small != String(character))
+        }
+    }
+
+    /// For spaces, punctuation and currency signs that aren't in the table. `nil` for everything else.
+    private static func placeOfOtherMark(_ scalar: Unicode.Scalar) -> Int? {
+        if scalar.properties.isWhitespace { return 0 }
+        switch scalar.properties.generalCategory {
+        case .connectorPunctuation, .dashPunctuation, .openPunctuation, .closePunctuation, .initialPunctuation, .finalPunctuation, .otherPunctuation,
+            .currencySymbol:
+            return otherMarks + Int(scalar.value)
+        default: return nil
         }
     }
 
@@ -81,15 +97,15 @@ private struct SortWeight {
     /// Looking up a `Character` also finds it when its accents are separate, because Swift calls the two equal.
     private static let known: [Character: SortWeight] = {
         var known: [Character: SortWeight] = [:]
-        // ASCII, Latin-1, general punctuation and currency signs. Spaces and line breaks share one place.
+        // The common signs: ASCII, Latin-1, general punctuation and currency signs. Spaces and line breaks share one place.
         for value in [0...0xBF, 0x2000...0x206F, 0x20A0...0x20CF].joined() {
             guard let scalar = Unicode.Scalar(UInt32(value)) else { continue }
             known[Character(scalar)] = SortWeight(place: scalar.properties.isWhitespace ? 0 : value + 1)
         }
-        for (index, digit) in "0123456789".enumerated() { known[digit] = SortWeight(place: 0x3000 + index) }
+        for (index, digit) in "0123456789".enumerated() { known[digit] = SortWeight(place: digits + index) }
         for (index, pair) in zip("abcçdefgğhıijklmnoöpqrsştuüvwxyz", "ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZ").enumerated() {
-            known[pair.0] = SortWeight(place: 0x4000 + index)
-            known[pair.1] = SortWeight(place: 0x4000 + index, isCapital: true)
+            known[pair.0] = SortWeight(place: letters + index)
+            known[pair.1] = SortWeight(place: letters + index, isCapital: true)
         }
         for (small, capital, plain) in [("â", "Â", "a"), ("î", "Î", "i"), ("û", "Û", "u")] as [(Character, Character, Character)] {
             known[small] = SortWeight(place: known[plain]!.place, hasAccent: true)

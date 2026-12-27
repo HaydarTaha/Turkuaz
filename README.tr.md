@@ -13,7 +13,7 @@ Xcode'da File > Add Package Dependencies menüsünü açıp şu adresi yapışt�
 Ya da `Package.swift` dosyasındaki bağımlılıklara ekleyin:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.9.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.9.1")
 ```
 
 Sonra hedefinize (target) ekleyin:
@@ -26,10 +26,10 @@ En az iOS 15, macOS 12, tvOS 15, watchOS 8 veya visionOS 1 ve Xcode 16 gerekir.
 
 ### 1.0'ı erken deneyin
 
-1.0.0-rc.3 bir sürüm adayıdır. Kodu 0.9.0 ile aynıdır, yani yalnızca 1.0'ı denemeye yardım etmek isterseniz gerekir. Tam olarak bu sürümü istemeniz gerekir:
+1.0.0-rc.4 bir sürüm adayıdır. Kodu 0.9.1 ile aynıdır, yani yalnızca 1.0'ı denemeye yardım etmek isterseniz gerekir. Tam olarak bu sürümü istemeniz gerekir:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", exact: "1.0.0-rc.3")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", exact: "1.0.0-rc.4")
 ```
 
 `exact` kendiliğinden güncellenmez, bu yüzden denemeniz bitince satırı eski hâline getirin. Sonucu [bu formdan](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml) Türkçe olarak yazabilirsiniz. Lütfen gerçek kişilere ait numara veya adres paylaşmayın.
@@ -119,7 +119,7 @@ Sıralama 0.9.0 ile geldi ve cihazın dilinden bağımsızdır:
 
 - Harfler Türk alfabesindeki sıradadır, q harfi p'den, w ve x harfleri v'den sonra gelir. ı, i'den önce gelir.
 - â, î ve û düz harfle aynı yerdedir. Fark yalnızca geri kalanı aynı olan sözcüklerde önem taşır: `kar`, `kâr`, `karı`. Yalnızca büyük-küçük harfi farklı olanlarda küçük harf öne geçer.
-- Boşluk, noktalama ve rakamlar harflerden önce gelir. Rakamlar tek tek karşılaştırılır, yani `10`, `2`'den önce gelir.
+- Önce boşluklar, sonra noktalama ve para birimi işaretleri, sonra rakamlar ve harfler gelir. Emoji, ≤ gibi simgeler ve başka alfabeler en sondadır. Rakamlar tek tek karşılaştırılır, yani `10`, `2`'den önce gelir.
 
 ## Para tutarları
 

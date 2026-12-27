@@ -49,7 +49,17 @@ Spaces and line breaks around the value are ignored, because copied text often h
 
 ### Decode JSON
 
-Decoding an invalid value throws a `DecodingError`, and its `underlyingError` is the ``ValidationError``.
+A value that breaks a rule throws `DecodingError.dataCorrupted`, and its `underlyingError` is the ``ValidationError``. Other mistakes in the JSON never get as far as the rules, so there is no ``ValidationError`` for them:
+
+| The JSON has | Error | `underlyingError` |
+| --- | --- | --- |
+| A value from the table above, such as `"10000000147"` for a ``TCKN`` or `82` for a ``Province`` | `dataCorrupted` | The ``ValidationError`` |
+| A number that isn't whole or is too large, for a ``TurkishMoney`` or ``Province`` | `dataCorrupted` | None |
+| A ``District`` with a name that its province doesn't have | `dataCorrupted` | None |
+| Another type, such as text for an amount or a number for a ``PhoneNumber`` | `typeMismatch` | None |
+| `null`, or a part that is missing | `valueNotFound` or `keyNotFound` | None |
+
+A ``District`` and a ``TurkishAddress`` are objects. An error in one of their parts is the same as for that part alone, and the `codingPath` names it, for example `postalCode`. In an address, only the district has to be there.
 
 ### Personal data
 

@@ -69,7 +69,25 @@ try calendar.adding(businessDays: 4, to: monday)       // the same Friday
 try calendar.adding(businessDays: -4, to: friday)      // the same Monday
 ```
 
-To count the start as well, add 1 if it's a business day. Adding zero business days gives the start itself, also when that is a holiday.
+To count the start as well, move the result one further from zero if the start is a business day. That is 1 more when the end is later, and 1 less when it's earlier, because that result is negative. If both days are the same, the result is 0, and with the start it's 1:
+
+```swift
+let calendar = TurkishCalendar()
+let monday = TurkishDate(year: 2026, month: 11, day: 2)!
+let friday = TurkishDate(year: 2026, month: 11, day: 6)!
+
+func businessDays(including start: TurkishDate, to end: TurkishDate) throws -> Int {
+    let count = try calendar.businessDays(from: start, to: end)
+    guard try calendar.isBusinessDay(start) else { return count }
+    return end < start ? count - 1 : count + 1
+}
+
+try businessDays(including: monday, to: friday)    // 5
+try businessDays(including: friday, to: monday)    // -5
+try businessDays(including: monday, to: monday)    // 1
+```
+
+Adding zero business days gives the start itself, also when that is a holiday.
 
 ### Choose your own rules
 

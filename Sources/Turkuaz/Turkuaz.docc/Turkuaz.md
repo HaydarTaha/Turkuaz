@@ -4,7 +4,7 @@ Checks and formats Turkish identity numbers, tax numbers, IBANs, phone numbers, 
 
 ## Overview
 
-Each type can only be created from a valid value, so once you have one you don't need to check it again.
+A number, code or plate can only be created from a valid value, so once you have a ``TCKN`` you don't need to check it again. A ``TurkishAddress`` is different: its district exists, but the street isn't checked, and the postal code isn't compared with the district.
 
 ```swift
 TCKN("10000000146")                       // valid

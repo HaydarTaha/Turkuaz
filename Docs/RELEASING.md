@@ -24,9 +24,9 @@
 
 The list above applies, with these differences:
 
-- [ ] The tag has a hyphen and a number, such as `1.0.0-rc.3`. If something has to be fixed, the next one is `1.0.0-rc.4`.
+- [ ] The tag has a hyphen and a number, such as `1.0.0-rc.4`. If something has to be fixed, the next one is `1.0.0-rc.5`.
 - [ ] The install line in both README files stays at the last normal version. Only the part about trying it early names the candidate.
-- [ ] On GitHub, the release is marked as a prerelease and not as "Latest": `gh release create 1.0.0-rc.3 --prerelease --latest=false`. Check that the last normal version still is.
+- [ ] On GitHub, the release is marked as a prerelease and not as "Latest": `gh release create 1.0.0-rc.4 --prerelease --latest=false`. Check that the last normal version still is.
 - [ ] A new project can install it with `exact:`, and a project with `from:` and the last normal version doesn't get it.
 - [ ] Every page that names the candidate to try has the new number: both README files, [Versions and promises](VERSIONING.md#release-candidates), [Moving to a newer version](MIGRATION.md), the [FAQ](FAQ.md) and the feedback form.
 
@@ -38,7 +38,7 @@ The first list applies here too. On top of that:
 
 - [ ] The maintainer has decided on 1.0.0, and accepts the scope and the [known risks](VERSIONING.md#known-risks).
 - [ ] Everything that people reported about the candidate has an answer. If the code has to change, make another candidate first.
-- [ ] `git diff 1.0.0-rc.3 -- Sources Package.swift` shows only comments and guides. Use the last candidate's number.
+- [ ] `git diff 1.0.0-rc.4 -- Sources Package.swift` shows only comments and guides. Use the last candidate's number.
 - [ ] On the day of the release, law 2429 was read again. If it has a new holiday, the calendar needs it first, and that is a change of code.
 
 **Turn the plan into facts**
@@ -53,12 +53,12 @@ The first list applies here too. On top of that:
 **Install lines**
 
 - [ ] Both README files and [Moving to a newer version](MIGRATION.md) say `from: "1.0.0"`, and the part about trying 1.0 early is gone.
-- [ ] The first lines of the release notes say that `from: "0.9.0"` doesn't get 1.0.0, and neither does `exact:` with a candidate. People have to change the line themselves. An app can only do that after every library that uses Turkuaz has done it.
+- [ ] The first lines of the release notes say that `from: "0.9.1"` doesn't get 1.0.0, and neither does `exact:` with a candidate. People have to change the line themselves. An app can only do that after every library that uses Turkuaz has done it.
 
 **Release**
 
 - [ ] On GitHub, 1.0.0 is a normal release and "Latest".
-- [ ] A new project can install it with `from: "1.0.0"`, and one with `from: "0.9.0"` still builds with 0.9.x.
+- [ ] A new project can install it with `from: "1.0.0"`, and one with `from: "0.9.1"` still builds with 0.9.x.
 
 ## After
 
