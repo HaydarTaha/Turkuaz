@@ -40,7 +40,9 @@ VKN("1234567890")                   // valid
 "İSTANBUL".turkishSearchKey()       // "istanbul", same as for "Istanbul"
 ```
 
-Each type can only be created from a valid value, so once you have a `TCKN` you don't need to check it again. They are all `Codable`, `Hashable` and `Sendable`. They are stored as plain strings, except `Province`, which is stored as its plate code, and `District`, which is stored as its province and name. `District` needs version 0.4.0 or later.
+Each type can only be created from a valid value, so once you have a `TCKN` you don't need to check it again. They are all `Codable`, `Hashable` and `Sendable`. Most are stored as plain strings, and `Province` as its plate code.
+
+From version 0.4.0 there are also `District` and `TurkishAddress`. They are stored as objects with their parts.
 
 | What | Use | Guide |
 | --- | --- | --- |
@@ -50,6 +52,7 @@ Each type can only be created from a valid value, so once you have a `TCKN` you 
 | Phone number | `PhoneNumber` | [Phone numbers](Sources/Turkuaz/Turkuaz.docc/PhoneNumbers.md) |
 | Licence plate | `LicensePlate` | [Licence plates](Sources/Turkuaz/Turkuaz.docc/LicensePlates.md) |
 | Provinces and districts | `Province`, `District` | [Provinces and districts](Sources/Turkuaz/Turkuaz.docc/ProvincesAndDistricts.md) |
+| Addresses and postal codes, from 0.4.0 | `TurkishAddress`, `PostalCode` | [Addresses](Sources/Turkuaz/Turkuaz.docc/Addresses.md) |
 | Turkish upper and lower case, search | `String` methods | [Turkish text](Sources/Turkuaz/Turkuaz.docc/TurkishText.md) |
 
 ## Say what is wrong
@@ -98,6 +101,8 @@ Printing a `TCKN` or a `TurkishIBAN` shows a masked value such as `100********`,
 
 Printing a `VKN` or a `PhoneNumber` shows all of it. From version 0.3.0 they have `masked` too, for example `0532 *** ** 67`, which is safer in logs.
 
+Printing a `TurkishAddress` shows only its district and province.
+
 From version 0.3.0, the error for a value that fails to decode doesn't contain it.
 
 Everything runs on the device. Turkuaz never uses the network.
@@ -109,7 +114,8 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 - **Invoice placeholders** such as `11111111111` and `2222222222` are not valid numbers, so they return `nil`. If your app issues e-Arşiv invoices, allow them yourself.
 - **Phone numbers** are checked against the official list of area codes. Any number starting with 5 is accepted, because new mobile ranges keep opening. Of the numbers starting with 8 or 9, only the codes the regulator lists are accepted: 800, 811, 822, 850, 888, 898 and 900. Seven digit 444 numbers and short numbers such as 112 aren't covered.
 - **Licence plates** cover the six layouts in the registration regulation, from `34 A 1234` to `34 ABC 123`. Police and diplomatic plates share those layouts, so they are accepted too. Military, protocol, name and work machine plates aren't covered.
-- **Districts** are a list of names inside the package, as of 17 June 2026. Changes after that need a new version of Turkuaz. Neighbourhoods and postcodes aren't covered.
+- **Districts** are a list of names inside the package, as of 17 June 2026. Changes after that need a new version of Turkuaz.
+- **Addresses** keep the street and building as they were typed. A postal code is only checked for its five digits and its province. There is no list of neighbourhoods or postal codes, because the post doesn't allow copying its list.
 
 ## Where the rules come from
 
@@ -118,6 +124,7 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 - **Licence plates:** the [vehicle registration regulation](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.24356.htm).
 - **Provinces:** annex 6 of the same regulation.
 - **Districts:** annex II of the [regulation on provincial administrators](https://www.mevzuat.gov.tr/MevzuatMetin/21.5.8610782.htm), with a few typos and old names corrected.
+- **Addresses:** the post's [address instruction](https://www.lexpera.com.tr/mevzuat/tebligler/adres-standarti-uygulama-talimati-1) and its page at the [Universal Postal Union](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/turEn.pdf).
 - **Identity and tax numbers:** I haven't found an official text that explains their check digits, so Turkuaz uses the widely known calculations.
 
 [Data sources](Docs/DATA_SOURCES.md) has the details, with dates and what each source allows.

@@ -37,6 +37,7 @@ Turkuaz has no messages of its own. The right words depend on your app and its l
 | ``PhoneNumber`` | `invalidCharacters`, `invalidLength`, `invalidPrefix`, `unknownCode`, `invalidFormat` |
 | ``LicensePlate`` | `invalidCharacters`, `unknownCode`, `invalidFormat` |
 | ``Province`` | `unknownCode` |
+| ``PostalCode`` | `invalidCharacters`, `invalidLength`, `unknownCode` |
 
 If more than one thing is wrong, you get the first one that Turkuaz finds.
 

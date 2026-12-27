@@ -31,6 +31,18 @@ import Turkuaz
         #expect(try JSONDecoder().decode(District.self, from: Data(#"{"province": 34, "name": "Kadıköy"}"#.utf8)).name == "Kadıköy")
     }
 
+    @Test func addresses() throws {
+        let kadikoy = try #require(District(name: "Kadıköy", in: Province(plateCode: 34)!))
+        let address = TurkishAddress(
+            district: kadikoy, neighborhood: "Örnek Mah.", street: "Deneme Cad.", number: "28/A", unit: "5", postalCode: PostalCode("34000"))
+        #expect(address.formatted == "Örnek Mah.\nDeneme Cad. No: 28/A Daire: 5\n34000 Kadıköy/İstanbul")
+        #expect(address.singleLineFormatted == "Örnek Mah. Deneme Cad. No: 28/A Daire: 5 34000 Kadıköy/İstanbul")
+        #expect(address.postalCode?.province == address.province)
+        #expect(PostalCode("01010")?.province.name == "Adana")
+        #expect(PostalCode("1010") == nil)
+        #expect(PostalCode("82000") == nil)
+    }
+
     @Test func validationErrors() {
         #expect(throws: ValidationError.invalidLength) { try TCKN(validating: "1000000014") }
         #expect("\(ValidationError.invalidLength)" == "invalidLength")

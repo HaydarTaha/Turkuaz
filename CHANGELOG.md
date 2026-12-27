@@ -7,6 +7,8 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 ### Added
 
 - `District`, a district together with its province. `Province.districts` still gives plain names.
+- `TurkishAddress`, which writes an address the way the post asks. Printing it shows only the district and province.
+- `PostalCode`, which checks for five digits that start with the plate code of a province.
 
 ## 0.3.0 - 2026-12-27
 
