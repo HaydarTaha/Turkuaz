@@ -1,7 +1,8 @@
 # Moving to a newer version
 
-- **To 0.8.0, from any older version:** a printed phone number or tax number now has stars in it. **The compiler doesn't tell you.** Read the next part before you update.
-- **From 1.0.0-rc.1:** it's the same code as 0.7.0, so the next part is for you too. Change the line to `from: "0.8.0"` yourself, because 1.0.0-rc.1 counts as the higher version.
+- **From 0.8.0 to 0.8.1:** nothing to change. An amount multiplied by a rate with many digits can differ by one kuruş, because the old result was wrong. The [changelog](../CHANGELOG.md) has an example.
+- **To 0.8.0 or later, from 0.7.0 or older:** a printed phone number or tax number now has stars in it. **The compiler doesn't tell you.** Read the next part before you update.
+- **From 1.0.0-rc.1:** it's the same code as 0.7.0, so the next part is for you too. Change the line to `from: "0.8.1"` yourself, because 1.0.0-rc.1 counts as the higher version.
 - **From 0.6.1 or older:** `province` of a licence plate has another type as well.
 - **From 0.2.1 or older:** some saved values no longer open, and decoding errors have another text. Read the rest too.
 
@@ -100,7 +101,7 @@ Code that sends events to an analytics service often looks like the last three. 
 ## Change the version
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.8.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.8.1")
 ```
 
 While the version starts with 0, Swift Package Manager treats `from: "0.2.1"` as "0.2.1 or later, but below 1.0.0". You may already have a newer version without having changed anything. `Package.resolved` shows which one.

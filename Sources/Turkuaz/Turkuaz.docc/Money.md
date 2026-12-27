@@ -67,6 +67,28 @@ TurkishMoney(kurus: 9_999).multiplied(by: rate, rounding: .plain)?.formatted    
 
 Write rates as text, as above. Swift turns a literal such as `0.175` into a `Double` first, even for a `Decimal`.
 
+The product is exact and is rounded only once. Up to version 0.8.0, `.bankers`, `.up` and `.down` could be one kuruş off when the rate had many digits.
+
+### Take tax out of a price
+
+A price of 120 lira with 20% tax is 100 lira without it. Divide by 1.2, and round after that:
+
+```swift
+import Foundation
+
+func withoutTax(_ price: TurkishMoney) -> TurkishMoney? {
+    var exact = price.decimalValue / Decimal(string: "1.2")!
+    var rounded = Decimal()
+    NSDecimalRound(&rounded, &exact, 2, .plain)
+    return TurkishMoney(decimalValue: rounded)
+}
+
+withoutTax(TurkishMoney(kurus: 12_000))?.formatted    // "₺100,00"
+withoutTax(TurkishMoney(kurus: 15))?.formatted        // "₺0,13"
+```
+
+**Don't multiply by `1 / 1.2` instead.** That number never ends, so `Decimal` cuts it off and the factor is a little too small. ₺0,15 without tax is exactly 12,5 kuruş, but this way it's a bit less and becomes ₺0,12. With `.plain`, one in six amounts comes out one kuruş too low.
+
 ### Amounts in words
 
 ```swift
@@ -107,4 +129,4 @@ JavaScript reads whole numbers exactly only up to 9007199254740991, which is abo
 
 ### What it doesn't do
 
-It has no exchange rates, taxes or interest, and no other currencies.
+It has no exchange rates, tax rates or interest, and no other currencies. Which rate is right, and how to round it, is up to you.

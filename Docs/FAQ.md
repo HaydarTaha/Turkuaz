@@ -18,19 +18,19 @@ Please [open an issue](https://github.com/HaydarTaha/Turkuaz/issues/new/choose),
 
 ### Why are there no neighbourhoods, or a full list of postal codes?
 
-The post doesn't allow copying its lists. [Data sources](DATA_SOURCES.md) has the details.
+The post doesn't allow copying its lists without permission. [Data sources](DATA_SOURCES.md) has the details.
 
 ### What happens in 2028?
 
-`TurkishCalendar` throws `UnknownYear` until a new version has the dates. They are usually published in the summer of the year before. [Versions and promises](VERSIONING.md#holidays) has more.
+`TurkishCalendar` throws `UnknownYear` until a new version has the dates. They are usually published in the summer of the year before. An app without that version can get the error earlier, when it counts from December 2027 into January. [Versions and promises](VERSIONING.md#holidays) has more.
 
 ### Can the app work out the religious holidays itself?
 
-Turkuaz doesn't, because a calculated date can be a day off. If you already know a date, add it to `extraDaysOff`. That only works inside the covered years.
+Turkuaz doesn't, because a calculated date can be a day off. You can't add a year yourself either: `extraDaysOff` is for your own days off, and only works inside the covered years.
 
 ### Is it safe to store these values?
 
-They are stored as plain text or numbers, without encryption. An identity number is personal data, so where you keep it and for how long is up to your app. Printing an identity number, tax number, IBAN or phone number shows only a part of it, but encoding, `dump` and `Mirror` give all of it. A licence plate is printed in full.
+They are stored as plain text or numbers, without encryption. An identity number is personal data, so where you keep it and for how long is up to your app. Printing an identity number, tax number, IBAN or phone number shows only a part of it, and printing an address only its district and province. Encoding, `dump` and `Mirror` give all of it. A licence plate is printed in full.
 
 ### Why does my app show stars instead of a phone number?
 

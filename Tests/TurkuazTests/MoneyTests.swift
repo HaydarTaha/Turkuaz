@@ -24,6 +24,47 @@ private let samples: [TurkishMoney] = {
     return (edges + (0..<1000).map { Int64.random(in: .min ... .max, using: &generator) >> Int64($0 % 60) }).map { TurkishMoney(kurus: $0) }
 }()
 
+private let modes: [NSDecimalNumber.RoundingMode] = [.plain, .bankers, .up, .down]
+
+/// The right answer for `multiplied(by:rounding:)`, worked out in another way: with a whole number of 256 bits instead of decimal digits.
+private func exactProduct(_ kurus: Int64, _ factor: Decimal, _ mode: NSDecimalNumber.RoundingMode) -> Int64? {
+    var limbs: [UInt64] = [0, 0, 0, 0]
+    /// Multiplies the number and adds a digit.
+    func multiply(by value: UInt64, adding digit: UInt64 = 0) {
+        var carry = digit
+        for i in limbs.indices {
+            let (high, low) = limbs[i].multipliedFullWidth(by: value)
+            let (sum, overflow) = low.addingReportingOverflow(carry)
+            limbs[i] = sum
+            carry = high + (overflow ? 1 : 0)
+        }
+    }
+    for digit in factor.significand.description { multiply(by: 10, adding: UInt64(digit.wholeNumberValue!)) }
+    multiply(by: kurus.magnitude)
+
+    // The part after the comma: its first digit, and whether anything comes after that.
+    var first: UInt64 = 0, more = false
+    for _ in 0..<max(0, -factor.exponent) {
+        more = more || first != 0
+        first = 0
+        for i in limbs.indices.reversed() { (limbs[i], first) = UInt64(10).dividingFullWidth((first, limbs[i])) }
+    }
+    for _ in 0..<max(0, factor.exponent) where limbs.dropFirst().allSatisfy({ $0 == 0 }) { multiply(by: 10) }
+    guard limbs.dropFirst().allSatisfy({ $0 == 0 }), limbs[0] <= 1 << 63 else { return nil }
+
+    let isNegative = (kurus < 0) != (factor.sign == .minus)
+    let isWhole = first == 0 && !more
+    let isHalf = first == 5 && !more
+    let goesAway: Bool
+    switch mode {
+    case .up: goesAway = !isWhole && !isNegative
+    case .down: goesAway = !isWhole && isNegative
+    case .bankers where isHalf: goesAway = !limbs[0].isMultiple(of: 2)
+    default: goesAway = first >= 5
+    }
+    return Int64((isNegative ? "-" : "") + String(limbs[0] + (goesAway ? 1 : 0)))
+}
+
 @Suite struct MoneyTests {
     @Test func countsKurus() {
         #expect(TurkishMoney(kurus: 125_050).kurus == 125_050)
@@ -95,6 +136,70 @@ private let samples: [TurkishMoney] = {
         #expect(most.multiplied(by: 2, rounding: .plain) == nil)
         #expect(most.multiplied(by: .greatestFiniteMagnitude, rounding: .plain) == nil)
         #expect(most.multiplied(by: .nan, rounding: .plain) == nil)
+    }
+
+    /// Up to 0.8.0, the product was cut off after about 38 digits and only then rounded.
+    @Test(arguments: [
+        (6_310_305_856, "0.81113373025068152893031497457735905979", .up, 5_118_501_929),
+        (3_698_062_793, "0.73733355681827114935092450173006026618", .bankers, 2_726_705_793),
+        (-2_125_509_084, "0.97546174730909783305353307066835382201", .down, -2_073_352_806),
+        // The limits hold for the rounded amount.
+        (.max, "1.00000000000000000005", .plain, .max),
+        (.max, "1.00000000000000000005", .up, nil),
+        (.min, "1.00000000000000000005", .bankers, .min),
+        (.min, "1.00000000000000000005", .down, nil),
+        (.min, "-1", .plain, nil),
+        (.min, "-0.99999999999999999999", .down, .max),
+        (.min, "-0.99999999999999999999", .up, nil),
+    ] as [(Int64, String, NSDecimalNumber.RoundingMode, Int64?)])
+    func roundsTheExactProduct(kurus: Int64, factor: String, mode: NSDecimalNumber.RoundingMode, result: Int64?) throws {
+        let factor = try #require(Decimal(string: factor))
+        #expect(TurkishMoney(kurus: kurus).multiplied(by: factor, rounding: mode)?.kurus == result)
+        #expect(exactProduct(kurus, factor, mode) == result)
+    }
+
+    @Test func roundsRightNextToEveryBoundary() throws {
+        var generator = Seeded()
+        var wrong: [String] = []
+        var beside = 0
+        for round in 0..<1500 {
+            let kurus = Int64.random(in: .min ... .max, using: &generator) >> Int64(round % 50)
+            let half = Int64.random(in: .min ... .max, using: &generator) >> Int64(round % 47 + 1)
+            guard kurus != 0, half != 0 else { continue }
+            // The product is next to a whole or a half kuruş, and the last digit decides on which side.
+            let close = Decimal(half) / (Decimal(kurus) * 2)
+            for step in -1...1 {
+                let factor = Decimal(sign: close.sign, exponent: close.exponent, significand: close.significand + Decimal(step))
+                let results = modes.map { TurkishMoney(kurus: kurus).multiplied(by: factor, rounding: $0)?.kurus }
+                if results != modes.map({ exactProduct(kurus, factor, $0) }) { wrong.append("\(kurus) * \(factor)") }
+                if Set(results).count > 1 { beside += 1 }
+            }
+        }
+        #expect(wrong.isEmpty, "\(wrong.count) wrong, for example \(wrong.first ?? "")")
+        #expect(beside > 3000)
+    }
+
+    @Test func multipliesByExtremeFactors() throws {
+        let largest = Decimal.greatestFiniteMagnitude.significand
+        var wrong: [String] = []
+        for exponent in -127...127 {
+            for factor in [1, 5, largest].map({ Decimal(sign: .plus, exponent: exponent, significand: $0) }) {
+                for factor in [factor, -factor] {
+                    for kurus in [.min, -3, -1, 0, 1, 2, .max] as [Int64] {
+                        for mode in modes where TurkishMoney(kurus: kurus).multiplied(by: factor, rounding: mode)?.kurus != exactProduct(kurus, factor, mode) {
+                            wrong.append("\(kurus) * \(factor) \(mode.rawValue)")
+                        }
+                    }
+                }
+            }
+        }
+        #expect(wrong.isEmpty, "\(wrong.count) wrong, for example \(wrong.first ?? "")")
+        for mode in modes {
+            #expect(most.multiplied(by: .nan, rounding: mode) == nil)
+            #expect(least.multiplied(by: 0, rounding: mode) == .zero)
+            #expect(TurkishMoney.zero.multiplied(by: .greatestFiniteMagnitude, rounding: mode) == .zero)
+            #expect(TurkishMoney(kurus: 1).multiplied(by: -.greatestFiniteMagnitude, rounding: mode) == nil)
+        }
     }
 
     @Test func convertsToDecimalAndBack() throws {

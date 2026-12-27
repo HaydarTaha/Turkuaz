@@ -24,7 +24,7 @@ Swift Package Manager installs new minor and patch versions by itself with `from
 
 A version such as `1.0.0-rc.1` is a trial of the version before the hyphen. It can still change, so don't ship an app with it unless you have tested it yourself.
 
-There is no candidate to try at the moment. `1.0.0-rc.1` is older than 0.8.0, although its number is higher: it still prints phone numbers and tax numbers in full. If you use it, change the line to `from: "0.8.0"`, because Swift Package Manager doesn't do that for you. The next candidate will be `1.0.0-rc.2`.
+There is no candidate to try at the moment. `1.0.0-rc.1` is older than 0.8.0, although its number is higher: it still prints phone numbers and tax numbers in full. If you use it, change the line to `from: "0.8.1"`, because Swift Package Manager doesn't do that for you. The next candidate will be `1.0.0-rc.2`.
 
 Swift Package Manager treats these versions differently. We tried this on 27 December 2026 with Swift 6.4, in a local copy with made up tags:
 
@@ -69,9 +69,9 @@ These still work, but the compiler warns about them. They can only disappear in 
 
 ## Holidays
 
-A new year comes in a minor version, usually in the summer, after the ministry has published its calendar. [Holidays](HOLIDAYS.md#adding-a-year) explains how. An app that isn't updated gets `UnknownYear` for the new year. It never gets a wrong answer by accident.
+A new year comes in a minor version, usually in the summer, after the ministry has published its calendar. [Holidays](HOLIDAYS.md#adding-a-year) explains how. An app that isn't updated gets `UnknownYear` for the new year, and not a wrong answer.
 
-Years that are already covered stay. If the law or a date changes after a release, a new version corrects it and the changelog says which days are different.
+Years that are already covered stay. If the law or a date changes after a release, a new version corrects it and the changelog says which days are different. Until an app has that version, it gets the old answer.
 
 ## Known risks
 
@@ -80,7 +80,7 @@ As of 27 December 2026. We would rather say these now than after 1.0.
 - **Nobody else has checked it yet.** No independent developer has given feedback. All tests and trial apps were written by the project itself.
 - **It's very new.** The first version came out on 26 December 2026, and addresses, money and holidays one day later. No version has been used for long, as far as we know.
 - **One maintainer.** If the project stops, nobody adds the next year of holidays or a new area code.
-- **The holidays end with 2027.** From 1 January 2028, `TurkishCalendar` throws until the app has a newer version. An app that isn't updated has to handle that error.
+- **The holidays end with 2027.** For 2028, `TurkishCalendar` throws until the app has a newer version. That can start in December 2027, when an app counts business days into January. An app that isn't updated has to handle that error.
 - **Two rules have no official source.** We found no official text for the check digits of the identity number and the tax number. Turkuaz uses the widely known calculations.
 - **Rules can change without notice.** The regulators don't tell us when they open a new phone code or change a district. Until someone notices, a valid value can be refused.
 - **Old systems weren't tried.** The minimum versions, such as iOS 15, are only checked by the compiler. tvOS, watchOS and visionOS were only built.

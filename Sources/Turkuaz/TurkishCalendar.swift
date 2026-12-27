@@ -66,6 +66,8 @@ extension TurkishCalendar {
 
 extension TurkishCalendar {
     /// Whether people work on this day: it isn't in the weekend, a public holiday or one of your extra days off.
+    ///
+    /// A day whose afternoon is a holiday is a business day too, unless `halfDays` is `.off`.
     public func isBusinessDay(_ date: TurkishDate) throws(UnknownYear) -> Bool {
         let holidays = try Self.holidays(on: date)
         guard !weekend.contains(date.weekday), !extraDaysOff.contains(date) else { return false }

@@ -74,7 +74,7 @@ try calendar.isBusinessDay(date)                       // false
 try calendar.adding(businessDays: 3, to: date)         // 2026-11-03
 ```
 
-For any other year it throws an error. It never guesses a religious holiday, and never says "not a holiday" for a year it doesn't know.
+A day whose afternoon is a holiday, such as 28 October, counts as a business day unless you change that. For any other year it throws an error. It never guesses a religious holiday, and never says "not a holiday" for a year it doesn't know.
 
 ## Say what is wrong
 
@@ -97,7 +97,7 @@ In Xcode, choose File > Add Package Dependencies and paste `https://github.com/H
 Or add it to the dependencies in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.8.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.8.1")
 ```
 
 and to your target:
@@ -136,7 +136,7 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 - **Phone numbers** are checked against the official list of area codes. Any number starting with 5 is accepted, because new mobile ranges keep opening. `kind` tells you about the few that aren't mobile, such as 0570 to 0575 for machines. Of the numbers starting with 8 or 9, only the codes the regulator lists are accepted: 800, 811, 822, 850, 888, 898 and 900. Seven digit 444 numbers and short numbers such as 112 aren't covered.
 - **Licence plates** cover the six layouts in the registration regulation, from `34 A 1234` to `34 ABC 123`. Police and diplomatic plates share those layouts, so they are accepted too. Military, protocol, name and work machine plates aren't covered.
 - **Districts** are a list of names inside the package, as of 17 June 2026. Changes after that need a new version of Turkuaz.
-- **Addresses** keep the street and building as they were typed. A postal code is only checked for its five digits and its province. There is no list of neighbourhoods or postal codes, because the post doesn't allow copying its list.
+- **Addresses** keep the street and building as they were typed. A postal code only has to have five digits and start with the plate code of a province. It isn't compared with the district. There is no list of neighbourhoods or postal codes, because the post doesn't allow copying its list without permission.
 - **Amounts** are read the Turkish way, so `1.250` is one thousand two hundred and fifty, and `1.25` is an error. An amount in words follows the spelling rules, but that alone doesn't make a cheque or an invoice valid.
 - **Holidays** are the ones in the law, for 2025 to 2027. Extra days that the government gives its employees aren't included, and banks, schools and courts can have their own calendars. It doesn't tell you who has to work or be paid on a day.
 - **Bank names** aren't covered. `bankCode` on an IBAN gives only the code.
