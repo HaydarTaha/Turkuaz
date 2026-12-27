@@ -16,6 +16,7 @@ struct ExampleView: View {
     @State private var iban = "TR330006100519786457841326"
     @State private var phone = "+90 (532) 123 45 67"
     @State private var plate = "34abc123"
+    @State private var amount = "1.250,50"
     @State private var province = Province.all[33]
     @State private var district: District?
     @State private var street = "Deneme Cad."
@@ -37,6 +38,9 @@ struct ExampleView: View {
                 })
                 CheckedField(title: "Plaka", text: $plate, details: LicensePlate(plate).map {
                     [Detail("Yazılışı", $0.formatted), Detail("İl", $0.province)]
+                })
+                CheckedField(title: "Tutar", text: $amount, details: TurkishMoney(amount).map {
+                    [Detail("Yazılışı", $0.formatted), Detail("Yazıyla", $0.words())]
                 })
                 Section("İl ve ilçe") {
                     Picker("İl", selection: $province) {

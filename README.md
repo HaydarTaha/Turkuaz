@@ -4,7 +4,7 @@
 [![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FHaydarTaha%2FTurkuaz%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/HaydarTaha/Turkuaz)
 [![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FHaydarTaha%2FTurkuaz%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/HaydarTaha/Turkuaz)
 
-Turkuaz is a Swift package that checks and formats what people type into Turkish apps: identity numbers (TCKN), tax numbers (VKN), IBANs, phone numbers and licence plates. It also knows the 81 provinces and their districts, writes addresses, and gets i, ı, I and İ right.
+Turkuaz is a Swift package that checks and formats what people type into Turkish apps: identity numbers (TCKN), tax numbers (VKN), IBANs, phone numbers and licence plates. It also knows the 81 provinces and their districts, writes addresses, calculates with lira, and gets i, ı, I and İ right.
 
 [Türkçe](README.tr.md)
 
@@ -34,6 +34,10 @@ Province(name: "istanbul")          // the same province
 
 District.all(named: "Ereğli")       // two districts, in Konya and in Zonguldak
 
+let price = TurkishMoney("1.250,50")
+price?.formatted                    // "₺1.250,50"
+price?.words()                      // "bin iki yüz elli lira elli kuruş"
+
 VKN("1234567890")                   // valid
 
 "ışık istanbul".turkishUppercased() // "IŞIK İSTANBUL"
@@ -42,7 +46,7 @@ VKN("1234567890")                   // valid
 
 Each type can only be created from a valid value, so once you have a `TCKN` you don't need to check it again. They are all `Codable`, `Hashable` and `Sendable`. Most are stored as plain strings, and `Province` as its plate code.
 
-From version 0.4.0 there are also `District` and `TurkishAddress`. They are stored as objects with their parts.
+From version 0.4.0 there are also `District` and `TurkishAddress`. They are stored as objects with their parts. `TurkishMoney`, from version 0.5.0, is stored as a whole number of kuruş.
 
 | What | Use | Guide |
 | --- | --- | --- |
@@ -53,6 +57,7 @@ From version 0.4.0 there are also `District` and `TurkishAddress`. They are stor
 | Licence plate | `LicensePlate` | [Licence plates](Sources/Turkuaz/Turkuaz.docc/LicensePlates.md) |
 | Provinces and districts | `Province`, `District` | [Provinces and districts](Sources/Turkuaz/Turkuaz.docc/ProvincesAndDistricts.md) |
 | Addresses and postal codes, from 0.4.0 | `TurkishAddress`, `PostalCode` | [Addresses](Sources/Turkuaz/Turkuaz.docc/Addresses.md) |
+| Amounts in lira, from 0.5.0 | `TurkishMoney` | [Money](Sources/Turkuaz/Turkuaz.docc/Money.md) |
 | Turkish upper and lower case, search | `String` methods | [Turkish text](Sources/Turkuaz/Turkuaz.docc/TurkishText.md) |
 
 ## Say what is wrong
@@ -76,7 +81,7 @@ In Xcode, choose File > Add Package Dependencies and paste `https://github.com/H
 Or add it to the dependencies in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.4.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.5.0")
 ```
 
 and to your target:
@@ -116,6 +121,8 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 - **Licence plates** cover the six layouts in the registration regulation, from `34 A 1234` to `34 ABC 123`. Police and diplomatic plates share those layouts, so they are accepted too. Military, protocol, name and work machine plates aren't covered.
 - **Districts** are a list of names inside the package, as of 17 June 2026. Changes after that need a new version of Turkuaz.
 - **Addresses** keep the street and building as they were typed. A postal code is only checked for its five digits and its province. There is no list of neighbourhoods or postal codes, because the post doesn't allow copying its list.
+- **Amounts** are read the Turkish way, so `1.250` is one thousand two hundred and fifty, and `1.25` is an error. An amount in words follows the spelling rules, but that alone doesn't make a cheque or an invoice valid.
+- **Bank names** aren't covered. `bankCode` on an IBAN gives only the code.
 
 ## Where the rules come from
 
@@ -125,6 +132,7 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 - **Provinces:** annex 6 of the same regulation.
 - **Districts:** annex II of the [regulation on provincial administrators](https://www.mevzuat.gov.tr/MevzuatMetin/21.5.8610782.htm), with a few typos and old names corrected.
 - **Addresses:** the post's [address instruction](https://www.lexpera.com.tr/mevzuat/tebligler/adres-standarti-uygulama-talimati-1) and its page at the [Universal Postal Union](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/turEn.pdf).
+- **Money:** the central bank's page about the [lira sign](https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Banka+Hakkinda/Sikca+Sorulan+Sorular/TL+Simgesi), and the language institute's rules for [writing numbers](https://tdk.gov.tr/icerik/yazim-kurallari/sayilarin-yazilisi/).
 - **Identity and tax numbers:** I haven't found an official text that explains their check digits, so Turkuaz uses the widely known calculations.
 
 [Data sources](Docs/DATA_SOURCES.md) has the details, with dates and what each source allows.

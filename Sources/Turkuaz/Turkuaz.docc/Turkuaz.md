@@ -1,6 +1,6 @@
 # ``Turkuaz``
 
-Checks and formats Turkish identity numbers, tax numbers, IBANs, phone numbers, licence plates and addresses.
+Checks and formats Turkish identity numbers, tax numbers, IBANs, phone numbers, licence plates, addresses and amounts of money.
 
 ## Overview
 
@@ -26,6 +26,7 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 - <doc:LicensePlates>
 - <doc:ProvincesAndDistricts>
 - <doc:Addresses>
+- <doc:Money>
 - <doc:TurkishText>
 - <doc:ValidationErrors>
 
@@ -38,6 +39,7 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 
 - ``PhoneNumber``
 - ``TurkishIBAN``
+- ``TurkishMoney``
 
 ### Places
 

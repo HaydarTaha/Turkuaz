@@ -14,6 +14,8 @@ Where each rule and list in Turkuaz comes from, and what the source allows. Ever
 | `Province` names and codes, also in `LicensePlate.provinces` | The same regulation, [annex 6](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.24356-Ek.doc) | Official. All 81 codes and names match. The annex is a picture in capital letters, so the spelling in lower case is ours. |
 | `Province.districts` and `District` | Annex II of the [regulation on provincial administrators](https://www.mevzuat.gov.tr/MevzuatMetin/21.5.8610782.htm) (no. 86/10782), last changed on 17 June 2026 by [communiqué 2026/1](https://www.resmigazete.gov.tr/eskiler/2026/06/20260617-3.htm) | Official, with the corrections below. |
 | `PostalCode`, and the lines of a `TurkishAddress` | PTT, [address instruction](https://www.lexpera.com.tr/mevzuat/tebligler/adres-standarti-uygulama-talimati-1) of 16 July 2018, items 3.14, 5.1 and 5.3.1 | Official, read on a legal publisher's site. PTT's [page at the Universal Postal Union](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/turEn.pdf) has the same lines. Neither one says how to write the labels, so `No:` and `Daire:` are ours. |
+| `TurkishMoney`, place of the lira sign | Central bank, [questions about the lira sign](https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Banka+Hakkinda/Sikca+Sorulan+Sorular/TL+Simgesi) | Official. On the left, without a space. |
+| `TurkishMoney`, dot, comma and words | Turkish Language Institute (TDK), [writing numbers](https://tdk.gov.tr/icerik/yazim-kurallari/sayilarin-yazilisi/), rules 2, 3, 7 and 8 | Official. Rule 3 asks for joined words on commercial papers. |
 | `TCKN` and `VKN` check digits | None found | The widely known calculations. No official text was found that explains them. |
 | Turkish upper and lower case | Foundation, with the `tr_TR` locale | Comes from the platform, not from this package. |
 
@@ -59,6 +61,7 @@ This is our reading of the law, not legal advice.
 | Districts | [TurkiyeAPI](https://github.com/ubeydeozdmr/turkiye-api) | Only used for cross-checking. The MIT licence covers the project, but the data comes from TÜİK, PTT and others, and their terms aren't stated. |
 | Districts | [open-admin-data](https://github.com/open-admin-data/turkey-administrative-divisions) | Says CC BY 4.0 but names no source, and many names have lost their Turkish letters (`Adiyaman`). |
 | Districts | TÜİK | No reuse terms were found. |
+| Bank names for `bankCode` | Central bank, [members of the FAST system](https://www.tcmb.gov.tr/wps/wcm/connect/fast/katilimcilar) | The [terms of use](https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Bottom+Menu/Diger/Kullanim+Sartlari) ask for written permission for commercial use. The MIT licence allows commercial use, so the two don't fit together. |
 | Postal codes and neighbourhoods | PTT, [postal code search](https://postakodu.ptt.gov.tr) | PTT's [legal notice](https://www.ptt.gov.tr/yasal-uyari) doesn't allow copying or distributing anything on its site without permission. It would need written permission. |
 
 ## Updating

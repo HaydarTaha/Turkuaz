@@ -43,6 +43,27 @@ import Turkuaz
         #expect(PostalCode("82000") == nil)
     }
 
+    @Test func money() throws {
+        let price = try #require(TurkishMoney("1.250,50"))
+        #expect(price.kurus == 125_050)
+        #expect(price.formatted == "₺1.250,50")
+        #expect(price.formatted(.abbreviation) == "1.250,50 TL")
+        #expect(price.words() == "bin iki yüz elli lira elli kuruş")
+        #expect(price.words(joined: true) == "binikiyüzelli lira elli kuruş")
+        #expect(price.multiplied(by: 3)?.formatted == "₺3.751,50")
+        #expect(price == TurkishMoney(kurus: 125_050) && price == TurkishMoney(lira: 1250, kurus: 50))
+        #expect(price == TurkishMoney("1250,5") && price == TurkishMoney("₺1.250,50"))
+        #expect(TurkishMoney("1.250")?.kurus == 125_000)
+        for text in ["1.25", "1,250.50", "1,005", "1,500"] {
+            #expect(throws: ValidationError.invalidFormat) { try TurkishMoney(validating: text) }
+        }
+        #expect(TurkishMoney(kurus: 10).adding(TurkishMoney(kurus: 20))?.formatted == "₺0,30")
+        #expect(TurkishMoney.sum([TurkishMoney(kurus: 19_990), TurkishMoney(kurus: 5_010)])?.formatted == "₺250,00")
+        let rate = try #require(Decimal(string: "0.175"))
+        #expect(TurkishMoney(kurus: 9_999).multiplied(by: rate, rounding: .plain)?.formatted == "₺17,50")
+        #expect(TurkishMoney(decimalValue: try #require(Decimal(string: "1250.50")))?.kurus == 125_050)
+    }
+
     @Test func validationErrors() {
         #expect(throws: ValidationError.invalidLength) { try TCKN(validating: "1000000014") }
         #expect("\(ValidationError.invalidLength)" == "invalidLength")
