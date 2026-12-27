@@ -41,7 +41,7 @@ if let id = TCKN("100 000 001 46") {
 ```
 
 - Boşluk ve kısa çizgi yok sayılır. Başka bir karakter varsa sonuç `nil` olur.
-- `TCKN` yazdırıldığında yalnızca ilk üç hane görünür. `VKN` ise olduğu gibi yazdırılır.
+- `TCKN` yazdırıldığında yalnızca ilk üç hane görünür. `VKN` ve `PhoneNumber` olduğu gibi yazdırılır. 0.3.0 sürümünden itibaren loglarda bunların `masked` değerini kullanabilirsiniz.
 - Faturalarda kullanılan `11111111111` ve `2222222222` geçerli numara değildir, `nil` döner. Gerekiyorsa bunlara siz izin verin.
 
 SwiftUI'da bir alanı şöyle kontrol edebilirsiniz:

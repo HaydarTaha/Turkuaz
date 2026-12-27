@@ -19,7 +19,7 @@ iban?.masked           // "TR33 **** 1326"
 TurkishIBAN("TR340006100519786457841326")    // nil, the check digits are wrong
 ```
 
-Use `rawValue` for storage and servers, and `formatted` on screen. Printing the value shows `masked`, so a whole IBAN doesn't end up in your logs by accident.
+Use `rawValue` for storage and servers, and `formatted` on screen. Printing the value shows `masked`, so a whole IBAN doesn't end up in your logs by accident. `dump` still shows all of it.
 
 ### When you get nil
 

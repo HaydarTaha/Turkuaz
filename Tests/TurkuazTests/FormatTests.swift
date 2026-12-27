@@ -103,6 +103,9 @@ import Testing
         #expect(number.formatted == "0532 123 45 67")
         #expect(number.internationalFormatted == "+90 532 123 45 67")
         #expect(number.e164 == "+905321234567")
+        #expect(number.masked == "0532 *** ** 67")
+        // Printed in full, unlike an identity number or an IBAN.
+        #expect(number.description == "0532 123 45 67")
     }
 
     @Test func keepsAPrefixThatIsPartOfTheNumber() {

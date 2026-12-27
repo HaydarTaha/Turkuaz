@@ -18,6 +18,7 @@ import Turkuaz
         #expect(VKN("2222222222") == nil)
         // Unlike an identity number, a tax number is printed in full.
         #expect(VKN("1234567890")?.description == "1234567890")
+        #expect(VKN("1234567890")?.masked == "123*******")
     }
 
     @Test func validationErrors() {
