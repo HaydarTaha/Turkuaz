@@ -1,6 +1,6 @@
 # ``Turkuaz``
 
-Checks and formats Turkish identity numbers, tax numbers, IBANs, phone numbers and licence plates.
+Checks and formats Turkish identity numbers, tax numbers, IBANs, phone numbers, licence plates and addresses.
 
 ## Overview
 
