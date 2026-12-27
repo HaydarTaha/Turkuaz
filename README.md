@@ -32,13 +32,15 @@ province?.name                      // "İstanbul"
 province?.districts                 // 39 names, "Adalar" to "Zeytinburnu"
 Province(name: "istanbul")          // the same province
 
+District.all(named: "Ereğli")       // two districts, in Konya and in Zonguldak
+
 VKN("1234567890")                   // valid
 
 "ışık istanbul".turkishUppercased() // "IŞIK İSTANBUL"
 "İSTANBUL".turkishSearchKey()       // "istanbul", same as for "Istanbul"
 ```
 
-Each type can only be created from a valid value, so once you have a `TCKN` you don't need to check it again. They are all `Codable`, `Hashable` and `Sendable`. They are stored as plain strings, except `Province`, which is stored as its plate code.
+Each type can only be created from a valid value, so once you have a `TCKN` you don't need to check it again. They are all `Codable`, `Hashable` and `Sendable`. They are stored as plain strings, except `Province`, which is stored as its plate code, and `District`, which is stored as its province and name. `District` needs version 0.4.0 or later.
 
 | What | Use | Guide |
 | --- | --- | --- |
@@ -47,7 +49,7 @@ Each type can only be created from a valid value, so once you have a `TCKN` you 
 | IBAN | `TurkishIBAN` | [IBANs](Sources/Turkuaz/Turkuaz.docc/IBANs.md) |
 | Phone number | `PhoneNumber` | [Phone numbers](Sources/Turkuaz/Turkuaz.docc/PhoneNumbers.md) |
 | Licence plate | `LicensePlate` | [Licence plates](Sources/Turkuaz/Turkuaz.docc/LicensePlates.md) |
-| Provinces and districts | `Province` | [Sources](Docs/DATA_SOURCES.md#districts) |
+| Provinces and districts | `Province`, `District` | [Provinces and districts](Sources/Turkuaz/Turkuaz.docc/ProvincesAndDistricts.md) |
 | Turkish upper and lower case, search | `String` methods | [Turkish text](Sources/Turkuaz/Turkuaz.docc/TurkishText.md) |
 
 ## Say what is wrong

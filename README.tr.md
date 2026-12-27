@@ -113,6 +113,15 @@ Province(name: "istanbul")                       // aynı il
 Province.all                                     // plaka sırasıyla 81 il
 ```
 
+0.4.0 sürümünden itibaren ilçeler için `District` tipi de var. Hangi ile ait olduğunu bilir, böylece aynı adlı ilçeler karışmaz:
+
+```swift
+let istanbul = Province(plateCode: 34)!
+District.all(in: istanbul)                       // 39 ilçe
+District(name: "kadikoy", in: istanbul)          // Kadıköy/İstanbul
+District.all(named: "Ereğli")                    // Konya ve Zonguldak'taki iki ilçe
+```
+
 - İl adını tam yazmak gerekir. `Urfa` ve `İçel` gibi kısa veya eski adlar `nil` döner.
 - Büyükşehir olmayan 51 ilde merkez ilçenin adı `Merkez` olarak geçer.
 - İlçe listesi 17 Haziran 2026 tarihli resmî cetvele dayanır. Düzeltilen adlar [veri kaynakları](Docs/DATA_SOURCES.md#districts) sayfasındadır.
@@ -128,6 +137,7 @@ Ayrıntılı rehberler İngilizcedir:
 - [Kimlik ve vergi numaraları](Sources/Turkuaz/Turkuaz.docc/IdentityAndTaxNumbers.md)
 - [IBAN](Sources/Turkuaz/Turkuaz.docc/IBANs.md)
 - [Telefon numaraları](Sources/Turkuaz/Turkuaz.docc/PhoneNumbers.md)
+- [İller ve ilçeler](Sources/Turkuaz/Turkuaz.docc/ProvincesAndDistricts.md)
 - [Plakalar](Sources/Turkuaz/Turkuaz.docc/LicensePlates.md)
 - [Türkçe metin](Sources/Turkuaz/Turkuaz.docc/TurkishText.md)
 

@@ -24,6 +24,7 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 - <doc:IBANs>
 - <doc:PhoneNumbers>
 - <doc:LicensePlates>
+- <doc:ProvincesAndDistricts>
 - <doc:TurkishText>
 - <doc:ValidationErrors>
 
@@ -40,6 +41,7 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 ### Places
 
 - ``Province``
+- ``District``
 
 ### Vehicles
 

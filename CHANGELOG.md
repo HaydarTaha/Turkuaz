@@ -4,7 +4,9 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 
 ## Unreleased
 
-Nothing yet.
+### Added
+
+- `District`, a district together with its province. `Province.districts` still gives plain names.
 
 ## 0.3.0 - 2026-12-27
 

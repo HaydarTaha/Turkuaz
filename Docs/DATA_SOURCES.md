@@ -12,7 +12,7 @@ Where each rule and list in Turkuaz comes from, and what the source allows. Ever
 | `PhoneNumber` kinds, and the codes that start with 8 or 9 | BTK, [general numbering plan](https://www.btk.gov.tr/genel-numaralandirma-plani), dated 17 November 2026 | Official. The plan leaves out 592. The [2013 change](https://www.resmigazete.gov.tr/eskiler/2013/02/20130224-7.htm) to the numbering regulation gives it to satellite phones. |
 | `LicensePlate` layouts | [Vehicle registration regulation](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.24356.htm), article 34 | Official. |
 | `Province` names and codes, also in `LicensePlate.provinces` | The same regulation, [annex 6](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.24356-Ek.doc) | Official. All 81 codes and names match. The annex is a picture in capital letters, so the spelling in lower case is ours. |
-| `Province.districts` | Annex II of the [regulation on provincial administrators](https://www.mevzuat.gov.tr/MevzuatMetin/21.5.8610782.htm) (no. 86/10782), last changed on 17 June 2026 by [communiqué 2026/1](https://www.resmigazete.gov.tr/eskiler/2026/06/20260617-3.htm) | Official, with the corrections below. |
+| `Province.districts` and `District` | Annex II of the [regulation on provincial administrators](https://www.mevzuat.gov.tr/MevzuatMetin/21.5.8610782.htm) (no. 86/10782), last changed on 17 June 2026 by [communiqué 2026/1](https://www.resmigazete.gov.tr/eskiler/2026/06/20260617-3.htm) | Official, with the corrections below. |
 | `TCKN` and `VKN` check digits | None found | The widely known calculations. No official text was found that explains them. |
 | Turkish upper and lower case | Foundation, with the `tr_TR` locale | Comes from the platform, not from this package. |
 
