@@ -1,8 +1,9 @@
 # Moving to a newer version
 
-- **From 0.9.0 to 1.0.0-rc.3:** the code is the same, so nothing changes. [Release candidates](VERSIONING.md#release-candidates) shows how to install it.
+- **From 0.9.1 to 1.0.0-rc.4:** the code is the same, so nothing changes. [Release candidates](VERSIONING.md#release-candidates) shows how to install it.
+- **From 0.9.0 to 0.9.1:** nothing to change in your code. `turkishPrecedes(_:)` puts some rare spaces, punctuation and currency signs in another place, so sort a saved list again if it has them.
 - **From 0.8.1 to 0.9.0:** nothing to change. There are two new functions.
-- **From 1.0.0-rc.2:** it has the code of 0.8.1, so there is nothing to change in your code. Change the line to `exact: "1.0.0-rc.3"`, or to `from: "0.9.0"` if you don't want a candidate any more. With `from: "1.0.0-rc.2"`, the next package update installs rc.3 by itself.
+- **From 1.0.0-rc.3 or 1.0.0-rc.2:** they have the code of 0.9.0 and 0.8.1, so there is nothing to change in your code. Change the line to `exact: "1.0.0-rc.4"`, or to `from: "0.9.1"` if you don't want a candidate any more. With `from:` and the number of a candidate, the next package update installs rc.4 by itself.
 - **From 0.8.0 to 0.8.1:** nothing to change. An amount multiplied by a rate with many digits can differ by one kuruş, because the old result was wrong. The [changelog](../CHANGELOG.md) has an example.
 - **To 0.8.0 or later, from 0.7.0 or older:** a printed phone number or tax number now has stars in it. **The compiler doesn't tell you.** Read the next part before you update.
 - **From 1.0.0-rc.1:** it has the code of 0.7.0, so the next part is for you too. Change the version in the same way as from rc.2.
@@ -104,7 +105,7 @@ Code that sends events to an analytics service often looks like the last three. 
 ## Change the version
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.9.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.9.1")
 ```
 
 While the version starts with 0, Swift Package Manager treats `from: "0.2.1"` as "0.2.1 or later, but below 1.0.0". You may already have a newer version without having changed anything. `Package.resolved` shows which one.
@@ -122,7 +123,7 @@ Older versions accepted a few values that can't be real. If your app saved one o
 
 Everything else still opens and is written back the same way. Nothing saved by 0.3.0 or later is refused.
 
-**How we know:** on 27 December 2026 we gave the same 24,306 made up inputs, valid and invalid, to each of the released versions up to 0.9.0, without the candidates, and let each one save what it accepted. Then we opened all of it with the code of 0.9.0. Only the four kinds in the table failed. `MigrationTests.swift` keeps an example of each.
+**How we know:** on 27 December 2026 we gave the same 24,306 made up inputs, valid and invalid, to each of the released versions up to 0.9.0, without the candidates, and let each one save what it accepted. Then we opened all of it with the code of 0.9.1. Only the four kinds in the table failed. `MigrationTests.swift` keeps an example of each.
 
 ## What to do with them
 
@@ -148,7 +149,7 @@ The text in `invalid` can be personal data, so keep it out of your logs.
 
 ## Decoding errors
 
-Before 0.3.0, the text of a `DecodingError` had the whole value in it, for example an identity number. If you search for that text, use `underlyingError` instead: it's a `ValidationError`.
+Before 0.3.0, the text of a `DecodingError` had the whole value in it, for example an identity number. If you search for that text, use `underlyingError` instead: it's a `ValidationError` if the value breaks a rule. [Telling people what is wrong](../Sources/Turkuaz/Turkuaz.docc/ValidationErrors.md#decode-json) lists the errors that don't have one.
 
 In 0.5.0 and 0.6.0 there was one exception. A `TurkishMoney` or `Province` that came as a number that isn't whole, or is too large, still had that number in the error. In that case there is no `underlyingError`, because the number couldn't be read at all. The same is true for `Province` in 0.2.0 to 0.4.0.
 

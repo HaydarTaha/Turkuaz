@@ -93,18 +93,25 @@ import Turkuaz
         #expect(low.count == 5000)
     }
 
-    @Test func splitsAnAmount() throws {
-        func split(_ total: TurkishMoney, into count: Int64) -> [TurkishMoney]? {
-            guard count > 0, let part = total.divided(by: Decimal(count), rounding: .down),
-                  let others = part.multiplied(by: count - 1), let last = total.subtracting(others)
-            else { return nil }
-            return Array(repeating: part, count: Int(count - 1)) + [last]
+    @Test func splitsAnAmount() {
+        func split(_ total: TurkishMoney, into count: Int) -> [TurkishMoney] {
+            guard count > 0 else { return [] }
+            let (part, rest) = total.kurus.quotientAndRemainder(dividingBy: Int64(count))
+            return (0..<count).map { TurkishMoney(kurus: $0 < abs(rest) ? part + rest.signum() : part) }
         }
-        #expect(split(TurkishMoney(kurus: 10_000), into: 3)?.map(\.formatted) == ["₺33,33", "₺33,33", "₺33,34"])
-        for total in [Int64.min, -100, -1, 0, 1, 99, .max] {
-            for count in [1, 2, 3, 7, 12] as [Int64] {
-                let parts = try #require(split(TurkishMoney(kurus: total), into: count))
-                #expect(parts.count == count && TurkishMoney.sum(parts)?.kurus == total)
+        #expect(split(TurkishMoney(kurus: 10_000), into: 3).map(\.formatted) == ["₺33,34", "₺33,33", "₺33,33"])
+        #expect(split(TurkishMoney(kurus: -1), into: 3).map(\.formatted) == ["-₺0,01", "₺0,00", "₺0,00"])
+        #expect(split(TurkishMoney(kurus: 100), into: 7).map(\.kurus) == [15, 15, 14, 14, 14, 14, 14])
+        #expect(split(TurkishMoney(kurus: 2), into: 5).map(\.kurus) == [1, 1, 0, 0, 0])
+        #expect(split(TurkishMoney(kurus: 5), into: 0).isEmpty && split(TurkishMoney(kurus: 5), into: -3).isEmpty && split(.zero, into: .min).isEmpty)
+
+        let totals = Array(-60...60) + [Int64.min, .min + 1, .max - 1, .max]
+        for total in totals {
+            for count in Array(1...13) + [1000] {
+                let parts = split(TurkishMoney(kurus: total), into: count).map(\.kurus)
+                let isRight = parts.count == count && TurkishMoney.sum(parts.map(TurkishMoney.init(kurus:)))?.kurus == total
+                    && parts.max()! - parts.min()! <= 1 && parts.allSatisfy { $0 == 0 || $0.signum() == total.signum() }
+                #expect(isRight, "\(total) into \(count)")
             }
         }
     }
@@ -119,6 +126,25 @@ import Turkuaz
         #expect(TurkishCalendar.coveredYears == 2025...2027)
         #expect(try calendar.businessDays(from: monday, to: friday) == 4)
         #expect(try calendar.businessDays(from: friday, to: monday) == -4)
+
+        func businessDays(including start: TurkishDate, to end: TurkishDate) throws -> Int {
+            let count = try calendar.businessDays(from: start, to: end)
+            guard try calendar.isBusinessDay(start) else { return count }
+            return end < start ? count - 1 : count + 1
+        }
+        #expect(try businessDays(including: monday, to: friday) == 5)
+        #expect(try businessDays(including: friday, to: monday) == -5)
+        #expect(try businessDays(including: monday, to: monday) == 1)
+        // The same as looking at every day, also from and to days off.
+        for (from, to) in try (0...9).flatMap({ from in try (0...9).map { try (#require(monday.adding(days: from)), #require(monday.adding(days: $0))) } }) {
+            var days = 0, day = min(from, to)
+            while day <= max(from, to) {
+                if try calendar.isBusinessDay(day) { days += 1 }
+                day = try #require(day.adding(days: 1))
+            }
+            #expect(try businessDays(including: from, to: to) == (to < from ? -days : days), "\(from) \(to)")
+        }
+
         #expect(try calendar.adding(businessDays: 4, to: monday) == friday)
         #expect(try calendar.adding(businessDays: -4, to: friday) == monday)
         #expect(try calendar.businessDays(from: republicDay, to: monday) == 2)

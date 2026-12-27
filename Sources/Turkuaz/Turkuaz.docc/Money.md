@@ -87,20 +87,20 @@ TurkishMoney(kurus: 15).divided(by: rate, rounding: .plain)?.formatted        //
 
 ### Split an amount
 
-Equal parts are rounded, so together they can be a few kuruş more or less than the whole. Three parts of ₺100,00 are ₺33,33 each, and that makes ₺99,99. Give what is missing to one of them:
+Equal parts are rounded, so together they can be a few kuruş more or less than the whole. Three parts of ₺100,00 are ₺33,33 each, and that makes ₺99,99. Divide the whole number of kuruş instead, and give one kuruş of the rest to each of the first parts:
 
 ```swift
-import Foundation
-
-func split(_ total: TurkishMoney, into count: Int64) -> [TurkishMoney]? {
-    guard count > 0, let part = total.divided(by: Decimal(count), rounding: .down),
-          let others = part.multiplied(by: count - 1), let last = total.subtracting(others)
-    else { return nil }
-    return Array(repeating: part, count: Int(count - 1)) + [last]
+func split(_ total: TurkishMoney, into count: Int) -> [TurkishMoney] {
+    guard count > 0 else { return [] }
+    let (part, rest) = total.kurus.quotientAndRemainder(dividingBy: Int64(count))
+    return (0..<count).map { TurkishMoney(kurus: $0 < abs(rest) ? part + rest.signum() : part) }
 }
 
-split(TurkishMoney(kurus: 10_000), into: 3)    // ₺33,33, ₺33,33 and ₺33,34
+split(TurkishMoney(kurus: 10_000), into: 3)    // ₺33,34, ₺33,33 and ₺33,33
+split(TurkishMoney(kurus: -1), into: 3)        // -₺0,01, ₺0,00 and ₺0,00
 ```
+
+The parts always add up to the total, and differ by one kuruş at most. For a count of zero or less there are none.
 
 ### Amounts in words
 

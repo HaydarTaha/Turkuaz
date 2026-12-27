@@ -6,6 +6,35 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 
 Nothing yet.
 
+## 1.0.0-rc.4 - 2026-12-27
+
+The fourth release candidate, so that people can try 1.0 before it's final. The code of the library is the same as in 0.9.1. If nobody finds a bug, 1.0.0 will have the same code too.
+
+Swift Package Manager doesn't install it by itself. [Release candidates](Docs/VERSIONING.md#release-candidates) shows how to ask for it.
+
+### Since 1.0.0-rc.3
+
+- **Some characters have another place in a sorted list** ([0.9.1](#091---2026-12-27)). This only matters for spaces, punctuation and currency signs that are rare in Turkish.
+
+If you come from an older candidate, read what changed since [rc.2](#since-100-rc2) and [rc.1](#since-100-rc1) too.
+
+What 1.0 will promise is [the same as for rc.2](#what-10-will-promise). [Versions and promises](Docs/VERSIONING.md) has the details and the known risks. What to try is [the same as for rc.3](#what-to-try-in-this-one). Nobody outside the project has told us yet that they use it.
+
+## 0.9.1 - 2026-12-27
+
+Fixes what an outside review of 1.0.0-rc.3 found. You don't have to change your code.
+
+### Fixed
+
+- **`turkishPrecedes(_:)` puts some characters in another place than before.** All spaces now share the first place, and all punctuation and currency signs come before the digits. Until now, some of them came after the letters: two spaces (U+1680 and U+3000), and punctuation and currency signs that are rare in Turkish, such as `、` and `＄`. Everything else keeps its place. If you have saved a list in sorted order and it has such characters in it, sort it again. [Turkish text](Sources/Turkuaz/Turkuaz.docc/TurkishText.md#sort) now says exactly what happens to every kind of character.
+
+### Documentation
+
+- **If you copied the `split` example for money, replace it.** With negative amounts, one part could get the wrong sign: -1 kuruş into 3 became -1, -1 and 1. The parts could also be uneven: 2 kuruş into 5 became 0, 0, 0, 0 and 2. [The new one](Sources/Turkuaz/Turkuaz.docc/Money.md#split-an-amount) gives parts that differ by one kuruş at most.
+- **If you followed the advice about counting the first day as a business day, check it.** "Add 1" is wrong when you count backwards. [The guide](Sources/Turkuaz/Turkuaz.docc/HolidaysAndBusinessDays.md#count-business-days) now has a function for it.
+- The guide about errors lists when a `DecodingError` has no `underlyingError`.
+- The README no longer says that every type is only created from a valid value. The street and the postal code of a `TurkishAddress` aren't checked against anything.
+
 ## 1.0.0-rc.3 - 2026-12-27
 
 The third release candidate, so that people can try 1.0 before it's final. The code of the library is the same as in 0.9.0. If nobody finds a bug, 1.0.0 will have the same code too.
