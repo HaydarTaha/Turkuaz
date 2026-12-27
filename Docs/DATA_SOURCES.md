@@ -19,6 +19,7 @@ Where each rule and list in Turkuaz comes from, and what the source allows. Ever
 | `TurkishCalendar`, fixed days, half days and lengths | [Law 2429](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2429.pdf) on national and public holidays | Official. Last changed on 29 October 2016. |
 | `TurkishCalendar`, dates of the religious holidays | The education ministry's yearly circulars about the school calendar | Official. [Holidays](HOLIDAYS.md) has a link for each year. |
 | `TCKN` and `VKN` check digits | None found | The widely known calculations. No official text was found that explains them. |
+| Order of the letters in `turkishPrecedes` | [Unicode's rules for Turkish](https://github.com/unicode-org/cldr/blob/main/common/collation/tr.xml), read on 27 December 2026 | Not from a Turkish authority. We found no official text of today about sorting. The table in the [law of 1928](https://www.mevzuat.gov.tr/MevzuatMetin/1.3.1353.pdf) (no. 1353) has İ before I, and Unicode and our district lists have ı before i. The places of q, w, x and of everything that isn't a letter are our choice, close to Unicode's. |
 | Turkish upper and lower case | Foundation, with the `tr_TR` locale | Comes from the platform, not from this package. |
 
 The regulation for plates changes on 1 January 2027 (Official Gazette 33457, 11 December 2026). The change covers sizes, colours and security marks. The six layouts in article 34 stay the same.
@@ -66,6 +67,8 @@ This is our reading of the law, not legal advice.
 | Bank names for `bankCode` | Central bank, [members of the FAST system](https://www.tcmb.gov.tr/wps/wcm/connect/fast/katilimcilar) | The [terms of use](https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Bottom+Menu/Diger/Kullanim+Sartlari) ask for written permission for commercial use. The MIT licence allows commercial use, so the two don't fit together. |
 | Religious holidays up to 2035 | Presidency of Religious Affairs, [religious days](https://vakithesaplama.diyanet.gov.tr) | Only used for comparing. The site says "all rights reserved", and no terms of use were found. |
 | Postal codes and neighbourhoods | PTT, [postal code search](https://postakodu.ptt.gov.tr) | PTT's [legal notice](https://www.ptt.gov.tr/yasal-uyari) doesn't allow copying or distributing anything on its site without permission. It would need written permission. |
+| MERSİS number of a company | [Trade registry regulation](https://www.mevzuat.gov.tr/MevzuatMetin/21.5.20124093.pdf) and the [trade ministry](https://ticaret.gov.tr/ic-ticaret/sikca-sorulan-sorular/ticaret-sicili) (question 6), read on 27 December 2026 | It has 16 digits and is made from an identity number or a tax number, with a "special algorithm" that neither page describes. Only the length could be checked, and calling such a number valid would promise too much. |
+| Regions of the provinces | [Cabinet decree 2002/4720](https://www.resmigazete.gov.tr/eskiler/2002/09/20020922.htm), Official Gazette of 22 September 2002, no. 24884, read on 27 December 2026 | Its table puts the 81 provinces in 12 regions for statistics, but most people expect the seven geographic regions. We found no official list that puts every province in one of those seven. We didn't check if the table has changed since 2002, or if it may be reused. |
 
 ## Updating
 

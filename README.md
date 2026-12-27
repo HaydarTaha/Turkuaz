@@ -4,7 +4,7 @@
 [![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FHaydarTaha%2FTurkuaz%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/HaydarTaha/Turkuaz)
 [![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FHaydarTaha%2FTurkuaz%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/HaydarTaha/Turkuaz)
 
-Turkuaz is a Swift package that checks and formats what people type into Turkish apps: identity numbers (TCKN), tax numbers (VKN), IBANs, phone numbers and licence plates. It also knows the 81 provinces and their districts, writes addresses, calculates with lira, counts business days, and gets i, ı, I and İ right.
+Turkuaz is a Swift package that checks and formats what people type into Turkish apps: identity numbers (TCKN), tax numbers (VKN), IBANs, phone numbers and licence plates. It also knows the 81 provinces and their districts, writes addresses, calculates with lira, counts business days, gets i, ı, I and İ right, and sorts names in Turkish order.
 
 [Türkçe](README.tr.md)
 
@@ -59,7 +59,22 @@ From version 0.4.0 there are also `District` and `TurkishAddress`. They are stor
 | Addresses and postal codes, from 0.4.0 | `TurkishAddress`, `PostalCode` | [Addresses](Sources/Turkuaz/Turkuaz.docc/Addresses.md) |
 | Amounts in lira, from 0.5.0 | `TurkishMoney` | [Money](Sources/Turkuaz/Turkuaz.docc/Money.md) |
 | Public holidays and business days, from 0.6.0 | `TurkishCalendar`, `TurkishDate` | [Holidays and business days](Sources/Turkuaz/Turkuaz.docc/HolidaysAndBusinessDays.md) |
-| Turkish upper and lower case, search | `String` methods | [Turkish text](Sources/Turkuaz/Turkuaz.docc/TurkishText.md) |
+| Turkish upper and lower case, sorting and search | `String` methods | [Turkish text](Sources/Turkuaz/Turkuaz.docc/TurkishText.md) |
+
+## Sorting and dividing
+
+From version 0.9.0, lists can follow the Turkish alphabet, and an amount can be divided without a rounding error on the way:
+
+```swift
+import Foundation
+
+["Zonguldak", "İzmir", "Çorum"].sorted { $0.turkishPrecedes($1) }    // Çorum, İzmir, Zonguldak
+
+// The price without 20% tax
+TurkishMoney(kurus: 12_000).divided(by: Decimal(string: "1.2")!, rounding: .plain)?.formatted    // "₺100,00"
+```
+
+The order is the same on every device and on Linux. If you split an amount into equal parts, they are rounded, so together they can be a few kuruş more or less than the whole. [Money](Sources/Turkuaz/Turkuaz.docc/Money.md#split-an-amount) shows what to do.
 
 ## Public holidays
 
@@ -97,7 +112,7 @@ In Xcode, choose File > Add Package Dependencies and paste `https://github.com/H
 Or add it to the dependencies in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.8.1")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.9.0")
 ```
 
 and to your target:
@@ -111,16 +126,6 @@ Turkuaz needs iOS 15, macOS 12, tvOS 15, watchOS 8 or visionOS 1, and Xcode 16. 
 The tests also run on Linux. [Compatibility](Docs/COMPATIBILITY.md) lists what was tested and what was only built.
 
 The [documentation](https://swiftpackageindex.com/HaydarTaha/Turkuaz/documentation/turkuaz) is also on the Swift Package Index, but it can be for an older version. The guides linked above are always up to date.
-
-### Try 1.0 early
-
-1.0.0-rc.2 is a release candidate. It has the same code as 0.8.1, so you only need it if you want to help test 1.0. You have to ask for exactly this version:
-
-```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", exact: "1.0.0-rc.2")
-```
-
-In Xcode, choose Exact Version and type `1.0.0-rc.2`. Change the line back when you are done, because `exact` never updates. [Release candidates](Docs/VERSIONING.md#release-candidates) has more, and [this form](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml) is the place to tell us how it went.
 
 ## Try it
 
@@ -160,6 +165,7 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 - **Districts:** annex II of the [regulation on provincial administrators](https://www.mevzuat.gov.tr/MevzuatMetin/21.5.8610782.htm), with a few typos and old names corrected.
 - **Addresses:** the post's [address instruction](https://www.lexpera.com.tr/mevzuat/tebligler/adres-standarti-uygulama-talimati-1) and its page at the [Universal Postal Union](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/turEn.pdf).
 - **Money:** the central bank's page about the [lira sign](https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Banka+Hakkinda/Sikca+Sorulan+Sorular/TL+Simgesi), and the language institute's rules for [writing numbers](https://tdk.gov.tr/icerik/yazim-kurallari/sayilarin-yazilisi/).
+- **Sorting:** [Unicode's rules for Turkish](https://github.com/unicode-org/cldr/blob/main/common/collation/tr.xml). I haven't found an official text about it.
 - **Holidays:** [law 2429](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2429.pdf), and the education ministry's yearly circulars for the dates of the religious holidays. [Holidays](Docs/HOLIDAYS.md) has the link for each year.
 - **Identity and tax numbers:** I haven't found an official text that explains their check digits, so Turkuaz uses the widely known calculations.
 

@@ -100,16 +100,16 @@ extension TurkishMoney {
 
     /// This amount times any number, such as a rate, rounded to a whole kuruş in the way you choose. Returns `nil` if the result is too large.
     ///
-    /// The product is exact and is rounded only once. The factor has to be exact too: `1 / 1.2` isn't, so divide instead to take 20% tax out of
-    /// a price. The guide about money shows how.
+    /// The product is exact and is rounded only once. The factor has to be exact too: `1 / 1.2` isn't, so use
+    /// ``divided(by:rounding:)`` to take 20% tax out of a price.
     ///
     /// `.plain` rounds half a kuruş away from zero, and `.bankers` rounds it to the even kuruş. Which one is right depends on your rules.
     public func multiplied(by factor: Decimal, rounding: NSDecimalNumber.RoundingMode) -> TurkishMoney? {
         guard !factor.isNaN else { return nil }
         // `Decimal` keeps about 38 digits of a product and cuts off the rest, and rounding that can give the wrong kuruş. So this multiplies the
         // way it's done on paper, with every digit. All digits here are in reverse, the last one first.
-        let left = kurus.magnitude.description.reversed().compactMap(\.wholeNumberValue)
-        let right = factor.significand.description.reversed().compactMap(\.wholeNumberValue)
+        let left = Array(Self.digits(of: kurus.magnitude).reversed())
+        let right = Array(Self.digits(of: factor.significand).reversed())
         var product = [Int](repeating: 0, count: left.count + right.count)
         for (i, a) in left.enumerated() { for (j, b) in right.enumerated() { product[i + j] += a * b } }
         for i in product.indices.dropLast() {
@@ -122,28 +122,96 @@ extension TurkishMoney {
         let firstDecimal = product.indices.contains(decimals - 1) ? product[decimals - 1] : 0
         let hasMore = product.prefix(max(0, decimals - 1)).contains { $0 != 0 }
         let whole = [Int](repeating: 0, count: max(0, factor.exponent)) + product.dropFirst(decimals)
+        let rest: Rest = switch (firstDecimal, hasMore) {
+        case (0, false): .none
+        case (0...4, _): .lessThanHalf
+        case (5, false): .half
+        default: .moreThanHalf
+        }
+        return Self(wholeDigits: whole.reversed(), rest: rest, isNegative: (kurus < 0) != (factor.sign == .minus), rounding: rounding)
+    }
+
+    /// This amount divided by any number, rounded to a whole kuruş in the way you choose. Returns `nil` if you divide by zero, or if the result is
+    /// too large.
+    ///
+    /// Divide by `1.2` to take 20% tax out of a price. The quotient is exact and is rounded only once, with the same ways of rounding as
+    /// ``multiplied(by:rounding:)``.
+    ///
+    /// The parts of a split amount are rounded too, so together they can be a few kuruş more or less than the whole.
+    public func divided(by divisor: Decimal, rounding: NSDecimalNumber.RoundingMode) -> TurkishMoney? {
+        guard !divisor.isNaN, !divisor.isZero else { return nil }
+        // Long division, as it's done on paper, because `Decimal` cuts a quotient off too. The first digit comes first here. An exponent below zero
+        // adds zeros to the amount, and one above zero adds them to the divisor.
+        let amount = Self.digits(of: kurus.magnitude) + [Int](repeating: 0, count: max(0, -divisor.exponent))
+        let divisorDigits = Self.digits(of: divisor.significand) + [Int](repeating: 0, count: max(0, divisor.exponent))
+        var quotient: [Int] = []
+        var rest: [Int] = []
+        for digit in amount {
+            if !rest.isEmpty || digit != 0 { rest.append(digit) }
+            var count = 0
+            while !Self.isLess(rest, divisorDigits) {
+                Self.subtract(divisorDigits, from: &rest)
+                count += 1
+            }
+            quotient.append(count)
+        }
+
+        // The rest is half of the divisor if the other part of the divisor is just as large.
+        var other = divisorDigits
+        Self.subtract(rest, from: &other)
+        let part: Rest = rest.isEmpty ? .none : rest == other ? .half : Self.isLess(rest, other) ? .lessThanHalf : .moreThanHalf
+        return Self(wholeDigits: quotient, rest: part, isNegative: (kurus < 0) != (divisor.sign == .minus), rounding: rounding)
+    }
+
+    /// What comes after the comma of an exact result.
+    private enum Rest {
+        case none, lessThanHalf, half, moreThanHalf
+    }
+
+    /// Rounds an exact result to a whole kuruş. The digits start with the first one, and can have zeros before it.
+    private init?(wholeDigits: some Sequence<Int>, rest: Rest, isNegative: Bool, rounding: NSDecimalNumber.RoundingMode) {
         var total: UInt64 = 0
-        for digit in whole.reversed() {
+        for digit in wholeDigits {
             let (tenfold, tooLarge) = total.multipliedReportingOverflow(by: 10)
             let (next, overflow) = tenfold.addingReportingOverflow(UInt64(digit))
             guard !tooLarge, !overflow else { return nil }
             total = next
         }
-
         // `total` has no sign, so rounding up makes it larger only above zero, and rounding down only below.
-        let isNegative = (kurus < 0) != (factor.sign == .minus)
         let addsOne = switch rounding {
-        case .up: !isNegative && (firstDecimal > 0 || hasMore)
-        case .down: isNegative && (firstDecimal > 0 || hasMore)
-        case .bankers: firstDecimal > 5 || (firstDecimal == 5 && (hasMore || total % 2 == 1))
-        default: firstDecimal >= 5
+        case .up: !isNegative && rest != .none
+        case .down: isNegative && rest != .none
+        case .bankers: rest == .moreThanHalf || (rest == .half && total % 2 == 1)
+        default: rest == .half || rest == .moreThanHalf
         }
-        if addsOne {
-            guard total < .max else { return nil }
-            total += 1
+        let limit = (isNegative ? Int64.min : .max).magnitude
+        guard total < limit || (total == limit && !addsOne) else { return nil }
+        if addsOne { total += 1 }
+        self.init(kurus: isNegative ? Int64(truncatingIfNeeded: 0 &- total) : Int64(total))
+    }
+
+    private static func digits(of number: some CustomStringConvertible) -> [Int] {
+        number.description.compactMap(\.wholeNumberValue)
+    }
+
+    /// Both start with their first digit, which isn't zero. Zero has no digits.
+    private static func isLess(_ left: [Int], _ right: [Int]) -> Bool {
+        left.count == right.count ? left.lexicographicallyPrecedes(right) : left.count < right.count
+    }
+
+    /// The number has to be at least as large as the one that is taken away.
+    private static func subtract(_ digits: [Int], from number: inout [Int]) {
+        let offset = number.count - digits.count
+        for i in digits.indices.reversed() {
+            number[offset + i] -= digits[i]
+            var borrow = offset + i
+            while number[borrow] < 0 {
+                number[borrow] += 10
+                number[borrow - 1] -= 1
+                borrow -= 1
+            }
         }
-        guard total <= (isNegative ? Int64.min : .max).magnitude else { return nil }
-        return Self(kurus: isNegative ? Int64(truncatingIfNeeded: 0 &- total) : Int64(total))
+        number.removeFirst(number.prefix { $0 == 0 }.count)
     }
 
     /// The same amount with the other sign. Returns `nil` only for the lowest possible amount.

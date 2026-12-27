@@ -71,23 +71,36 @@ The product is exact and is rounded only once. Up to version 0.8.0, `.bankers`, 
 
 ### Take tax out of a price
 
-A price of 120 lira with 20% tax is 100 lira without it. Divide by 1.2, and round after that:
+A price of 120 lira with 20% tax is 100 lira without it, because it was multiplied by 1.2. So divide by 1.2:
 
 ```swift
 import Foundation
 
-func withoutTax(_ price: TurkishMoney) -> TurkishMoney? {
-    var exact = price.decimalValue / Decimal(string: "1.2")!
-    var rounded = Decimal()
-    NSDecimalRound(&rounded, &exact, 2, .plain)
-    return TurkishMoney(decimalValue: rounded)
-}
-
-withoutTax(TurkishMoney(kurus: 12_000))?.formatted    // "₺100,00"
-withoutTax(TurkishMoney(kurus: 15))?.formatted        // "₺0,13"
+let rate = Decimal(string: "1.2")!
+TurkishMoney(kurus: 12_000).divided(by: rate, rounding: .plain)?.formatted    // "₺100,00"
+TurkishMoney(kurus: 15).divided(by: rate, rounding: .plain)?.formatted        // "₺0,13"
 ```
 
+``TurkishMoney/divided(by:rounding:)`` needs Turkuaz 0.9.0 or later. The quotient is exact and is rounded only once. Dividing by zero gives `nil`.
+
 **Don't multiply by `1 / 1.2` instead.** That number never ends, so `Decimal` cuts it off and the factor is a little too small. ₺0,15 without tax is exactly 12,5 kuruş, but this way it's a bit less and becomes ₺0,12. With `.plain`, one in six amounts comes out one kuruş too low.
+
+### Split an amount
+
+Equal parts are rounded, so together they can be a few kuruş more or less than the whole. Three parts of ₺100,00 are ₺33,33 each, and that makes ₺99,99. Give what is missing to one of them:
+
+```swift
+import Foundation
+
+func split(_ total: TurkishMoney, into count: Int64) -> [TurkishMoney]? {
+    guard count > 0, let part = total.divided(by: Decimal(count), rounding: .down),
+          let others = part.multiplied(by: count - 1), let last = total.subtracting(others)
+    else { return nil }
+    return Array(repeating: part, count: Int(count - 1)) + [last]
+}
+
+split(TurkishMoney(kurus: 10_000), into: 3)    // ₺33,33, ₺33,33 and ₺33,34
+```
 
 ### Amounts in words
 

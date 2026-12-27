@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Turkuaz; TC kimlik numarası (TCKN), vergi kimlik numarası (VKN), Türk IBAN'ı, telefon numarası ve araç plakası doğrulayan ve biçimlendiren bir Swift paketidir. 81 ili ve ilçelerini de bilir, adresleri PTT düzeninde yazar, lira tutarlarını kuruşu kuruşuna hesaplar, resmî tatilleri ve iş günlerini bilir, i, ı, I ve İ harflerini doğru çevirir.
+Turkuaz; TC kimlik numarası (TCKN), vergi kimlik numarası (VKN), Türk IBAN'ı, telefon numarası ve araç plakası doğrulayan ve biçimlendiren bir Swift paketidir. 81 ili ve ilçelerini de bilir, adresleri PTT düzeninde yazar, lira tutarlarını kuruşu kuruşuna hesaplar, resmî tatilleri ve iş günlerini bilir, i, ı, I ve İ harflerini doğru çevirir, adları Türk alfabesine göre sıralar.
 
 Her şey cihazda çalışır, ağ bağlantısı kullanmaz. Başka bir pakete bağımlı değildir ve MIT lisanslıdır.
 
@@ -13,7 +13,7 @@ Xcode'da File > Add Package Dependencies menüsünü açıp şu adresi yapışt�
 Ya da `Package.swift` dosyasındaki bağımlılıklara ekleyin:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.8.1")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.9.0")
 ```
 
 Sonra hedefinize (target) ekleyin:
@@ -23,16 +23,6 @@ Sonra hedefinize (target) ekleyin:
 ```
 
 En az iOS 15, macOS 12, tvOS 15, watchOS 8 veya visionOS 1 ve Xcode 16 gerekir.
-
-### 1.0'ı erken deneyin
-
-1.0.0-rc.2 bir sürüm adayıdır. Kodu 0.8.1 ile aynıdır, yani yalnızca 1.0'ı denemeye yardım etmek isterseniz gerekir. Tam olarak bu sürümü istemeniz gerekir:
-
-```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", exact: "1.0.0-rc.2")
-```
-
-`exact` kendiliğinden güncellenmez, bu yüzden denemeniz bitince satırı eski hâline getirin. Sonucu [bu formdan](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml) Türkçe olarak yazabilirsiniz. Lütfen gerçek kişilere ait numara veya adres paylaşmayın.
 
 ## TC kimlik ve vergi numarası doğrulama
 
@@ -111,7 +101,15 @@ LicensePlate("34abc123")?.province.name          // "İstanbul"
 
 "ışık istanbul".turkishUppercased()              // "IŞIK İSTANBUL"
 "İSTANBUL".turkishSearchKey()                    // "istanbul"
+
+["Zonguldak", "İzmir", "Çorum"].sorted { $0.turkishPrecedes($1) }    // Çorum, İzmir, Zonguldak
 ```
+
+Sıralama 0.9.0 ile geldi ve cihazın dilinden bağımsızdır:
+
+- Harfler Türk alfabesindeki sıradadır, q harfi p'den, w ve x harfleri v'den sonra gelir. ı, i'den önce gelir.
+- â, î ve û düz harfle aynı yerdedir. Fark yalnızca geri kalanı aynı olan sözcüklerde önem taşır: `kar`, `kâr`, `karı`. Yalnızca büyük-küçük harfi farklı olanlarda küçük harf öne geçer.
+- Boşluk, noktalama ve rakamlar harflerden önce gelir. Rakamlar tek tek karşılaştırılır, yani `10`, `2`'den önce gelir.
 
 ## Para tutarları
 
@@ -128,12 +126,16 @@ price?.words(joined: true)                       // "binikiyüzelli lira elli ku
 TurkishMoney("1.25")                             // nil
 TurkishMoney("1,250.50")                         // nil
 price?.multiplied(by: 3)?.formatted              // "₺3.751,50"
+
+// %20 KDV dahil 120 liranın KDV'siz hâli
+TurkishMoney(kurus: 12_000).divided(by: Decimal(string: "1.2")!, rounding: .plain)?.formatted    // "₺100,00"
 ```
 
 - Nokta yalnızca binlik ayırıcı, virgül yalnızca kuruş ayırıcı sayılır. Başka türlü yazılmış bir tutar tahmin edilmez, `nil` döner. İkiden fazla ondalık basamak da kabul edilmez.
 - Sonuç sığmayacak kadar büyükse hesaplama `nil` döner, uygulama çökmez.
-- Yalnızca bir oranla çarparken yuvarlama yapılır, yöntemini siz seçersiniz.
-- %20 KDV dahil bir fiyattan KDV'yi çıkarmak için `1 / 1.2` ile çarpmayın, 1,2'ye bölün. Çarpınca bazı tutarlar 1 kuruş eksik çıkar. Kodu [rehberde](Sources/Turkuaz/Turkuaz.docc/Money.md#take-tax-out-of-a-price) (İngilizce).
+- Yalnızca bir oranla çarparken veya bölerken yuvarlama yapılır, yöntemini siz seçersiniz.
+- Bir tutarı eşit parçalara bölerseniz parçalar yuvarlandığı için toplamları birkaç kuruş farklı çıkabilir. Çözümü [rehberde](Sources/Turkuaz/Turkuaz.docc/Money.md#split-an-amount) (İngilizce).
+- %20 KDV dahil bir fiyattan KDV'yi çıkarmak için `1 / 1.2` ile çarpmayın, yukarıdaki gibi 1,2'ye bölün (0.9.0 ve sonrası). Çarpınca bazı tutarlar 1 kuruş eksik çıkar.
 - Tutar kuruş olarak saklanır: 1.250,50 lira, `125050` olur.
 - Yazıyla tutar TDK'nin yazım kurallarına uyar. Bu, bir çekin veya faturanın hukuken geçerli olduğu anlamına gelmez.
 

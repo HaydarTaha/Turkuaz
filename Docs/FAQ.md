@@ -20,6 +20,10 @@ Please [open an issue](https://github.com/HaydarTaha/Turkuaz/issues/new/choose),
 
 The post doesn't allow copying its lists without permission. [Data sources](DATA_SOURCES.md) has the details.
 
+### Why is there no MERSİS number or region?
+
+How a MERSİS number is made isn't public, so Turkuaz could only count its digits. For the seven geographic regions, we found no official list of which province belongs where. [Data sources](DATA_SOURCES.md#looked-at-but-not-used) has the details.
+
 ### What happens in 2028?
 
 `TurkishCalendar` throws `UnknownYear` until a new version has the dates. They are usually published in the summer of the year before. An app without that version can get the error earlier, when it counts from December 2027 into January. [Versions and promises](VERSIONING.md#holidays) has more.
@@ -36,6 +40,10 @@ They are stored as plain text or numbers, without encryption. An identity number
 
 Since version 0.8.0, `"\(phone)"` gives `0532 *** ** 67`, so that numbers don't end up in logs. Write `phone.formatted` on screen. A tax number needs `vkn.rawValue`. [Moving to a newer version](MIGRATION.md#from-070-or-older-to-080) says where else to look.
 
+### Why does my list put Çorum after Zonguldak?
+
+Swift's plain `sorted()` goes by the number of each character. Write `names.sorted { $0.turkishPrecedes($1) }`, from version 0.9.0. [Turkish text](../Sources/Turkuaz/Turkuaz.docc/TurkishText.md#sort) has the exact order.
+
 ### Does it work with UIKit, on a server, or with Objective-C?
 
 It has no user interface, so it works with UIKit and SwiftUI. The tests run on Linux too. There is no support for Objective-C, because its types are Swift structs.
@@ -46,7 +54,7 @@ No. It has no network code, no tracking and no dependencies.
 
 ### Which version should I use?
 
-The latest one without a hyphen. Only that one gets fixes. A version such as `1.0.0-rc.2` is for [trying the next one](VERSIONING.md#release-candidates). [Versions and promises](VERSIONING.md) says what can change, and [Moving to a newer version](MIGRATION.md) helps with an old one.
+The latest one without a hyphen. Only that one gets fixes. A version such as `1.0.0-rc.3` is for [trying the next one](VERSIONING.md#release-candidates). [Versions and promises](VERSIONING.md) says what can change, and [Moving to a newer version](MIGRATION.md) helps with an old one.
 
 ## Get help
 

@@ -6,7 +6,7 @@ private let most = TurkishMoney(kurus: .max)
 private let least = TurkishMoney(kurus: .min)
 
 /// The same numbers on every run and platform.
-private struct Seeded: RandomNumberGenerator {
+struct Seeded: RandomNumberGenerator {
     var state: UInt64 = 2026
     mutating func next() -> UInt64 {
         state &+= 0x9E37_79B9_7F4A_7C15
@@ -52,17 +52,75 @@ private func exactProduct(_ kurus: Int64, _ factor: Decimal, _ mode: NSDecimalNu
     for _ in 0..<max(0, factor.exponent) where limbs.dropFirst().allSatisfy({ $0 == 0 }) { multiply(by: 10) }
     guard limbs.dropFirst().allSatisfy({ $0 == 0 }), limbs[0] <= 1 << 63 else { return nil }
 
-    let isNegative = (kurus < 0) != (factor.sign == .minus)
-    let isWhole = first == 0 && !more
-    let isHalf = first == 5 && !more
+    let half = first == 0 && !more ? nil : first == 5 && !more ? 0 : first < 5 ? -1 : 1
+    return rounded(limbs[0], half: half, isNegative: (kurus < 0) != (factor.sign == .minus), mode)
+}
+
+/// `half` compares what comes after the comma with a half: below zero for less, above zero for more, and `nil` if there is nothing.
+private func rounded(_ whole: UInt64, half: Int?, isNegative: Bool, _ mode: NSDecimalNumber.RoundingMode) -> Int64? {
     let goesAway: Bool
     switch mode {
-    case .up: goesAway = !isWhole && !isNegative
-    case .down: goesAway = !isWhole && isNegative
-    case .bankers where isHalf: goesAway = !limbs[0].isMultiple(of: 2)
-    default: goesAway = first >= 5
+    case .up: goesAway = half != nil && !isNegative
+    case .down: goesAway = half != nil && isNegative
+    case .bankers where half == 0: goesAway = !whole.isMultiple(of: 2)
+    default: goesAway = (half ?? -1) >= 0
     }
-    return Int64((isNegative ? "-" : "") + String(limbs[0] + (goesAway ? 1 : 0)))
+    guard whole <= 1 << 63 else { return nil }
+    return Int64((isNegative ? "-" : "") + String(whole + (goesAway ? 1 : 0)))
+}
+
+/// A whole number of 640 bits, which is enough for the largest divisor. The lowest part comes first.
+private struct Wide {
+    var limbs = [UInt64](repeating: 0, count: 10)
+
+    init(_ digits: String, zeros: Int) {
+        for digit in digits + String(repeating: "0", count: zeros) {
+            var carry = UInt64(digit.wholeNumberValue!)
+            for i in limbs.indices {
+                let (high, low) = limbs[i].multipliedFullWidth(by: 10)
+                let (sum, overflow) = low.addingReportingOverflow(carry)
+                (limbs[i], carry) = (sum, high + (overflow ? 1 : 0))
+            }
+        }
+    }
+
+    mutating func double() {
+        var carry: UInt64 = 0
+        for i in limbs.indices { (limbs[i], carry) = (limbs[i] << 1 | carry, limbs[i] >> 63) }
+    }
+
+    /// Takes the other number away if it isn't larger.
+    mutating func take(_ other: Wide) -> Bool {
+        var result = limbs, borrow = false
+        for i in limbs.indices {
+            let (first, below) = limbs[i].subtractingReportingOverflow(other.limbs[i])
+            let (second, again) = first.subtractingReportingOverflow(borrow ? 1 : 0)
+            (result[i], borrow) = (second, below || again)
+        }
+        if !borrow { limbs = result }
+        return !borrow
+    }
+}
+
+/// The right answers for `divided(by:rounding:)` in the order of `modes`, worked out in binary instead of decimal digits.
+private func exactQuotients(_ kurus: Int64, _ divisor: Decimal) -> [Int64?] {
+    var rest = Wide(String(kurus.magnitude), zeros: max(0, -divisor.exponent))
+    var multiples = [Wide(divisor.significand.description, zeros: max(0, divisor.exponent))]
+    for _ in 0..<64 {
+        multiples.append(multiples.last!)
+        multiples[multiples.count - 1].double()
+    }
+    var tooLarge = rest
+    guard !tooLarge.take(multiples[64]) else { return modes.map { _ in nil } }
+    var whole: UInt64 = 0
+    for bit in (0..<64).reversed() where rest.take(multiples[bit]) { whole |= 1 << UInt64(bit) }
+
+    var half: Int?
+    if rest.limbs.contains(where: { $0 != 0 }) {
+        rest.double()
+        half = rest.take(multiples[0]) ? (rest.limbs.contains { $0 != 0 } ? 1 : 0) : -1
+    }
+    return modes.map { rounded(whole, half: half, isNegative: (kurus < 0) != (divisor.sign == .minus), $0) }
 }
 
 @Suite struct MoneyTests {
@@ -199,6 +257,85 @@ private func exactProduct(_ kurus: Int64, _ factor: Decimal, _ mode: NSDecimalNu
             #expect(least.multiplied(by: 0, rounding: mode) == .zero)
             #expect(TurkishMoney.zero.multiplied(by: .greatestFiniteMagnitude, rounding: mode) == .zero)
             #expect(TurkishMoney(kurus: 1).multiplied(by: -.greatestFiniteMagnitude, rounding: mode) == nil)
+        }
+    }
+
+    @Test(arguments: [
+        (12_000, "1.2", .plain, 10_000),
+        (15, "1.2", .plain, 13),
+        (15, "1.2", .bankers, 12),
+        (-15, "1.2", .plain, -13),
+        (-15, "1.2", .up, -12),
+        (15, "-1.2", .down, -13),
+        (10_000, "3", .plain, 3333),
+        (10_000, "3", .up, 3334),
+        (1, "0.0001", .plain, 10_000),
+        (0, "-7", .up, 0),
+        (.max, "1", .up, .max),
+        (.min, "1", .down, .min),
+        (.min, "-1", .plain, nil),
+        (.max, "0.5", .plain, nil),
+        // The limits hold for the rounded amount.
+        (.max, "0.99999999999999999999", .plain, .max),
+        (.max, "0.99999999999999999999", .up, nil),
+        (.min, "0.99999999999999999999", .bankers, .min),
+        (.min, "0.99999999999999999999", .down, nil),
+        (.min, "-1.00000000000000000001", .down, .max),
+        (.min, "-1.00000000000000000001", .up, nil),
+        (100, "0", .plain, nil),
+        (0, "0", .plain, nil),
+    ] as [(Int64, String, NSDecimalNumber.RoundingMode, Int64?)])
+    func divides(kurus: Int64, divisor: String, mode: NSDecimalNumber.RoundingMode, result: Int64?) throws {
+        #expect(TurkishMoney(kurus: kurus).divided(by: try #require(Decimal(string: divisor)), rounding: mode)?.kurus == result)
+    }
+
+    @Test func dividesRightOnAndNextToEveryBoundary() throws {
+        var generator = Seeded()
+        var wrong: [String] = []
+        var beside = 0, exact = 0
+        func check(_ kurus: Int64, _ divisor: Decimal) {
+            let results = modes.map { TurkishMoney(kurus: kurus).divided(by: divisor, rounding: $0)?.kurus }
+            if results != exactQuotients(kurus, divisor) { wrong.append("\(kurus) / \(divisor)") }
+            if Set(results).count > 1 { beside += 1 }
+        }
+        for round in 0..<1000 {
+            let kurus = Int64.random(in: .min ... .max, using: &generator) >> Int64(round % 50)
+            let half = Int64.random(in: .min ... .max, using: &generator) >> Int64(round % 47 + 1)
+            guard kurus != 0, half != 0 else { continue }
+            // The quotient is next to a whole or a half kuruş, and the last digit decides on which side.
+            let close = Decimal(kurus) * 2 / Decimal(half)
+            for step in -1...1 {
+                check(kurus, Decimal(sign: close.sign, exponent: close.exponent, significand: close.significand + Decimal(step)))
+            }
+            // Exactly a half: an odd number of halves, times the same number above and below.
+            let odd = Int64.random(in: -1_000_000...1_000_000, using: &generator) * 2 + 1, same = Int64.random(in: 1...1_000_000, using: &generator)
+            check(odd * same, Decimal(same * 2))
+            let bankers = TurkishMoney(kurus: odd * same).divided(by: Decimal(same * 2), rounding: .bankers)
+            if bankers?.kurus.isMultiple(of: 2) == true { exact += 1 }
+        }
+        #expect(wrong.isEmpty, "\(wrong.count) wrong, for example \(wrong.first ?? "")")
+        #expect(beside > 2500 && exact > 950)
+    }
+
+    @Test func dividesByExtremeNumbers() throws {
+        let largest = Decimal.greatestFiniteMagnitude.significand
+        var wrong: [String] = []
+        for exponent in [-127, -126, -90, -60] + (-42...42) + [60, 90, 126, 127] {
+            for divisor in [1, 5, largest].map({ Decimal(sign: .plus, exponent: exponent, significand: $0) }) {
+                for kurus in [.min, -3, 0, 1, .max] as [Int64] {
+                    for divisor in [divisor, -divisor] {
+                        let results = modes.map { TurkishMoney(kurus: kurus).divided(by: divisor, rounding: $0)?.kurus }
+                        if results != exactQuotients(kurus, divisor) { wrong.append("\(kurus) / \(divisor)") }
+                    }
+                }
+            }
+        }
+        #expect(wrong.isEmpty, "\(wrong.count) wrong, for example \(wrong.first ?? "")")
+        for mode in modes {
+            #expect(most.divided(by: .nan, rounding: mode) == nil)
+            #expect(TurkishMoney.zero.divided(by: .leastNonzeroMagnitude, rounding: mode) == .zero)
+            #expect(TurkishMoney(kurus: 1).divided(by: .leastNonzeroMagnitude, rounding: mode) == nil)
+            #expect(least.divided(by: .greatestFiniteMagnitude, rounding: mode)?.kurus == (mode == .down ? -1 : 0))
         }
     }
 

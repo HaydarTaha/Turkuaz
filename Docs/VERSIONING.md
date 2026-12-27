@@ -24,18 +24,18 @@ Swift Package Manager installs new minor and patch versions by itself with `from
 
 A version such as `1.0.0-rc.2` is a trial of the version before the hyphen. It can still change, so don't ship an app with it unless you have tested it yourself.
 
-The one to try now is `1.0.0-rc.2`. It has the same code as 0.8.1. Don't use `1.0.0-rc.1` any more: it's older than 0.8.0, although its number is higher, and it still prints phone numbers and tax numbers in full.
+There is no candidate to try at the moment. **0.9.0 is newer than `1.0.0-rc.2`, although its number is lower.** It has sorting and division, and the candidates have neither. `1.0.0-rc.1` also still prints phone numbers and tax numbers in full. If you use one of them, change the line to `from: "0.9.0"`, because Swift Package Manager doesn't do that for you. The next candidate will be `1.0.0-rc.3`.
 
 Swift Package Manager treats these versions differently. We tried this on 27 December 2026 with Swift 6.4, in a local copy with made up tags:
 
 | You write | You get |
 | --- | --- |
-| `from: "0.8.1"` | Never a release candidate, and never 1.0.0. You have to change the line for 1.0. |
+| `from: "0.9.0"` | Never a release candidate, and never 1.0.0. You have to change the line for 1.0. |
 | `exact: "1.0.0-rc.2"` | Only this one, also after 1.0.0 is out |
 | `from: "1.0.0-rc.2"` | The next candidates and then 1.0.0, but later on also trial versions such as `1.2.0-beta.1` |
 | `from: "1.0.0"` | An error until 1.0.0 is out |
 
-If a library in your project asks for `from: "0.8.1"`, your app can't use 1.0.0-rc.2 or 1.0.0 at the same time. The library has to change its line first.
+If a library in your project asks for `from: "0.9.0"`, your app can't use 1.0.0-rc.2 or 1.0.0 at the same time. The library has to change its line first.
 
 ## What stays the same
 

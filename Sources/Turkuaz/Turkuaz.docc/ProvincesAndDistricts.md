@@ -45,6 +45,8 @@ struct PlacePicker: View {
 }
 ```
 
+``Province/all`` is in the order of the plate codes. To list them by name, use `Province.all.sorted { $0.name.turkishPrecedes($1.name) }`, from Turkuaz 0.9.0. The districts of a province are already in order.
+
 ### The same name in two provinces
 
 Some names are in more than one province, so a name alone isn't enough.
