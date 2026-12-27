@@ -28,7 +28,7 @@ address.singleLineFormatted
 // Örnek Mah. Deneme Cad. No: 28/A Daire: 5 34000 Kadıköy/İstanbul
 ```
 
-Parts are kept as they were typed, so include words such as `Mah.` and `Cad.` yourself. `No:` and `Daire:` are added for you. Line breaks and repeated spaces become one space.
+Parts are kept as they were typed, so include words such as `Mah.` and `Cad.` yourself. `No:` and `Daire:` are added for you. The post has rules for the order and the lines, but we found none for these two labels. Line breaks and repeated spaces become one space.
 
 The name of the person or company isn't part of the address. Write it on the lines above.
 

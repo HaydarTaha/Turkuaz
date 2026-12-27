@@ -23,7 +23,7 @@ try calendar.adding(businessDays: 3, to: republicDay)        // 2026-11-03
 
 ### Years it doesn't know
 
-The dates of Ramazan Bayramı and Kurban Bayramı are published for each year, and Turkuaz never calculates them. For a year without verified dates, every function throws ``TurkishCalendar/UnknownYear``. That also happens when you count or add business days and reach such a year, so you never get a wrong "not a holiday".
+The dates of Ramazan Bayramı and Kurban Bayramı are published for each year, and Turkuaz never calculates them. For a year without verified dates, every function throws ``TurkishCalendar/UnknownYear``. That also happens when you count or add business days and reach such a year, so it never says "not a holiday" about a year it doesn't know.
 
 ```swift
 do {
@@ -35,7 +35,7 @@ do {
 TurkishCalendar.coveredYears                  // 2025...2027
 ```
 
-New years come with new versions of Turkuaz, so an app has to be updated to know them.
+New years come with new versions of Turkuaz, so an app has to be updated to know them. The same goes for a new law that changes the holidays of a year it already knows.
 
 ### Dates without a time
 

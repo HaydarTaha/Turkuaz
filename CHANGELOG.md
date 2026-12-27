@@ -6,6 +6,17 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 
 Nothing yet.
 
+## 0.8.1 - 2026-12-27
+
+### Fixed
+
+- `multiplied(by:rounding:)` of `TurkishMoney` rounds the exact product. Since 0.5.0, `Decimal` first cut the product off after about 38 digits, so `.bankers`, `.up` and `.down` could give an amount that was one kuruş off. For example, 6310305856 kuruş times `0.81113373025068152893031497457735905979` with `.up` gave 5118501928 kuruş, and now gives 5118501929. It only happened with rates of many digits, such as the result of a division. `.plain` wasn't affected on Apple platforms. If you saved such amounts, calculate them again.
+
+### Documentation
+
+- The guide about money shows how to take tax out of a price. Multiplying by `1 / 1.2` isn't exact, and makes one in six amounts one kuruş too low.
+- The texts about addresses and holidays say more clearly that a postal code isn't compared with the district, that a day with a holiday in the afternoon counts as a business day unless you change it, that `extraDaysOff` can't add a year, and that counting from December 2027 into January 2028 throws.
+
 ## 0.8.0 - 2026-12-27
 
 **Printing a phone number or a tax number now hides most of it. Your code still compiles, so check it before you update.** [Moving to a newer version](Docs/MIGRATION.md#from-070-or-older-to-080) shows how to find the places.
