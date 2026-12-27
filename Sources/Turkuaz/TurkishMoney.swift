@@ -220,7 +220,8 @@ private enum TurkishMoneyParser {
 
         // Counts down from zero, because the lowest amount has no positive twin.
         var total: Int64 = 0
-        for character in groups.joined() + decimals + (decimals.count == 1 ? ["0"] : []) {
+        let characters = Array(groups.joined()) + Array(decimals) + (decimals.count == 1 ? ["0"] : [])
+        for character in characters {
             guard let digit = character.wholeNumberValue else { throw .invalidFormat }
             let (tenfold, tooLarge) = total.multipliedReportingOverflow(by: 10)
             let (next, overflow) = tenfold.subtractingReportingOverflow(Int64(digit))
