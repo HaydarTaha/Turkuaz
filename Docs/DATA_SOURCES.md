@@ -19,6 +19,7 @@ Where each rule and list in Turkuaz comes from, and what the source allows. Ever
 | `TurkishCalendar`, fixed days, half days and lengths | [Law 2429](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2429.pdf) on national and public holidays | Official. Last changed on 29 October 2016. |
 | `TurkishCalendar`, dates of the religious holidays | The education ministry's yearly circulars about the school calendar | Official. [Holidays](HOLIDAYS.md) has a link for each year. |
 | `TCKN` and `VKN` check digits | None found | The widely known calculations. No official text was found that explains them. |
+| Order of the letters in `turkishPrecedes` | [Unicode's rules for Turkish](https://github.com/unicode-org/cldr/blob/main/common/collation/tr.xml), read on 27 December 2026 | Not from a Turkish authority. We found no official text of today about sorting. The table in the [law of 1928](https://www.mevzuat.gov.tr/MevzuatMetin/1.3.1353.pdf) (no. 1353) has İ before I, and Unicode and our district lists have ı before i. The places of q, w, x and of everything that isn't a letter are our choice, close to Unicode's. |
 | Turkish upper and lower case | Foundation, with the `tr_TR` locale | Comes from the platform, not from this package. |
 
 The regulation for plates changes on 1 January 2027 (Official Gazette 33457, 11 December 2026). The change covers sizes, colours and security marks. The six layouts in article 34 stay the same.

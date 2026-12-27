@@ -6,6 +6,21 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 
 Nothing yet.
 
+## 0.9.0 - 2026-12-27
+
+Two additions before 1.0. Nothing else changes, so you don't have to change your code.
+
+**This version is newer than 1.0.0-rc.2, although its number is lower.** The candidates don't have these two functions. If you use one, change the line to `from: "0.9.0"`. The next candidate will be 1.0.0-rc.3.
+
+### Added
+
+- `turkishPrecedes(_:)` on `String` sorts in the order of the Turkish alphabet: `names.sorted { $0.turkishPrecedes($1) }` puts Çorum before Denizli, and not after Zonguldak. The order is the same on every device and platform. [Turkish text](Sources/Turkuaz/Turkuaz.docc/TurkishText.md#sort) lists where digits, spaces, accents and capital letters go.
+- `divided(by:rounding:)` on `TurkishMoney` divides exactly and rounds once, for example by `1.2` to take 20% tax out of a price. It returns `nil` for zero and for results that don't fit.
+
+### Documentation
+
+- The guide about money also shows how to split an amount without losing a kuruş.
+
 ## 1.0.0-rc.2 - 2026-12-27
 
 The second release candidate, so that people can try 1.0 before it's final. The code of the library is the same as in 0.8.1. If nobody finds a bug, 1.0.0 will have the same code too.

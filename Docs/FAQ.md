@@ -36,6 +36,10 @@ They are stored as plain text or numbers, without encryption. An identity number
 
 Since version 0.8.0, `"\(phone)"` gives `0532 *** ** 67`, so that numbers don't end up in logs. Write `phone.formatted` on screen. A tax number needs `vkn.rawValue`. [Moving to a newer version](MIGRATION.md#from-070-or-older-to-080) says where else to look.
 
+### Why does my list put Çorum after Zonguldak?
+
+Swift's plain `sorted()` goes by the number of each character. Write `names.sorted { $0.turkishPrecedes($1) }`, from version 0.9.0. [Turkish text](../Sources/Turkuaz/Turkuaz.docc/TurkishText.md#sort) has the exact order.
+
 ### Does it work with UIKit, on a server, or with Objective-C?
 
 It has no user interface, so it works with UIKit and SwiftUI. The tests run on Linux too. There is no support for Objective-C, because its types are Swift structs.
@@ -46,7 +50,7 @@ No. It has no network code, no tracking and no dependencies.
 
 ### Which version should I use?
 
-The latest one without a hyphen. Only that one gets fixes. A version such as `1.0.0-rc.2` is for [trying the next one](VERSIONING.md#release-candidates). [Versions and promises](VERSIONING.md) says what can change, and [Moving to a newer version](MIGRATION.md) helps with an old one.
+The latest one without a hyphen. Only that one gets fixes. A version such as `1.0.0-rc.3` is for [trying the next one](VERSIONING.md#release-candidates). [Versions and promises](VERSIONING.md) says what can change, and [Moving to a newer version](MIGRATION.md) helps with an old one.
 
 ## Get help
 

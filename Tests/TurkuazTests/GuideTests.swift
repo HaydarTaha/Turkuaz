@@ -70,36 +70,46 @@ import Turkuaz
         #expect(throws: DecodingError.self) { try amounts(in: "[1250.50]") }
     }
 
-    /// The guide about money shows this function.
-private func withoutTax(_ price: TurkishMoney) -> TurkishMoney? {
-    var exact = price.decimalValue / Decimal(string: "1.2")!
-    var rounded = Decimal()
-    NSDecimalRound(&rounded, &exact, 2, .plain)
-    return TurkishMoney(decimalValue: rounded)
-}
+    @Test func takesTaxOutOfAPrice() throws {
+        let rate = try #require(Decimal(string: "1.2"))
+        func withoutTax(_ kurus: Int64) -> TurkishMoney? { TurkishMoney(kurus: kurus).divided(by: rate, rounding: .plain) }
+        #expect(withoutTax(15)?.formatted == "₺0,13")
+        #expect(withoutTax(12_000)?.formatted == "₺100,00")
 
-@Test func takesTaxOutOfAPrice() throws {
-    #expect(withoutTax(TurkishMoney(kurus: 15))?.formatted == "₺0,13")
-    #expect(withoutTax(TurkishMoney(kurus: 12_000))?.formatted == "₺100,00")
+        // Without tax, a price is 5/6 of what it was. Whole numbers give the exact result, with a half rounded away from zero.
+        func exact(_ kurus: Int64) -> Int64 {
+            let (whole, rest) = kurus.magnitude.quotientAndRemainder(dividingBy: 6)
+            let result = Int64(whole * 5 + (rest * 5 + 3) / 6)
+            return kurus < 0 ? -result : result
+        }
+        let huge = (0..<1000).flatMap { [Int64.max - $0, .min + $0] }
+        let wrong = (Array(-30_000...30_000) + huge).filter { withoutTax($0)?.kurus != exact($0) }
+        #expect(wrong.isEmpty, "\(wrong.count) wrong, for example \(wrong.first ?? 0)")
 
-    // Without tax, a price is 5/6 of what it was. Whole numbers give the exact result, with a half rounded away from zero.
-    func exact(_ kurus: Int64) -> Int64 {
-        let (whole, rest) = kurus.magnitude.quotientAndRemainder(dividingBy: 6)
-        let result = Int64(whole * 5 + (rest * 5 + 3) / 6)
-        return kurus < 0 ? -result : result
+        // The guide warns about this one: `Decimal` cuts off 1 / 1.2.
+        let cutOff = Decimal(1) / rate
+        #expect(TurkishMoney(kurus: 15).multiplied(by: cutOff, rounding: .plain)?.formatted == "₺0,12")
+        let low = (1...30_000).filter { TurkishMoney(kurus: $0).multiplied(by: cutOff, rounding: .plain)?.kurus == exact($0) - 1 }
+        #expect(low.count == 5000)
     }
-    let huge = (0..<1000).flatMap { [Int64.max - $0, .min + $0] }
-    let wrong = (Array(-30_000...30_000) + huge).filter { withoutTax(TurkishMoney(kurus: $0))?.kurus != exact($0) }
-    #expect(wrong.isEmpty, "\(wrong.count) wrong, for example \(wrong.first ?? 0)")
 
-    // The guide warns about this one: `Decimal` cuts off 1 / 1.2.
-    let cutOff = try Decimal(1) / #require(Decimal(string: "1.2"))
-    #expect(TurkishMoney(kurus: 15).multiplied(by: cutOff, rounding: .plain)?.formatted == "₺0,12")
-    let low = (1...30_000).filter { TurkishMoney(kurus: $0).multiplied(by: cutOff, rounding: .plain)?.kurus == exact($0) - 1 }
-    #expect(low.count == 5000)
-}
+    @Test func splitsAnAmount() throws {
+        func split(_ total: TurkishMoney, into count: Int64) -> [TurkishMoney]? {
+            guard count > 0, let part = total.divided(by: Decimal(count), rounding: .down),
+                  let others = part.multiplied(by: count - 1), let last = total.subtracting(others)
+            else { return nil }
+            return Array(repeating: part, count: Int(count - 1)) + [last]
+        }
+        #expect(split(TurkishMoney(kurus: 10_000), into: 3)?.map(\.formatted) == ["₺33,33", "₺33,33", "₺33,34"])
+        for total in [Int64.min, -100, -1, 0, 1, 99, .max] {
+            for count in [1, 2, 3, 7, 12] as [Int64] {
+                let parts = try #require(split(TurkishMoney(kurus: total), into: count))
+                #expect(parts.count == count && TurkishMoney.sum(parts)?.kurus == total)
+            }
+        }
+    }
 
-@Test func holidays() throws {
+    @Test func holidays() throws {
         let republicDay = try #require(TurkishDate(year: 2026, month: 10, day: 29)), monday = try #require(TurkishDate(year: 2026, month: 11, day: 2))
         let friday = try #require(TurkishDate(year: 2026, month: 11, day: 6)), calendar = TurkishCalendar()
         #expect(try TurkishCalendar.holidays(on: republicDay).first?.name == "Cumhuriyet Bayramı")
@@ -188,6 +198,10 @@ private func withoutTax(_ price: TurkishMoney) -> TurkishMoney? {
         let query = "SANLI".turkishSearchKey()
         #expect(cities.filter { $0.turkishSearchKey().contains(query) } == ["Şanlıurfa"])
         #expect("kız".turkishSearchKey() == "kiz")
+
+        #expect(["Zonguldak", "İzmir", "Iğdır", "Çorum"].sorted { $0.turkishPrecedes($1) } == ["Çorum", "Iğdır", "İzmir", "Zonguldak"])
+        #expect(["2", "10", "Alican", "Ali Can"].sorted { $0.turkishPrecedes($1) } == ["10", "2", "Ali Can", "Alican"])
+        #expect(["Kâr", "karı", "kâr", "Kar", "kar"].sorted { $0.turkishPrecedes($1) } == ["kar", "Kar", "kâr", "Kâr", "karı"])
     }
 
     /// What people see when a value is printed. The first four hide a part of it, and a plate doesn't.
