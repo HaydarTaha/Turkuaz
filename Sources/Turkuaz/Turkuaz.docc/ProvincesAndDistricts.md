@@ -72,4 +72,4 @@ Names that changed before 0.4.0, such as `Eyüp`, aren't read.
 
 ### What it can't tell you
 
-The list is from 17 June 2026, and a later change needs a new version of Turkuaz. Neighbourhoods aren't covered. [Data sources](https://github.com/HaydarTaha/Turkuaz/blob/main/Docs/DATA_SOURCES.md#districts) explains where the names come from.
+The list is from 17 June 2026, and a later change needs a new version of Turkuaz. Neighbourhoods aren't covered. For a whole address, see <doc:Addresses>. [Data sources](https://github.com/HaydarTaha/Turkuaz/blob/main/Docs/DATA_SOURCES.md#districts) explains where the names come from.

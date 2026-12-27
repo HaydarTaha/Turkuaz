@@ -18,6 +18,8 @@ struct ExampleView: View {
     @State private var plate = "34abc123"
     @State private var province = Province.all[33]
     @State private var district: District?
+    @State private var street = "Deneme Cad."
+    @State private var postalCode = "34000"
     @State private var text = "ışık istanbul"
 
     var body: some View {
@@ -46,6 +48,14 @@ struct ExampleView: View {
                     }
                 }
                 .onChange(of: province) { district = nil }
+                if let district {
+                    Section("Adres") {
+                        TextField("Cadde veya sokak", text: $street)
+                        TextField("Posta kodu", text: $postalCode)
+                            .keyboardType(.numberPad)
+                        Text(TurkishAddress(district: district, street: street, postalCode: PostalCode(postalCode)).formatted)
+                    }
+                }
                 Section("Türkçe harfler") {
                     TextField("Metin", text: $text)
                     DetailRow(detail: Detail("Büyük harf", text.turkishUppercased()))

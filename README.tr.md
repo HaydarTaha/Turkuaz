@@ -122,6 +122,22 @@ District(name: "kadikoy", in: istanbul)          // Kadıköy/İstanbul
 District.all(named: "Ereğli")                    // Konya ve Zonguldak'taki iki ilçe
 ```
 
+Adresi parçalarıyla tutup PTT'nin istediği sırayla yazdırabilirsiniz (0.4.0 ve sonrası):
+
+```swift
+let address = TurkishAddress(
+    district: District(name: "Kadıköy", in: Province(plateCode: 34)!)!,
+    neighborhood: "Örnek Mah.", street: "Deneme Cad.", number: "28/A", unit: "5",
+    postalCode: PostalCode("34000")
+)
+address.formatted
+// Örnek Mah.
+// Deneme Cad. No: 28/A Daire: 5
+// 34000 Kadıköy/İstanbul
+```
+
+- Posta kodunun yalnızca beş haneli olduğu ve bir il koduyla başladığı kontrol edilir. Pakette posta kodu veya mahalle listesi yoktur, çünkü PTT kendi listesinin izinsiz kopyalanmasına izin vermiyor.
+- Adres yazdırıldığında (`print`) yalnızca ilçe ve il görünür.
 - İl adını tam yazmak gerekir. `Urfa` ve `İçel` gibi kısa veya eski adlar `nil` döner.
 - Büyükşehir olmayan 51 ilde merkez ilçenin adı `Merkez` olarak geçer.
 - İlçe listesi 17 Haziran 2026 tarihli resmî cetvele dayanır. Düzeltilen adlar [veri kaynakları](Docs/DATA_SOURCES.md#districts) sayfasındadır.
@@ -138,6 +154,7 @@ Ayrıntılı rehberler İngilizcedir:
 - [IBAN](Sources/Turkuaz/Turkuaz.docc/IBANs.md)
 - [Telefon numaraları](Sources/Turkuaz/Turkuaz.docc/PhoneNumbers.md)
 - [İller ve ilçeler](Sources/Turkuaz/Turkuaz.docc/ProvincesAndDistricts.md)
+- [Adresler](Sources/Turkuaz/Turkuaz.docc/Addresses.md)
 - [Plakalar](Sources/Turkuaz/Turkuaz.docc/LicensePlates.md)
 - [Türkçe metin](Sources/Turkuaz/Turkuaz.docc/TurkishText.md)
 
