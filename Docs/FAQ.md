@@ -20,6 +20,10 @@ Please [open an issue](https://github.com/HaydarTaha/Turkuaz/issues/new/choose),
 
 The post doesn't allow copying its lists without permission. [Data sources](DATA_SOURCES.md) has the details.
 
+### Why is there no MERSİS number or region?
+
+How a MERSİS number is made isn't public, so Turkuaz could only count its digits. For the seven geographic regions, we found no official list of which province belongs where. [Data sources](DATA_SOURCES.md#looked-at-but-not-used) has the details.
+
 ### What happens in 2028?
 
 `TurkishCalendar` throws `UnknownYear` until a new version has the dates. They are usually published in the summer of the year before. An app without that version can get the error earlier, when it counts from December 2027 into January. [Versions and promises](VERSIONING.md#holidays) has more.
