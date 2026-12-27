@@ -53,12 +53,12 @@ The first list applies here too. On top of that:
 **Install lines**
 
 - [ ] Both README files and [Moving to a newer version](MIGRATION.md) say `from: "1.0.0"`, and the part about trying 1.0 early is gone.
-- [ ] The first lines of the release notes say that `from: "0.8.0"` doesn't get 1.0.0, and neither does `exact:` with a candidate. People have to change the line themselves. An app can only do that after every library that uses Turkuaz has done it.
+- [ ] The first lines of the release notes say that `from: "0.8.1"` doesn't get 1.0.0, and neither does `exact:` with a candidate. People have to change the line themselves. An app can only do that after every library that uses Turkuaz has done it.
 
 **Release**
 
 - [ ] On GitHub, 1.0.0 is a normal release and "Latest".
-- [ ] A new project can install it with `from: "1.0.0"`, and one with `from: "0.8.0"` still builds with 0.8.x.
+- [ ] A new project can install it with `from: "1.0.0"`, and one with `from: "0.8.1"` still builds with 0.8.x.
 
 ## After
 

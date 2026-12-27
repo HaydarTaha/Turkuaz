@@ -120,7 +120,7 @@ Older versions accepted a few values that can't be real. If your app saved one o
 
 Everything else still opens and is written back the same way. Nothing saved by 0.3.0 or later is refused.
 
-**How we know:** on 27 December 2026 we gave the same 24,306 made up inputs, valid and invalid, to each of the eleven released versions, up to 0.7.0, and let each one save what it accepted. Then we opened all of it with the code of 0.8.0. Only the four kinds in the table failed. `MigrationTests.swift` keeps an example of each.
+**How we know:** on 27 December 2026 we gave the same 24,306 made up inputs, valid and invalid, to each of the twelve released versions, up to 0.8.0, and let each one save what it accepted. Then we opened all of it with the code of 0.8.1. Only the four kinds in the table failed. `MigrationTests.swift` keeps an example of each.
 
 ## What to do with them
 

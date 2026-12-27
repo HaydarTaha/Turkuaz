@@ -30,12 +30,12 @@ Swift Package Manager treats these versions differently. We tried this on 27 Dec
 
 | You write | You get |
 | --- | --- |
-| `from: "0.8.0"` | Never a release candidate, and never 1.0.0. You have to change the line for 1.0. |
+| `from: "0.8.1"` | Never a release candidate, and never 1.0.0. You have to change the line for 1.0. |
 | `exact: "1.0.0-rc.2"` | Only this one, also after 1.0.0 is out |
 | `from: "1.0.0-rc.2"` | The next candidates and then 1.0.0, but later on also trial versions such as `1.2.0-beta.1` |
 | `from: "1.0.0"` | An error until 1.0.0 is out |
 
-If a library in your project asks for `from: "0.8.0"`, your app can't use 1.0.0-rc.2 or 1.0.0 at the same time. The library has to change its line first.
+If a library in your project asks for `from: "0.8.1"`, your app can't use 1.0.0-rc.2 or 1.0.0 at the same time. The library has to change its line first.
 
 ## What stays the same
 

@@ -14,7 +14,8 @@ Swift Package Manager doesn't install it by itself. [Release candidates](Docs/VE
 
 ### Since 1.0.0-rc.1
 
-Everything in [0.8.0](#080---2026-12-27) and [0.8.1](#081---2026-12-27). Most of all, printing a `PhoneNumber` or a `VKN` now shows stars, also in `"\(phone)"`. If you come from rc.1, read [what to change](Docs/MIGRATION.md#from-070-or-older-to-080) first. Phone numbers are also read in more ways, and spaces and line breaks around a value are ignored. An amount times a rate with many digits is always rounded to the right kuruş.
+- **Printing hides phone and tax numbers** ([0.8.0](#080---2026-12-27)). A printed `PhoneNumber` or `VKN` now has stars in it, also in `"\(phone)"`. If you come from rc.1, read [what to change](Docs/MIGRATION.md#from-070-or-older-to-080) first. Phone numbers are also read in more ways, and spaces and line breaks around a value are ignored.
+- **Money is rounded exactly** ([0.8.1](#081---2026-12-27)). An amount times a rate with many digits could be one kuruş off.
 
 ### What 1.0 will promise
 
