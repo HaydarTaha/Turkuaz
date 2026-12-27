@@ -97,7 +97,7 @@ In Xcode, choose File > Add Package Dependencies and paste `https://github.com/H
 Or add it to the dependencies in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.7.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.8.0")
 ```
 
 and to your target:
@@ -112,27 +112,17 @@ The tests also run on Linux. [Compatibility](Docs/COMPATIBILITY.md) lists what w
 
 The [documentation](https://swiftpackageindex.com/HaydarTaha/Turkuaz/documentation/turkuaz) is also on the Swift Package Index, but it can be for an older version. The guides linked above are always up to date.
 
-### Try 1.0 early
-
-1.0.0-rc.1 is a release candidate. It has the same code as 0.7.0, so you only need it if you want to help test 1.0. You have to ask for exactly this version:
-
-```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", exact: "1.0.0-rc.1")
-```
-
-In Xcode, choose Exact Version and type `1.0.0-rc.1`. Change the line back when you are done, because `exact` never updates. [Release candidates](Docs/VERSIONING.md#release-candidates) has more, and [this form](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml) is the place to tell us how it went.
-
 ## Try it
 
 Open `Example/TurkuazExample.xcodeproj` and run it. Type into any field to see whether the value is valid and what Turkuaz reads from it. It also has a whole form, and [Building a form](Sources/Turkuaz/Turkuaz.docc/Forms.md) explains how it works.
 
 ## Personal data
 
-Printing a `TCKN` or a `TurkishIBAN` shows a masked value such as `100********`, so they don't end up in your logs by accident. Use `rawValue` when you need the whole thing. Encoding, `dump` and `Mirror` also give the whole value.
+Printing a `TCKN`, `VKN`, `TurkishIBAN` or `PhoneNumber` shows a masked value such as `100********` or `0532 *** ** 67`, so they don't end up in your logs by accident. That also goes for `"\(phone)"`. Use `rawValue` when you need the whole thing, or `formatted` to show a phone number or an IBAN on screen. Encoding, `dump` and `Mirror` also give the whole value.
 
-Printing a `VKN` or a `PhoneNumber` shows all of it. From version 0.3.0 they have `masked` too, for example `0532 *** ** 67`, which is safer in logs.
+Before version 0.8.0, printing a `VKN` or a `PhoneNumber` showed all of it. [Moving to a newer version](Docs/MIGRATION.md#from-070-or-older-to-080) shows what to change.
 
-Printing a `TurkishAddress` shows only its district and province.
+Printing a `TurkishAddress` shows only its district and province. Printing a `LicensePlate` shows the whole plate.
 
 From version 0.3.0, the error for a value that fails to decode doesn't contain it. Version 0.6.0 and older had one exception: an amount or plate code that comes as a number that isn't whole or is too large.
 
@@ -170,8 +160,9 @@ If you spot a rule that is wrong or out of date, please open an issue. [Contribu
 ## Questions and updates
 
 - [Questions](Docs/FAQ.md) has short answers, and says how to get help.
-- [Moving to a newer version](Docs/MIGRATION.md) shows what to change for 0.7.0, where a plate's `province` is a `Province` and no longer a `String`. It also lists old saved values that no longer open.
+- [Moving to a newer version](Docs/MIGRATION.md) shows what to change for 0.8.0, where a printed phone number or tax number is masked, and for 0.7.0, where a plate's `province` is a `Province`. It also lists old saved values that no longer open.
 - [Versions and promises](Docs/VERSIONING.md) says what can change in an update, and which risks we know of.
+- Did you try it? [Tell us how it went](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml), also if everything worked. Please use made up values only.
 
 ## License
 

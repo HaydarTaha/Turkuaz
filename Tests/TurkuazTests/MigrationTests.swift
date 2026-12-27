@@ -48,6 +48,44 @@ import Turkuaz
         #expect(value as? String == nil)
     }
 
+    /// In 0.8.0, printing a phone number or a tax number started to hide a part of it, wherever the value is.
+    @Test func printedNumbersHaveStars() throws {
+        struct Company {
+            let vkn: VKN
+            let phone: PhoneNumber
+            let second: PhoneNumber?
+            let others: [PhoneNumber]
+            let names: [VKN: String]
+        }
+        let vkn = try #require(VKN("1234567890")), phone = try #require(PhoneNumber("+90 532 123 45 67"))
+        #expect("\(vkn)" == "123*******" && "\(phone)" == "0532 *** ** 67")
+        #expect(String(describing: vkn) == vkn.masked && String(describing: phone) == phone.masked)
+        #expect(String(reflecting: vkn) == vkn.masked && String(reflecting: phone) == phone.masked)
+        #expect("\([phone])" == "[0532 *** ** 67]" && "\([vkn: 1])" == "[123*******: 1]")
+        #expect(String(describing: Optional(phone)) == "Optional(0532 *** ** 67)")
+        #expect(String(describing: Optional(vkn)) == "Optional(123*******)")
+
+        let company = Company(vkn: vkn, phone: phone, second: phone, others: [phone], names: [vkn: "Örnek"])
+        for text in ["\(company)", String(reflecting: company), "\([company])", String(reflecting: Optional(company))] {
+            #expect(text.contains("123*******") && text.contains("0532 *** ** 67"))
+            for part in ["1234567890", "4567890", "5321234567", "123 45", "12345"] { #expect(!text.contains(part), "\(text)") }
+        }
+    }
+
+    /// What `Docs/MIGRATION.md` says to use instead, and what stays the same.
+    @Test func wholeNumbersAreStillThere() throws {
+        let vkn = try #require(VKN("1234567890")), phone = try #require(PhoneNumber("5321234567"))
+        #expect(vkn.rawValue == "1234567890" && phone.rawValue == "5321234567")
+        #expect(phone.formatted == "0532 123 45 67" && phone.internationalFormatted == "+90 532 123 45 67" && phone.e164 == "+905321234567")
+        #expect(String(decoding: try JSONEncoder().encode([vkn]), as: UTF8.self) == #"["1234567890"]"#)
+        #expect(String(decoding: try JSONEncoder().encode([phone]), as: UTF8.self) == #"["5321234567"]"#)
+        // Two numbers that look the same when they are printed are still two values, also as keys.
+        let otherVKN = try #require(VKN("1230000000")), otherPhone = try #require(PhoneNumber("5329999967"))
+        #expect("\(vkn)" == "\(otherVKN)" && vkn != otherVKN && Set([vkn, otherVKN]).count == 2)
+        #expect("\(phone)" == "\(otherPhone)" && phone != otherPhone && Set([phone, otherPhone]).count == 2)
+        #expect("\(try #require(LicensePlate("34ABC123")))" == "34 ABC 123")
+    }
+
     /// The three rules that were corrected. `Docs/MIGRATION.md` lists them.
     @Test func noLongerOpens() {
         // 0.1.0 and 0.1.1 accepted any reserved digit.

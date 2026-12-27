@@ -29,7 +29,7 @@ The list above applies, with these differences:
 - [ ] On GitHub, the release is marked as a prerelease and not as "Latest": `gh release create 1.0.0-rc.1 --prerelease --latest=false`. Check that the last normal version still is.
 - [ ] A new project can install it with `exact:`, and a project with `from:` and the last normal version doesn't get it.
 
-For the final version, remove the part about trying it early, and change the install line. People with `from: "0.7.0"` don't get 1.0.0 by themselves, so the release notes have to say it.
+For the final version, remove the part about trying it early, and change the install line. People with `from: "0.8.0"` don't get 1.0.0 by themselves, so the release notes have to say it.
 
 ## After
 

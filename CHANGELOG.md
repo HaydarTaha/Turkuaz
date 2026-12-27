@@ -4,10 +4,24 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 
 ## Unreleased
 
-These came out of a review of 1.0.0-rc.1.
+Nothing yet.
+
+## 0.8.0 - 2026-12-27
+
+**Printing a phone number or a tax number now hides most of it. Your code still compiles, so check it before you update.** [Moving to a newer version](Docs/MIGRATION.md#from-070-or-older-to-080) shows how to find the places.
+
+| Old code | Before | Now | Write this |
+| --- | --- | --- | --- |
+| `"\(phone)"`, `Text("\(phone)")` | `0532 123 45 67` | `0532 *** ** 67` | `phone.formatted` |
+| `"\(vkn)"` | `1234567890` | `123*******` | `vkn.rawValue` |
+
+A wrong label is the harmless case. If your app puts the printed value into a link, a request, a file or a dictionary key, that now has stars in it, and different numbers can end up under the same key.
+
+This version comes after 1.0.0-rc.1, although its number is lower. A review of rc.1 led to most of these changes. If you use rc.1, change the line to `from: "0.8.0"`.
 
 ### Changed
 
+- **Breaking:** `description` of `PhoneNumber` and `VKN` is the same as `masked`, as in `TCKN` and `TurkishIBAN`, so that the numbers don't end up in logs. `rawValue`, `formatted`, `e164`, comparing and the stored form are the same as before. A `LicensePlate` is still printed in full.
 - `PhoneNumber` also reads a 0 after the country code and a plus inside the parentheses, as in `+90 (0312) 345 67 89` and `(+90 312) 345 67 89`. Official pages write numbers like that.
 - Spaces and line breaks around a value are ignored in every type that reads what people type. Before, a line break at the end of copied text made most of them fail. `TurkishDate` stays strict.
 
@@ -20,7 +34,8 @@ These came out of a review of 1.0.0-rc.1.
 
 - The section about 1.0.0-rc.1 below promised too much: that all code keeps compiling. [Versions and promises](Docs/VERSIONING.md) now says what we can keep.
 - The guides explain what to send to a server for a phone number, and what happens when a server sends lira.
-- The tests passed on an iPhone.
+- The tests of 1.0.0-rc.1 passed on an iPhone.
+- The README no longer asks you to try 1.0.0-rc.1. That part comes back with the next candidate.
 
 ## 1.0.0-rc.1 - 2026-12-27
 

@@ -1,6 +1,8 @@
 /// A Turkish phone number with its three digit area or operator code.
 ///
 /// Seven digit 444 numbers and short numbers such as 112 aren't covered.
+///
+/// Printing the value shows only `masked`. Use `formatted`, `e164` or `rawValue` when you need all of it.
 public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible {
     /// What the first three digits are used for.
     public enum Kind: Sendable {
@@ -85,12 +87,10 @@ public struct PhoneNumber: RawRepresentable, Hashable, Codable, Sendable, Custom
     public var e164: String { "+90" + rawValue }
 
     /// The area or operator code and the last two digits, for example `0532 *** ** 67`.
-    ///
-    /// Printing the value shows all of it, so use this in logs.
     public var masked: String { "0\(rawValue.prefix(3)) *** ** \(rawValue.suffix(2))" }
 
-    /// The same as `formatted`, which is the whole number. Use `masked` in logs.
-    public var description: String { formatted }
+    /// The same as `masked`, so that the number doesn't end up in logs. Before 0.8.0 this was the whole number.
+    public var description: String { masked }
 
     /// The non-geographic codes BTK lists at https://www.btk.gov.tr/genel-numaralandirma-plani.
     private static let nonGeographicCodes: Set<Int> = [800, 811, 822, 850, 888, 898, 900]

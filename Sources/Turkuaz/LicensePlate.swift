@@ -63,7 +63,7 @@ public struct LicensePlate: RawRepresentable, Hashable, Codable, Sendable, Custo
     /// The plate as it's printed, for example `34 ABC 123`.
     public var formatted: String { "\(rawValue.prefix(2)) \(letters) \(number)" }
 
-    /// The same as `formatted`.
+    /// The same as `formatted`, so printing shows the whole plate.
     public var description: String { formatted }
 
     /// How many digits can follow one, two or three letters.

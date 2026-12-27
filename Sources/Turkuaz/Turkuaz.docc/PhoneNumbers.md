@@ -22,7 +22,23 @@ phone?.kind                                 // .mobile
 phone?.masked                               // "0532 *** ** 67"
 ```
 
-Use `formatted` on screen and `e164` for `tel:` links. Printing the value shows the whole number, so use `masked` in logs. It needs version 0.3.0 or later.
+Use `formatted` on screen and `e164` for `tel:` links. A leading 0 after the country code, and a plus inside the parentheses, need version 0.8.0 or later.
+
+### Printing hides a part
+
+Printing the value shows `masked`, so a whole number doesn't end up in your logs by accident. That also goes for text such as `"\(phone)"`, so write `formatted` when people should see the number:
+
+```swift
+import SwiftUI
+import Turkuaz
+
+let number = PhoneNumber("5321234567")!
+print(number)              // 0532 *** ** 67
+Text("\(number)")          // shows 0532 *** ** 67
+Text(number.formatted)     // shows 0532 123 45 67
+```
+
+`rawValue`, encoding, `dump` and `Mirror` always give the whole number. Before version 0.8.0, printing did too. [Moving to a newer version](https://github.com/HaydarTaha/Turkuaz/blob/main/Docs/MIGRATION.md) shows what to change.
 
 ### Send it to a server
 

@@ -58,13 +58,16 @@ struct Customer: Codable {
 
 ### Personal data
 
-Printing a ``TCKN`` shows only the first three digits. Printing a ``VKN`` shows the whole number, so use `masked` in logs. For a VKN it needs version 0.3.0 or later.
+Printing a ``TCKN`` or a ``VKN`` shows only the first three digits, the same as `masked`. That also goes for text such as `"\(vkn)"`, so write `rawValue` when you need the whole number.
 
 ```swift
-VKN("1234567890")?.masked    // "123*******"
+let vkn = VKN("1234567890")!
+print(vkn)       // 123*******
+vkn.masked       // "123*******"
+vkn.rawValue     // "1234567890"
 ```
 
-`rawValue`, encoding, `dump` and `Mirror` always give the whole number.
+`rawValue`, encoding, `dump` and `Mirror` always give the whole number. Before version 0.8.0, printing a ``VKN`` did too. [Moving to a newer version](https://github.com/HaydarTaha/Turkuaz/blob/main/Docs/MIGRATION.md) shows what to change.
 
 ### What it can't tell you
 

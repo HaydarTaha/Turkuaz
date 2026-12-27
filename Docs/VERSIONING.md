@@ -24,22 +24,24 @@ Swift Package Manager installs new minor and patch versions by itself with `from
 
 A version such as `1.0.0-rc.1` is a trial of the version before the hyphen. It can still change, so don't ship an app with it unless you have tested it yourself.
 
+There is no candidate to try at the moment. `1.0.0-rc.1` is older than 0.8.0, although its number is higher: it still prints phone numbers and tax numbers in full. If you use it, change the line to `from: "0.8.0"`, because Swift Package Manager doesn't do that for you. The next candidate will be `1.0.0-rc.2`.
+
 Swift Package Manager treats these versions differently. We tried this on 27 December 2026 with Swift 6.4, in a local copy with made up tags:
 
 | You write | You get |
 | --- | --- |
-| `from: "0.7.0"` | Never a release candidate, and never 1.0.0. You have to change the line for 1.0. |
+| `from: "0.8.0"` | Never a release candidate, and never 1.0.0. You have to change the line for 1.0. |
 | `exact: "1.0.0-rc.1"` | Only this one, also after 1.0.0 is out |
 | `from: "1.0.0-rc.1"` | The next candidates and then 1.0.0, but later on also trial versions such as `1.2.0-beta.1` |
 | `from: "1.0.0"` | An error until 1.0.0 is out |
 
-If a library in your project asks for `from: "0.7.0"`, your app can't use 1.0.0-rc.1 or 1.0.0 at the same time. The library has to change its line first.
+If a library in your project asks for `from: "0.8.0"`, your app can't use 1.0.0-rc.1 or 1.0.0 at the same time. The library has to change its line first.
 
 ## What stays the same
 
 - **Saved values.** Each type keeps the form it's stored in. [Compatibility](COMPATIBILITY.md#stored-values) lists them.
 - **District names.** They are part of the stored value. If a district gets a new name, the old one has to keep opening. This hasn't happened yet.
-- **Personal data.** Printing a `TCKN`, `TurkishIBAN` or `TurkishAddress` never shows all of it, and errors never contain the value.
+- **Personal data.** Printing a `TCKN`, `VKN`, `TurkishIBAN`, `PhoneNumber` or `TurkishAddress` never shows all of it, and errors never contain the value. A `LicensePlate` is printed in full.
 
 These can change in any version: the words of an error's description, the order of the checks when several things are wrong, and how fast something is.
 

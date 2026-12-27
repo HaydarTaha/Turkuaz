@@ -45,7 +45,7 @@ If more than one thing is wrong, you get the first one that Turkuaz finds.
 
 Empty text is `invalidLength` for every type that reads text. For a ``LicensePlate`` that is the only case: one with too few or too many digits is `invalidFormat`. An amount that is too large for ``TurkishMoney`` is `invalidLength` too, because there is no separate reason for it.
 
-Spaces and line breaks around the value are ignored, because copied text often has them. Only ``TurkishDate`` refuses them.
+Spaces and line breaks around the value are ignored, because copied text often has them. Only ``TurkishDate`` refuses them. Before version 0.8.0, most types refused a line break.
 
 ### Decode JSON
 

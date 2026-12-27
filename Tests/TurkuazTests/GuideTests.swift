@@ -16,8 +16,7 @@ import Turkuaz
         #expect(VKN("123 456 7890")?.rawValue == "1234567890")
         #expect(VKN("1234567891") == nil)
         #expect(VKN("2222222222") == nil)
-        // Unlike an identity number, a tax number is printed in full.
-        #expect(VKN("1234567890")?.description == "1234567890")
+        #expect(VKN("1234567890")?.description == "123*******")
         #expect(VKN("1234567890")?.masked == "123*******")
     }
 
@@ -162,12 +161,12 @@ import Turkuaz
         #expect("kız".turkishSearchKey() == "kiz")
     }
 
-    /// What people see when a value is printed. Only some types hide a part of it.
+    /// What people see when a value is printed. The first four hide a part of it, and a plate doesn't.
     @Test func printing() {
         #expect(TCKN("10000000146")?.description == "100********")
         #expect(TurkishIBAN("TR330006100519786457841326")?.description == "TR33 **** 1326")
-        #expect(VKN("1234567890")?.description == "1234567890")
-        #expect(PhoneNumber("5321234567")?.description == "0532 123 45 67")
+        #expect(VKN("1234567890")?.description == "123*******")
+        #expect(PhoneNumber("5321234567")?.description == "0532 *** ** 67")
         #expect(LicensePlate("34ABC123")?.description == "34 ABC 123")
         #expect(Province(plateCode: 34)?.description == "İstanbul")
         #expect(PostalCode("34000")?.description == "34000")

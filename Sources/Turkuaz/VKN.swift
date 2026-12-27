@@ -1,4 +1,6 @@
 /// A Turkish tax number (vergi kimlik numarası) that passed its check digit.
+///
+/// Printing the value shows only `masked`. Use `rawValue` when you need all of it.
 public struct VKN: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible {
     /// All 10 digits, without separators.
     public let rawValue: String
@@ -34,9 +36,9 @@ public struct VKN: RawRepresentable, Hashable, Codable, Sendable, CustomStringCo
         self = try decodeValidated(from: decoder) { try Self(validating: $0) }
     }
 
-    /// The first three digits, for example `123*******`. Printing the value shows all of it, so use this in logs.
+    /// The first three digits, for example `123*******`.
     public var masked: String { rawValue.prefix(3) + "*******" }
 
-    /// The whole number. Use `masked` in logs.
-    public var description: String { rawValue }
+    /// The same as `masked`, so that the number doesn't end up in logs. Before 0.8.0 this was the whole number.
+    public var description: String { masked }
 }

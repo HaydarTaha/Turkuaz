@@ -53,6 +53,8 @@ Before 0.7.0, `province` was the name as a `String`. [Moving to a newer version]
 
 ### What it can't tell you
 
+Printing the value shows the whole plate, unlike a ``PhoneNumber``, a ``TurkishIBAN`` or an identity number. There is no `masked`, so keep plates out of your logs yourself.
+
 A valid plate is well formed. It doesn't mean that the vehicle exists. Police and diplomatic plates share these layouts, so they are accepted too. Military, protocol, name and work machine plates aren't covered.
 
 The layouts come from article 34 of the [vehicle registration regulation](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.24356.htm).

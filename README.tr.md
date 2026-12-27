@@ -13,7 +13,7 @@ Xcode'da File > Add Package Dependencies menüsünü açıp şu adresi yapışt�
 Ya da `Package.swift` dosyasındaki bağımlılıklara ekleyin:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.7.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.8.0")
 ```
 
 Sonra hedefinize (target) ekleyin:
@@ -23,16 +23,6 @@ Sonra hedefinize (target) ekleyin:
 ```
 
 En az iOS 15, macOS 12, tvOS 15, watchOS 8 veya visionOS 1 ve Xcode 16 gerekir.
-
-### 1.0'ı erken deneyin
-
-1.0.0-rc.1 bir sürüm adayıdır. Kodu 0.7.0 ile aynıdır, yani yalnızca 1.0'ı denemeye yardım etmek isterseniz gerekir. Tam olarak bu sürümü istemeniz gerekir:
-
-```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", exact: "1.0.0-rc.1")
-```
-
-`exact` kendiliğinden güncellenmez, bu yüzden denemeniz bitince satırı eski hâline getirin. Sonucu [bu formdan](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml) Türkçe olarak yazabilirsiniz. Lütfen gerçek kişilere ait numara veya adres paylaşmayın.
 
 ## TC kimlik ve vergi numarası doğrulama
 
@@ -51,7 +41,7 @@ if let id = TCKN("100 000 001 46") {
 ```
 
 - Boşluk ve kısa çizgi yok sayılır. Başka bir karakter varsa sonuç `nil` olur.
-- `TCKN` yazdırıldığında yalnızca ilk üç hane görünür. `VKN` ve `PhoneNumber` olduğu gibi yazdırılır. 0.3.0 sürümünden itibaren loglarda bunların `masked` değerini kullanabilirsiniz.
+- `TCKN`, `VKN`, `TurkishIBAN` ve `PhoneNumber` yazdırıldığında bir kısmı yıldızla gizlenir, `"\(phone)"` yazınca da. Numaranın tamamı için `rawValue`, ekranda göstermek için telefonda ve IBAN'da `formatted` kullanın. Plaka (`LicensePlate`) olduğu gibi yazdırılır.
 - Faturalarda kullanılan `11111111111` ve `2222222222` geçerli numara değildir, `nil` döner. Gerekiyorsa bunlara siz izin verin.
 
 SwiftUI'da bir alanı şöyle kontrol edebilirsiniz:
@@ -207,10 +197,12 @@ Geçerli bir değer, yalnızca kurallara uygun yazılmış demektir. Kişinin, �
 
 ## Bilmeniz gerekenler
 
+- **0.8.0'a geçiş:** Telefon ve vergi numarası artık yazdırıldığında yıldızlı görünür. `"\(phone)"` yerine `phone.formatted`, `"\(vkn)"` yerine `vkn.rawValue` yazın. Derleyici bunu size söylemez. Böyle bir metni adreste (URL), istekte, dosyada veya sözlük anahtarında kullanıyorsanız güncellemeden önce düzeltin. [Geçiş sayfası](Docs/MIGRATION.md#from-070-or-older-to-080) bunları nasıl bulacağınızı gösterir (İngilizce).
 - **0.7.0'a geçiş:** Plakanın `province` değeri artık metin değil, `Province`. İl adı için `plate.province.name` yazın. Bazı eski kodlar derlenir ama farklı çalışır, örneğin değeri `UserDefaults`'a yazan kod çöker. [Geçiş sayfasında](Docs/MIGRATION.md#from-061-or-older-to-070) hepsi var (İngilizce).
 - **Eski kayıtlar:** 0.2.1 ve öncesinin kaydettiği bazı hatalı IBAN, telefon ve plakalar artık açılmaz. [Aynı sayfa](Docs/MIGRATION.md#saved-values-that-no-longer-open) hangileri olduğunu ve ne yapmanız gerektiğini anlatır (İngilizce).
 - **2028 tatilleri:** Tarihler yayımlanınca yeni bir sürümle gelir. Uygulamanızı güncellemezseniz `TurkishCalendar` 2028 için hata verir.
 - **Bilinen riskler:** Paket çok yeni ve henüz bağımsız bir geliştiriciden geri bildirim almadı. Hepsi [bu sayfada](Docs/VERSIONING.md#known-risks) (İngilizce).
+- **Geri bildirim:** Paketi denediyseniz sonucu [bu formdan](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml) Türkçe olarak yazabilirsiniz. Gerçek kişilere ait numara veya adres paylaşmayın.
 - **Yardım:** Sorunuzu Türkçe olarak [issue açıp](https://github.com/HaydarTaha/Turkuaz/issues/new/choose) sorabilirsiniz. Gerçek kişilere ait numara paylaşmayın.
 
 ## Daha fazlası

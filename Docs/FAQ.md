@@ -30,7 +30,11 @@ Turkuaz doesn't, because a calculated date can be a day off. If you already know
 
 ### Is it safe to store these values?
 
-They are stored as plain text or numbers, without encryption. An identity number is personal data, so where you keep it and for how long is up to your app. Printing one shows only a part of it, but encoding, `dump` and `Mirror` give all of it.
+They are stored as plain text or numbers, without encryption. An identity number is personal data, so where you keep it and for how long is up to your app. Printing an identity number, tax number, IBAN or phone number shows only a part of it, but encoding, `dump` and `Mirror` give all of it. A licence plate is printed in full.
+
+### Why does my app show stars instead of a phone number?
+
+Since version 0.8.0, `"\(phone)"` gives `0532 *** ** 67`, so that numbers don't end up in logs. Write `phone.formatted` on screen. A tax number needs `vkn.rawValue`. [Moving to a newer version](MIGRATION.md#from-070-or-older-to-080) says where else to look.
 
 ### Does it work with UIKit, on a server, or with Objective-C?
 
