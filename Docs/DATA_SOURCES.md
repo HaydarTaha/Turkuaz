@@ -23,6 +23,7 @@ The regulation for plates changes on 1 January 2027 (Official Gazette 33457, 11 
 The annex sorts districts into classes, and each class lists them by province. We put them together by province and made these changes:
 
 - **Central districts:** the annex leaves out the 51 provinces' central districts, because the governor runs them. We add each as `Merkez`. 922 and 51 make 973.
+- **A missing comma:** the annex has `Sultangazi Şile` in İstanbul. Those are two districts.
 - **Names:** the annex has typos, old names and spellings that differ from the ones in use. We follow the district governor's own website, opened on 27 December 2026.
 
 | Province | In the annex | In the package | Governor's website |
@@ -39,6 +40,8 @@ The annex sorts districts into classes, and each class lists them by province. W
 | Kırıkkale | Bahşili | Bahşılı | [bahsili.gov.tr](https://www.bahsili.gov.tr) |
 | Siirt | Aydınlar and Tillo, the same district | Tillo | [tillo.gov.tr](https://www.tillo.gov.tr) |
 | Tunceli | Nazimiye | Nazımiye | [nazimiye.gov.tr](https://www.nazimiye.gov.tr) |
+
+[Scripts/update_districts.py](../Scripts/update_districts.py) makes the list from the downloaded page, with these changes. The page of 27 December 2026 has the SHA-256 `55d9917e9f6302951347e8296a99cb94bfca48978ee5ab5c50c4dd1efd85f5e7`.
 
 The result was compared with the 2025 list of [TurkiyeAPI](https://github.com/ubeydeozdmr/turkiye-api), and every name matched. Nothing was copied from there.
 
@@ -61,5 +64,7 @@ This is our reading of the law, not legal advice.
 1. Open the source again and compare it with the code.
 2. Change the code and its tests in the same pull request.
 3. Update the row here, with the new date.
+
+For districts, download the page and run the script. It shows what would change, and with `--write` it changes the Swift file. It stops when the page has a name that it can't explain, or when a correction isn't needed any more. Nothing runs it automatically, so a list never changes without a review.
 
 Tests use made-up values, never real people's data.
