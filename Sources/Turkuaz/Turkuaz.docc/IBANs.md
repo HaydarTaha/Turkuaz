@@ -27,7 +27,7 @@ Use `rawValue` for storage and servers, and `formatted` on screen. Printing the 
 - It isn't 26 characters long.
 - It has hyphens. Only spaces are ignored.
 - There is a letter in the bank code, or the digit after it isn't zero.
-- The check digits don't match.
+- The check digits don't match, or they are 00, 01 or 99. Those are never given out.
 
 ### What it can't tell you
 

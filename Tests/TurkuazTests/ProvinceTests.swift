@@ -13,7 +13,7 @@ import Testing
     @Test func findsByPlateCode() {
         #expect(Province(plateCode: 34)?.name == "İstanbul")
         #expect(Province(plateCode: 1)?.name == "Adana")
-        for code in [Int.min + 1, -1, 0, 82, .max] {
+        for code in [Int.min, -1, 0, 82, .max] {
             #expect(Province(plateCode: code) == nil)
         }
     }
@@ -48,7 +48,12 @@ import Testing
         let data = try JSONEncoder().encode([Province(plateCode: 34)])
         #expect(String(decoding: data, as: UTF8.self) == "[34]")
         #expect(try JSONDecoder().decode([Province].self, from: data).first?.name == "İstanbul")
-        #expect(throws: DecodingError.self) { try JSONDecoder().decode([Province].self, from: Data("[82]".utf8)) }
+    }
+
+    /// `Int.min` once crashed instead of throwing.
+    @Test(arguments: ["82", "0", "-1", "\(Int.min)", "\(Int.max)"])
+    func refusesToDecodeOtherNumbers(code: String) {
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode([Province].self, from: Data("[\(code)]".utf8)) }
     }
 }
 
