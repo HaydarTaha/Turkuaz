@@ -1,8 +1,9 @@
 # Moving to a newer version
 
+- **From 0.8.1 to 1.0.0-rc.2:** the code is the same, so nothing changes. [Release candidates](VERSIONING.md#release-candidates) shows how to install it.
 - **From 0.8.0 to 0.8.1:** nothing to change. An amount multiplied by a rate with many digits can differ by one kuruş, because the old result was wrong. The [changelog](../CHANGELOG.md) has an example.
 - **To 0.8.0 or later, from 0.7.0 or older:** a printed phone number or tax number now has stars in it. **The compiler doesn't tell you.** Read the next part before you update.
-- **From 1.0.0-rc.1:** it's the same code as 0.7.0, so the next part is for you too. Change the line to `from: "0.8.1"` yourself, because 1.0.0-rc.1 counts as the higher version.
+- **From 1.0.0-rc.1:** it has the code of 0.7.0, so the next part is for you too. Change the line to `exact: "1.0.0-rc.2"`, or to `from: "0.8.1"` if you don't want a candidate any more. With `from: "1.0.0-rc.1"`, the next package update installs rc.2 by itself.
 - **From 0.6.1 or older:** `province` of a licence plate has another type as well.
 - **From 0.2.1 or older:** some saved values no longer open, and decoding errors have another text. Read the rest too.
 
@@ -119,7 +120,7 @@ Older versions accepted a few values that can't be real. If your app saved one o
 
 Everything else still opens and is written back the same way. Nothing saved by 0.3.0 or later is refused.
 
-**How we know:** on 27 December 2026 we gave the same 24,306 made up inputs, valid and invalid, to each of the eleven released versions, up to 0.7.0, and let each one save what it accepted. Then we opened all of it with the code of 0.8.0. Only the four kinds in the table failed. `MigrationTests.swift` keeps an example of each.
+**How we know:** on 27 December 2026 we gave the same 24,306 made up inputs, valid and invalid, to each of the twelve released versions, up to 0.8.0, and let each one save what it accepted. Then we opened all of it with the code of 0.8.1. Only the four kinds in the table failed. `MigrationTests.swift` keeps an example of each.
 
 ## What to do with them
 

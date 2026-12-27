@@ -6,6 +6,36 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 
 Nothing yet.
 
+## 1.0.0-rc.2 - 2026-12-27
+
+The second release candidate, so that people can try 1.0 before it's final. The code of the library is the same as in 0.8.1. If nobody finds a bug, 1.0.0 will have the same code too.
+
+Swift Package Manager doesn't install it by itself. [Release candidates](Docs/VERSIONING.md#release-candidates) shows how to ask for it.
+
+### Since 1.0.0-rc.1
+
+- **Printing hides phone and tax numbers** ([0.8.0](#080---2026-12-27)). A printed `PhoneNumber` or `VKN` now has stars in it, also in `"\(phone)"`. If you come from rc.1, read [what to change](Docs/MIGRATION.md#from-070-or-older-to-080) first. Phone numbers are also read in more ways, and spaces and line breaks around a value are ignored.
+- **Money is rounded exactly** ([0.8.1](#081---2026-12-27)). An amount times a rate with many digits could be one kuruş off.
+
+### What 1.0 will promise
+
+- Nothing public is removed or changed in 1.x. Something new can in rare cases need a small change in your code.
+- Values saved by 1.0.0 keep the form they are stored in.
+- `ValidationError` gets no new cases in 1.x.
+- A rule that becomes stricter goes into a minor version, with a note about the saved values that no longer open.
+- Printing a `TCKN`, `VKN`, `TurkishIBAN`, `PhoneNumber` or `TurkishAddress` never shows all of it.
+
+[Versions and promises](Docs/VERSIONING.md) has the details and the known risks. Nobody outside the project has told us yet that they use it.
+
+### What to try
+
+- Update a project that uses an older version. [Moving to a newer version](Docs/MIGRATION.md) lists what can go wrong.
+- Open values that your app has already saved.
+- Run it on a real device, on tvOS, watchOS or visionOS, or on an old system such as iOS 15. We have only tried rc.1 on one iPhone, and none of the others.
+- Use it in a library that other projects depend on.
+
+Then [tell us how it went](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml), also if everything worked. Please use made up values only.
+
 ## 0.8.1 - 2026-12-27
 
 ### Fixed
