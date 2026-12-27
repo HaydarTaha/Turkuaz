@@ -32,7 +32,7 @@ What was really checked, and how. Building isn't the same as working, so the two
 
 ## Stored values
 
-Every type is encoded as one plain string, its `rawValue`. Changing that would break data that apps have already saved, so it counts as a breaking change.
+Every type is encoded as its `rawValue`: a plain string, or the plate code for `Province`. Changing that would break data that apps have already saved, so it counts as a breaking change.
 
 ## Before 1.0
 

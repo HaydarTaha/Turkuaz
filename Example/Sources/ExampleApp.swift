@@ -16,7 +16,11 @@ struct ExampleView: View {
     @State private var iban = "TR330006100519786457841326"
     @State private var phone = "+90 (532) 123 45 67"
     @State private var plate = "34abc123"
+    @State private var plateCode = 34
+    @State private var district = "Kadıköy"
     @State private var text = "ışık istanbul"
+
+    private var districts: [String] { Province(plateCode: plateCode)?.districts ?? [] }
 
     var body: some View {
         NavigationStack {
@@ -34,6 +38,15 @@ struct ExampleView: View {
                 CheckedField(title: "Plaka", text: $plate, details: LicensePlate(plate).map {
                     [Detail("Yazılışı", $0.formatted), Detail("İl", $0.province)]
                 })
+                Section("İl ve ilçe") {
+                    Picker("İl", selection: $plateCode) {
+                        ForEach(Province.all, id: \.plateCode) { Text($0.name) }
+                    }
+                    Picker("İlçe", selection: $district) {
+                        ForEach(districts, id: \.self) { Text($0) }
+                    }
+                }
+                .onChange(of: plateCode) { district = districts.first ?? "" }
                 Section("Türkçe harfler") {
                     TextField("Metin", text: $text)
                     DetailRow(detail: Detail("Büyük harf", text.turkishUppercased()))

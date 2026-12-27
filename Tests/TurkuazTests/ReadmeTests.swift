@@ -19,6 +19,11 @@ import Turkuaz
     #expect(plate?.formatted == "34 ABC 123")
     #expect(plate?.province == "İstanbul")
 
+    let province = Province(plateCode: 34)
+    #expect(province?.name == "İstanbul")
+    #expect(province?.districts.count == 39)
+    #expect(Province(name: "istanbul") == province)
+
     #expect(VKN("1234567890") != nil)
     #expect("ışık istanbul".turkishUppercased() == "IŞIK İSTANBUL")
     #expect("İSTANBUL".turkishSearchKey() == "istanbul")

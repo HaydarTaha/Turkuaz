@@ -4,7 +4,7 @@
 [![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FHaydarTaha%2FTurkuaz%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/HaydarTaha/Turkuaz)
 [![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FHaydarTaha%2FTurkuaz%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/HaydarTaha/Turkuaz)
 
-Checks and formats the things people type into Turkish apps: identity numbers, tax numbers, IBANs, phone numbers and licence plates. It also gets i, ı, I and İ right.
+Checks and formats the things people type into Turkish apps: identity numbers, tax numbers, IBANs, phone numbers and licence plates. It also knows the 81 provinces and their districts, and gets i, ı, I and İ right.
 
 ```swift
 import Turkuaz
@@ -25,13 +25,18 @@ let plate = LicensePlate("34abc123")
 plate?.formatted                    // "34 ABC 123"
 plate?.province                     // "İstanbul"
 
+let province = Province(plateCode: 34)
+province?.name                      // "İstanbul"
+province?.districts                 // 39 names, "Adalar" to "Zeytinburnu"
+Province(name: "istanbul")          // the same province
+
 VKN("1234567890")                   // valid
 
 "ışık istanbul".turkishUppercased() // "IŞIK İSTANBUL"
 "İSTANBUL".turkishSearchKey()       // "istanbul", same as for "Istanbul"
 ```
 
-Each type can only be created from a valid value, so once you have a `TCKN` you don't need to check it again. They are all `Codable`, `Hashable` and `Sendable`, and they are stored as plain strings.
+Each type can only be created from a valid value, so once you have a `TCKN` you don't need to check it again. They are all `Codable`, `Hashable` and `Sendable`. They are stored as plain strings, except `Province`, which is stored as its plate code.
 
 ## Install
 
@@ -66,12 +71,15 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 - **Invoice placeholders** such as `11111111111` and `2222222222` are not valid numbers, so they return `nil`. If your app issues e-Arşiv invoices, allow them yourself.
 - **Phone numbers** are checked against the official list of area codes. Any number starting with 5 is accepted, because new mobile ranges keep opening. Seven digit 444 numbers and short numbers such as 112 aren't covered.
 - **Licence plates** cover the six layouts in the registration regulation, from `34 A 1234` to `34 ABC 123`. Police and diplomatic plates share those layouts, so they are accepted too. Military, protocol, name and work machine plates aren't covered.
+- **Districts** are a list of names inside the package, as of 17 June 2026. Changes after that need a new version of Turkuaz. Neighbourhoods and postcodes aren't covered.
 
 ## Where the rules come from
 
 - **IBANs:** the central bank's [communiqué 2008/6](https://www.resmigazete.gov.tr/eskiler/2008/10/20081010-8.htm) and its [2021 amendment](https://www.resmigazete.gov.tr/eskiler/2021/08/20210805-17.htm).
 - **Phone numbers:** the regulator's [general numbering plan](https://www.btk.gov.tr/genel-numaralandirma-plani) and [area codes](https://www.btk.gov.tr/cografi-numaralar).
 - **Licence plates:** the [vehicle registration regulation](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.24356.htm).
+- **Provinces:** annex 6 of the same regulation.
+- **Districts:** annex II of the [regulation on provincial administrators](https://www.mevzuat.gov.tr/MevzuatMetin/21.5.8610782.htm), with a few typos and old names corrected.
 - **Identity and tax numbers:** I haven't found an official text that explains their check digits, so Turkuaz uses the widely known calculations.
 
 [Data sources](Docs/DATA_SOURCES.md) has the details, with dates and what each source allows.

@@ -36,6 +36,8 @@ public struct LicensePlate: RawRepresentable, Hashable, Codable, Sendable, Custo
     }
 
     /// The province the vehicle was registered in, for example `İstanbul`.
+    ///
+    /// For its districts, use `Province(plateCode:)` with `provinceCode`.
     public var province: String { Self.provinces[provinceCode - 1] }
 
     /// The plate as it's printed, for example `34 ABC 123`.
@@ -47,15 +49,5 @@ public struct LicensePlate: RawRepresentable, Hashable, Codable, Sendable, Custo
     private static let digitCounts: [Int: ClosedRange<Int>] = [1: 4...5, 2: 3...4, 3: 2...3]
 
     /// Province names in plate order, starting with 01.
-    public static let provinces = [
-        "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Amasya", "Ankara", "Antalya", "Artvin", "Aydın", "Balıkesir",
-        "Bilecik", "Bingöl", "Bitlis", "Bolu", "Burdur", "Bursa", "Çanakkale", "Çankırı", "Çorum", "Denizli",
-        "Diyarbakır", "Edirne", "Elazığ", "Erzincan", "Erzurum", "Eskişehir", "Gaziantep", "Giresun", "Gümüşhane", "Hakkâri",
-        "Hatay", "Isparta", "Mersin", "İstanbul", "İzmir", "Kars", "Kastamonu", "Kayseri", "Kırklareli", "Kırşehir",
-        "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa", "Kahramanmaraş", "Mardin", "Muğla", "Muş", "Nevşehir",
-        "Niğde", "Ordu", "Rize", "Sakarya", "Samsun", "Siirt", "Sinop", "Sivas", "Tekirdağ", "Tokat",
-        "Trabzon", "Tunceli", "Şanlıurfa", "Uşak", "Van", "Yozgat", "Zonguldak", "Aksaray", "Bayburt", "Karaman",
-        "Kırıkkale", "Batman", "Şırnak", "Bartın", "Ardahan", "Iğdır", "Yalova", "Karabük", "Kilis", "Osmaniye",
-        "Düzce",
-    ]
+    public static let provinces = Province.names
 }
