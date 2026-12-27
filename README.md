@@ -45,6 +45,10 @@ Or add it to `Package.swift`:
 
 Turkuaz needs iOS 15, macOS 12, tvOS 15, watchOS 8 or visionOS 1, and Xcode 16. It has no dependencies.
 
+The tests also run on Linux. [Compatibility](Docs/COMPATIBILITY.md) lists what was tested and what was only built.
+
+The full [documentation](https://swiftpackageindex.com/HaydarTaha/Turkuaz/documentation/turkuaz) is on the Swift Package Index.
+
 ## Try it
 
 Open `Example/TurkuazExample.xcodeproj` and run it. Type into any field to see whether the value is valid and what Turkuaz reads from it.
@@ -69,6 +73,8 @@ A valid value is well formed. It doesn't mean that the person, company, account 
 - **Phone numbers:** the regulator's [general numbering plan](https://www.btk.gov.tr/genel-numaralandirma-plani) and [area codes](https://www.btk.gov.tr/cografi-numaralar).
 - **Licence plates:** the [vehicle registration regulation](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.24356.htm).
 - **Identity and tax numbers:** I haven't found an official text that explains their check digits, so Turkuaz uses the widely known calculations.
+
+[Data sources](Docs/DATA_SOURCES.md) has the details, with dates and what each source allows.
 
 If you spot a rule that is wrong or out of date, please open an issue.
 
