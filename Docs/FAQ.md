@@ -42,7 +42,7 @@ No. It has no network code, no tracking and no dependencies.
 
 ### Which version should I use?
 
-The latest. Only that one gets fixes. [Versions and promises](VERSIONING.md) says what can change, and [Moving from 0.2.1 or older](MIGRATION.md) helps with an old one.
+The latest. Only that one gets fixes. [Versions and promises](VERSIONING.md) says what can change, and [Moving to a newer version](MIGRATION.md) helps with an old one.
 
 ## Get help
 

@@ -39,7 +39,7 @@ struct ExampleView: View {
                     [Detail("Yazılışı", $0.formatted), Detail("Uluslararası", $0.e164), Detail("Türü", $0.kind.name)]
                 })
                 CheckedField(title: "Plaka", text: $plate, details: LicensePlate(plate).map {
-                    [Detail("Yazılışı", $0.formatted), Detail("İl", $0.province)]
+                    [Detail("Yazılışı", $0.formatted), Detail("İl", $0.province.name)]
                 })
                 CheckedField(title: "Tutar", text: $amount, details: TurkishMoney(amount).map {
                     [Detail("Yazılışı", $0.formatted), Detail("Yazıyla", $0.words())]

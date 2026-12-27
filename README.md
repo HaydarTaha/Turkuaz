@@ -25,7 +25,7 @@ phone?.kind                         // .mobile
 
 let plate = LicensePlate("34abc123")
 plate?.formatted                    // "34 ABC 123"
-plate?.province                     // "İstanbul"
+plate?.province.name                // "İstanbul"
 
 let province = Province(plateCode: 34)
 province?.name                      // "İstanbul"
@@ -97,7 +97,7 @@ In Xcode, choose File > Add Package Dependencies and paste `https://github.com/H
 Or add it to the dependencies in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.6.1")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.7.0")
 ```
 
 and to your target:
@@ -160,7 +160,7 @@ If you spot a rule that is wrong or out of date, please open an issue. [Contribu
 ## Questions and updates
 
 - [Questions](Docs/FAQ.md) has short answers, and says how to get help.
-- [Moving from 0.2.1 or older](Docs/MIGRATION.md) lists the saved values that no longer open.
+- [Moving to a newer version](Docs/MIGRATION.md) shows what to change for 0.7.0, where a plate's `province` is a `Province` and no longer a `String`. It also lists old saved values that no longer open.
 - [Versions and promises](Docs/VERSIONING.md) says what can change in an update, and which risks we know of.
 
 ## License

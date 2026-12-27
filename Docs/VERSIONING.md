@@ -1,6 +1,6 @@
 # Versions and promises
 
-Turkuaz follows [semantic versioning](https://semver.org). This page says what that means for its code, its rules and its yearly data. The part about 1.0 is a plan until 1.0.0 is out.
+Turkuaz follows [semantic versioning](https://semver.org). This page says what that means for its code, its rules and its yearly data. What it says about 1.0 is a promise that starts with version 1.0.0.
 
 ## What a version number tells you
 
@@ -32,13 +32,21 @@ A new case breaks every `switch` that lists all of them, so each public enum nee
 
 | Enum | Can it get new cases? |
 | --- | --- |
-| `ValidationError` | Before 1.0, yes, so keep a `default`. For 1.0 this isn't decided yet. |
+| `ValidationError` | Before 1.0, yes, so keep a `default`. From 1.0 on, not before a new major version. |
 | `PhoneNumber.Kind` | Not before a new major version. `nonGeographic` is for everything that is neither a mobile number nor a landline. |
 | `TurkishDate.Weekday` | No. |
 | `TurkishCalendar.HalfDays` | Not before a new major version. |
 | `TurkishMoney.Style` | Yes, in a minor version. You pass it in and never get it back, so there is no reason to `switch` over it. |
 
 `PublicHoliday.Kind` isn't an enum, because a new law can add a holiday. Compare it with `==`, and keep a `default` if you `switch` over it.
+
+## Deprecated
+
+These still work, but the compiler warns about them. They can only disappear in a new major version.
+
+| Deprecated | Use instead | Since |
+| --- | --- | --- |
+| `LicensePlate.provinces` | `Province.all.map(\.name)` | 0.7.0 |
 
 ## Holidays
 

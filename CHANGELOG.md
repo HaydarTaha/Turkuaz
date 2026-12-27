@@ -6,6 +6,19 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a breakin
 
 Nothing yet.
 
+## 0.7.0 - 2026-12-27
+
+One change can stop your code from compiling. [Moving to a newer version](Docs/MIGRATION.md#from-061-or-older-to-070) has the old and new code side by side, and lists the code that still compiles but does something else.
+
+### Changed
+
+- **Breaking:** `province` of a `LicensePlate` is now a `Province`, as in the other types. It was the name as a `String`. Use `province.name` for that. Plates are stored the same way as before.
+- [Versions and promises](Docs/VERSIONING.md) now says that `ValidationError` gets no new cases from 1.0 on, until 2.0.
+
+### Deprecated
+
+- `LicensePlate.provinces`. Use `Province.all.map(\.name)`. It still works.
+
 ## 0.6.1 - 2026-12-27
 
 Nothing that worked in 0.6.0 changes.
@@ -14,7 +27,7 @@ Nothing that worked in 0.6.0 changes.
 
 - Every public name has a description in Xcode.
 - A guide for building a form, and a form in the example app.
-- [Moving from 0.2.1 or older](Docs/MIGRATION.md), with the saved values that no longer open.
+- A [page about moving from an old version](Docs/MIGRATION.md), with the saved values that no longer open.
 - [Versions and promises](Docs/VERSIONING.md), with the known risks, and answers to [common questions](Docs/FAQ.md).
 
 ### Fixed

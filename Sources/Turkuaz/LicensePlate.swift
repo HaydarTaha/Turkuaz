@@ -5,8 +5,10 @@
 public struct LicensePlate: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible {
     /// The plate without spaces, for example `34ABC123`.
     public let rawValue: String
-    /// The province code, from 1 to 81.
-    public let provinceCode: Int
+    /// The province the vehicle was registered in. Its name is `province.name`, for example `İstanbul`.
+    ///
+    /// Before 0.7.0 this was the name itself.
+    public let province: Province
     /// The one to three letters in the middle, for example `ABC`.
     public let letters: String
     /// The digits at the end as text, because they can start with a zero.
@@ -28,12 +30,11 @@ public struct LicensePlate: RawRepresentable, Hashable, Codable, Sendable, Custo
         let number = characters.dropFirst(2 + letters.count)
 
         guard province.count == 2, let code = Int(String(province)) else { throw .invalidFormat }
-        guard Self.provinces.indices.contains(code - 1) else { throw .unknownCode }
+        self.province = try Province(validating: code)
         guard number.allSatisfy({ $0.isWholeNumber }), number.contains(where: { $0 != "0" }),
               Self.digitCounts[letters.count]?.contains(number.count) == true
         else { throw .invalidFormat }
 
-        self.provinceCode = code
         self.letters = String(letters)
         self.number = String(number)
         self.rawValue = String(characters)
@@ -55,10 +56,8 @@ public struct LicensePlate: RawRepresentable, Hashable, Codable, Sendable, Custo
         self = try decodeValidated(from: decoder) { try Self(validating: $0) }
     }
 
-    /// The province the vehicle was registered in, for example `İstanbul`.
-    ///
-    /// For its districts, use `Province(plateCode:)` with `provinceCode`.
-    public var province: String { Self.provinces[provinceCode - 1] }
+    /// The province code, from 1 to 81. It's the same as `province.plateCode`.
+    public var provinceCode: Int { province.plateCode }
 
     /// The plate as it's printed, for example `34 ABC 123`.
     public var formatted: String { "\(rawValue.prefix(2)) \(letters) \(number)" }
@@ -70,5 +69,6 @@ public struct LicensePlate: RawRepresentable, Hashable, Codable, Sendable, Custo
     private static let digitCounts: [Int: ClosedRange<Int>] = [1: 4...5, 2: 3...4, 3: 2...3]
 
     /// Province names in plate order, starting with 01.
+    @available(*, deprecated, message: "Use Province.all.map(\\.name)")
     public static let provinces = Province.names
 }

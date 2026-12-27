@@ -17,7 +17,10 @@ import Turkuaz
 
     let plate = LicensePlate("34abc123")
     #expect(plate?.formatted == "34 ABC 123")
-    #expect(plate?.province == "İstanbul")
+    #expect(plate?.province.name == "İstanbul")
+
+    // Also in the guide about plates.
+    #expect(plate?.province == PostalCode("34000")?.province)
 
     let province = Province(plateCode: 34)
     #expect(province?.name == "İstanbul")
