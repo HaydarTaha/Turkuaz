@@ -50,6 +50,20 @@ Each type can only be created from a valid value, so once you have a `TCKN` you 
 | Provinces and districts | `Province` | [Sources](Docs/DATA_SOURCES.md#districts) |
 | Turkish upper and lower case, search | `String` methods | [Turkish text](Sources/Turkuaz/Turkuaz.docc/TurkishText.md) |
 
+## Say what is wrong
+
+From version 0.3.0, `init(validating:)` tells you why a value isn't valid. It accepts the same values as the examples above.
+
+```swift
+do {
+    _ = try TCKN(validating: "1000000014")
+} catch {
+    print(error)                    // invalidLength
+}
+```
+
+The error never contains the value. [Telling people what is wrong](Sources/Turkuaz/Turkuaz.docc/ValidationErrors.md) lists the reasons for each type.
+
 ## Install
 
 In Xcode, choose File > Add Package Dependencies and paste `https://github.com/HaydarTaha/Turkuaz`.
@@ -78,7 +92,7 @@ Open `Example/TurkuazExample.xcodeproj` and run it. Type into any field to see w
 
 ## Personal data
 
-Printing a `TCKN` or a `TurkishIBAN` shows a masked value such as `100********`, so they don't end up in your logs by accident. Use `rawValue` when you need the whole thing. Encoding also writes the whole value.
+Printing a `TCKN` or a `TurkishIBAN` shows a masked value such as `100********`, so they don't end up in your logs by accident. Use `rawValue` when you need the whole thing. Encoding also writes the whole value. From version 0.3.0, the error for a value that fails to decode doesn't contain it.
 
 Everything runs on the device. Turkuaz never uses the network.
 

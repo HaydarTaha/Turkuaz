@@ -62,6 +62,18 @@ struct IdentityField: View {
 }
 ```
 
+0.3.0 sürümünden itibaren `init(validating:)` değerin neden geçersiz olduğunu da söyler. Hata, girilen değeri içermez.
+
+```swift
+do {
+    _ = try TCKN(validating: "1000000014")
+} catch {
+    print(error)         // invalidLength
+}
+```
+
+Her tipin verebileceği hatalar [şu sayfada](Sources/Turkuaz/Turkuaz.docc/ValidationErrors.md) (İngilizce).
+
 ## IBAN doğrulama
 
 ```swift

@@ -20,6 +20,11 @@ import Turkuaz
         #expect(VKN("1234567890")?.description == "1234567890")
     }
 
+    @Test func validationErrors() {
+        #expect(throws: ValidationError.invalidLength) { try TCKN(validating: "1000000014") }
+        #expect("\(ValidationError.invalidLength)" == "invalidLength")
+    }
+
     @Test func decoding() throws {
         struct Customer: Codable {
             var id: TCKN

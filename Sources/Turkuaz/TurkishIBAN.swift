@@ -5,29 +5,41 @@ public struct TurkishIBAN: RawRepresentable, Hashable, Codable, Sendable, Custom
     /// All 26 characters, starting with `TR` and without spaces.
     public let rawValue: String
 
-    public init?(rawValue: String) {
-        let characters = rawValue
+    /// Accepts the same values as `init(rawValue:)`, but says what is wrong with the others.
+    public init(validating text: String) throws(ValidationError) {
+        let characters = text
             .filter { $0 != " " && $0 != "\u{A0}" }
             .map { $0.isASCII ? Character($0.uppercased()) : $0 }
         // Digits stand for themselves and letters count up from A = 10, as ISO 13616 asks.
         let values = characters.compactMap { $0.ibanValue }
+        guard values.count == characters.count else { throw .invalidCharacters }
+        guard characters.count < 2 || characters.starts(with: "TR") else { throw .invalidPrefix }
+        guard characters.count == 26 else { throw .invalidLength }
         // The central bank allows letters, but only in the country code and the 16 character account number.
-        guard characters.count == 26, values.count == 26, characters.starts(with: "TR"),
-              values[2..<10].allSatisfy({ $0 < 10 }),
-              // The digit after the bank code is reserved, and the central bank sets it to zero in every IBAN.
-              values[9] == 0,
-              // The check digits are 98 minus a remainder of 0 to 96, so they are never 00, 01 or 99.
-              // Those three would pass the check below, because they leave the same remainder as 97, 98 and 02.
-              (2...98).contains(values[2] * 10 + values[3])
-        else { return nil }
+        guard values[2..<10].allSatisfy({ $0 < 10 }) else { throw .invalidCharacters }
+        // The digit after the bank code is reserved, and the central bank sets it to zero in every IBAN.
+        guard values[9] == 0 else { throw .invalidFormat }
+        // The check digits are 98 minus a remainder of 0 to 96, so they are never 00, 01 or 99.
+        // Those three would pass the check below, because they leave the same remainder as 97, 98 and 02.
+        guard (2...98).contains(values[2] * 10 + values[3]) else { throw .invalidChecksum }
         // The country code and check digits move to the end before the remainder is taken.
         let remainder = (values[4...] + values[..<4]).reduce(0) { ($0 * ($1 < 10 ? 10 : 100) + $1) % 97 }
-        guard remainder == 1 else { return nil }
+        guard remainder == 1 else { throw .invalidChecksum }
         self.rawValue = String(characters)
+    }
+
+    public init?(rawValue: String) {
+        guard let value = try? Self(validating: rawValue) else { return nil }
+        self = value
     }
 
     public init?(_ text: String) {
         self.init(rawValue: text)
+    }
+
+    /// Decodes a string. The error for an invalid one doesn't contain it.
+    public init(from decoder: any Decoder) throws {
+        self = try decodeValidated(from: decoder) { try Self(validating: $0) }
     }
 
     /// The five digits that identify the bank, for example `00061`.
