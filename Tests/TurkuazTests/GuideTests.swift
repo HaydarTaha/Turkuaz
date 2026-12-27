@@ -21,6 +21,16 @@ import Turkuaz
         #expect(VKN("1234567890")?.masked == "123*******")
     }
 
+    @Test func districts() throws {
+        let istanbul = try #require(Province(plateCode: 34))
+        #expect(Province.all[33] == istanbul)
+        #expect(District.all(in: istanbul).count == 39)
+        #expect(District(name: "kadikoy", in: istanbul)?.description == "Kadıköy/İstanbul")
+        #expect(District(name: "Çankaya", in: istanbul) == nil)
+        #expect(District.all(named: "Ereğli").map(\.description) == ["Ereğli/Konya", "Ereğli/Zonguldak"])
+        #expect(try JSONDecoder().decode(District.self, from: Data(#"{"province": 34, "name": "Kadıköy"}"#.utf8)).name == "Kadıköy")
+    }
+
     @Test func validationErrors() {
         #expect(throws: ValidationError.invalidLength) { try TCKN(validating: "1000000014") }
         #expect("\(ValidationError.invalidLength)" == "invalidLength")

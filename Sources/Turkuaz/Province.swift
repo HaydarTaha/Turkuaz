@@ -44,7 +44,7 @@ public struct Province: RawRepresentable, Hashable, Codable, Sendable, CustomStr
     /// The names of the districts, in the order of the Turkish alphabet.
     ///
     /// In the 51 provinces without a metropolitan municipality, the central district is called `Merkez`.
-    /// Some names, such as `Merkez` and `Ereğli`, are in more than one province.
+    /// Some names, such as `Merkez` and `Ereğli`, are in more than one province. Use ``District`` when you need to tell them apart.
     public var districts: [String] { Self.districtNames[rawValue - 1] }
 
     public var description: String { name }
