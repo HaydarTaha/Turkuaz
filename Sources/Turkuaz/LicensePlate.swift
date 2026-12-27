@@ -16,7 +16,8 @@ public struct LicensePlate: RawRepresentable, Hashable, Codable, Sendable, Custo
 
     /// Accepts the same values as `init(rawValue:)`, but says what is wrong with the others.
     public init(validating text: String) throws(ValidationError) {
-        let compact = text.filter { $0 != " " && $0 != "\u{A0}" && $0 != "-" }
+        let compact = text.trimmed.filter { $0 != " " && $0 != "\u{A0}" && $0 != "-" }
+        guard !compact.isEmpty else { throw .invalidLength }
         // Plates have a plain I and never İ. Turkish keyboards make it easy to type either, so both are read as I.
         let characters = compact.map { $0 == "ı" || $0 == "İ" ? "I" : Character($0.isASCII ? $0.uppercased() : String($0)) }
 
@@ -62,7 +63,7 @@ public struct LicensePlate: RawRepresentable, Hashable, Codable, Sendable, Custo
     /// The plate as it's printed, for example `34 ABC 123`.
     public var formatted: String { "\(rawValue.prefix(2)) \(letters) \(number)" }
 
-    /// The same as `formatted`.
+    /// The same as `formatted`, so printing shows the whole plate.
     public var description: String { formatted }
 
     /// How many digits can follow one, two or three letters.

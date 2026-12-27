@@ -80,7 +80,22 @@ The language institute asks for joined numbers on cheques and other commercial p
 
 ### What is stored
 
-An amount is stored as its whole number of kuruş: 1.250,50 lira is `125050`. If a server sends lira, convert it when you read it:
+An amount is stored as its whole number of kuruş: 1.250,50 lira is `125050`.
+
+**Don't decode a ``TurkishMoney`` from a server that sends lira.** A whole number is always read as kuruş, so the amount becomes 100 times too small. You only get an error when there are kuruş after the dot:
+
+```swift
+import Foundation
+
+func amounts(in json: String) throws -> [TurkishMoney] {
+    try JSONDecoder().decode([TurkishMoney].self, from: Data(json.utf8))
+}
+
+try amounts(in: "[1250.00]")    // ₺12,50, not ₺1.250,00
+try amounts(in: "[1250.50]")    // throws
+```
+
+Convert the lira yourself instead:
 
 ```swift
 import Foundation

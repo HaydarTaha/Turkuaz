@@ -1,12 +1,65 @@
 # Moving to a newer version
 
-- **To 0.7.0, from any older version:** `province` of a licence plate has another type. Read the next part.
-- **From 0.7.0 to 1.0.0-rc.1:** the code is the same, so nothing changes. [Release candidates](VERSIONING.md#release-candidates) shows how to install it.
+- **To 0.8.0, from any older version:** a printed phone number or tax number now has stars in it. **The compiler doesn't tell you.** Read the next part before you update.
+- **From 1.0.0-rc.1:** it's the same code as 0.7.0, so the next part is for you too. Change the line to `from: "0.8.0"` yourself, because 1.0.0-rc.1 counts as the higher version.
+- **From 0.6.1 or older:** `province` of a licence plate has another type as well.
 - **From 0.2.1 or older:** some saved values no longer open, and decoding errors have another text. Read the rest too.
+
+## From 0.7.0 or older to 0.8.0
+
+Printing a `PhoneNumber` or a `VKN` shows `masked`, as `TCKN` and `TurkishIBAN` always did. This is so that they don't end up in logs. It also changes every text that you build from the value:
+
+| Old | Before | Now | Write this |
+| --- | --- | --- | --- |
+| `"\(phone)"`, `Text("\(phone)")` | `0532 123 45 67` | `0532 *** ** 67` | `phone.formatted`, `Text(phone.formatted)` |
+| `"\(vkn)"`, `Text("\(vkn)")` | `1234567890` | `123*******` | `vkn.rawValue`, `Text(vkn.rawValue)` |
+| `phone.description`, `String(describing: phone)` | `0532 123 45 67` | `0532 *** ** 67` | `phone.formatted` |
+| `vkn.description`, `String(describing: vkn)` | `1234567890` | `123*******` | `vkn.rawValue` |
+
+`rawValue`, `formatted`, `internationalFormatted`, `e164`, `masked`, comparing and encoding didn't change. Saved values open as before. A `LicensePlate` is still printed in full.
+
+### Worse than a wrong label
+
+Look for these first. They don't crash and give no error, but the number is lost or mixed up:
+
+| The printed value is used in | What happens now | Write this |
+| --- | --- | --- |
+| A link: `URL(string: "tel:\(phone)")` | The link has stars in it instead of the number | `phone.e164` |
+| A request to a server, or a query such as `?vkn=\(vkn)` | The server gets `123*******` | `vkn.rawValue`, `phone.e164` |
+| A file, a database or `UserDefaults` | The stars are saved, and the number can't be brought back | `rawValue`, or encode the value itself |
+| A dictionary key, a file name or an `id` | Different numbers get the same key, so one overwrites the other. Tax numbers with the same first three digits all become the same. Keys that were saved before are no longer found. | `rawValue`, or the value itself as the key |
+| A comparison: `"\(vkn)" == text` | It's never true for a whole number | `VKN(text) == vkn` |
+
+### Find them before you update
+
+What you should write instead already works in 0.3.0 and later, so you can change your code first and update after that.
+
+1. Add this to your app for a moment and build it. It works with the old version too, and gives a warning at each `"\(phone)"` and `"\(vkn)"` that makes a `String`. Add it to each of your modules that uses Turkuaz, and delete it when you are done.
+
+```swift
+extension DefaultStringInterpolation {
+    @available(*, deprecated, message: "Has stars in it since Turkuaz 0.8.0")
+    mutating func appendInterpolation(_ value: PhoneNumber) { appendInterpolation(value.masked) }
+
+    @available(*, deprecated, message: "Has stars in it since Turkuaz 0.8.0")
+    mutating func appendInterpolation(_ value: VKN) { appendInterpolation(value.masked) }
+}
+```
+
+2. That doesn't find everything. Search your project for `.description`, `String(describing:`, `String(reflecting:` and `Text("\(`, and for optional values and arrays inside `"\( )"`.
+3. Then look at the places where a number leaves your app: links, requests, files and keys.
+
+**You can get 0.8.0 without asking for it.** `from: "0.7.0"` allows every version below 1.0.0, so the next package update installs it. To wait, write `.upToNextMinor(from: "0.7.0")` instead.
+
+### Smaller changes
+
+- `kind` of a phone number that starts with 570 to 575 is `nonGeographic`. If you only accept `mobile`, these are now refused. They belong to machines.
+- An empty licence plate throws `invalidLength` instead of `invalidFormat`.
+- Some text that was refused is now accepted: line breaks around a value, `+90 (0312) 345 67 89` and `(+90 312) 345 67 89`.
 
 ## From 0.6.1 or older to 0.7.0
 
-`LicensePlate.province` was the name of the province, and is now a `Province`, as in `PostalCode`, `District` and `TurkishAddress`. It's the only change that can break your code. Saved plates aren't affected, and are still stored as one string such as `34ABC123`.
+`LicensePlate.province` was the name of the province, and is now a `Province`, as in `PostalCode`, `District` and `TurkishAddress`. Saved plates aren't affected, and are still stored as one string such as `34ABC123`.
 
 | Old | New |
 | --- | --- |
@@ -47,7 +100,7 @@ Code that sends events to an analytics service often looks like the last three. 
 ## Change the version
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.7.0")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.8.0")
 ```
 
 While the version starts with 0, Swift Package Manager treats `from: "0.2.1"` as "0.2.1 or later, but below 1.0.0". You may already have a newer version without having changed anything. `Package.resolved` shows which one.
@@ -65,7 +118,7 @@ Older versions accepted a few values that can't be real. If your app saved one o
 
 Everything else still opens and is written back the same way. Nothing saved by 0.3.0 or later is refused.
 
-**How we know:** on 27 December 2026 we gave the same 24,306 made up inputs, valid and invalid, to each of the ten released versions, up to 0.6.1, and let each one save what it accepted. Then we opened all of it with the code of 0.7.0. Only the four kinds in the table failed. `MigrationTests.swift` keeps an example of each.
+**How we know:** on 27 December 2026 we gave the same 24,306 made up inputs, valid and invalid, to each of the eleven released versions, up to 0.7.0, and let each one save what it accepted. Then we opened all of it with the code of 0.8.0. Only the four kinds in the table failed. `MigrationTests.swift` keeps an example of each.
 
 ## What to do with them
 
@@ -102,7 +155,7 @@ The [changelog](../CHANGELOG.md) has everything. The parts that replace code you
 | You have | You can use | From |
 | --- | --- | --- |
 | Your own guess about why a value is wrong | `init(validating:)` | 0.3.0 |
-| Your own masking of tax and phone numbers | `masked` | 0.3.0 |
+| Your own masking of tax and phone numbers | `masked`, which is also what printing shows since 0.8.0 | 0.3.0 |
 | A province and a district name kept apart | `District` | 0.4.0 |
 | An amount in a `Double` | `TurkishMoney` | 0.5.0 |
 | A list of holidays | `TurkishCalendar` | 0.6.0 |

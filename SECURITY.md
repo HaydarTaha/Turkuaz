@@ -9,7 +9,7 @@ Never include real personal data, such as someone's identity number or IBAN. A m
 Things worth reporting privately:
 
 - A value that crashes or freezes an app, especially one that can come from a server or a form.
-- A whole identity number or IBAN showing up in an error message, or when a `TCKN` or `TurkishIBAN` is printed.
+- A whole identity number, tax number, IBAN or phone number showing up in an error message, or when a `TCKN`, `VKN`, `TurkishIBAN` or `PhoneNumber` is printed.
 
 A valid value that is rejected, or an invalid one that is accepted, can be a normal issue.
 

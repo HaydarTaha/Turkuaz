@@ -7,7 +7,7 @@ public struct TCKN: RawRepresentable, Hashable, Codable, Sendable, CustomStringC
 
     /// Accepts the same values as `init(rawValue:)`, but says what is wrong with the others.
     public init(validating text: String) throws(ValidationError) {
-        guard let digits = digits(in: text) else { throw .invalidCharacters }
+        guard let digits = digits(in: text.trimmed) else { throw .invalidCharacters }
         guard digits.count == 11 else { throw .invalidLength }
         guard digits[0] != 0 else { throw .invalidPrefix }
         let odd = digits[0] + digits[2] + digits[4] + digits[6] + digits[8]

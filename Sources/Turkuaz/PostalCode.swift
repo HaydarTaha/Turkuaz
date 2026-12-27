@@ -10,7 +10,7 @@ public struct PostalCode: RawRepresentable, Hashable, Codable, Sendable, CustomS
 
     /// Accepts the same values as `init(rawValue:)`, but says what is wrong with the others.
     public init(validating text: String) throws(ValidationError) {
-        guard let digits = digits(in: text) else { throw .invalidCharacters }
+        guard let digits = digits(in: text.trimmed) else { throw .invalidCharacters }
         guard digits.count == 5 else { throw .invalidLength }
         province = try Province(validating: digits[0] * 10 + digits[1])
         rawValue = digits.text

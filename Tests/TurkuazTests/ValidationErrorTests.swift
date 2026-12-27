@@ -39,7 +39,7 @@ import Turkuaz
 
     @Test(arguments: [
         ("34 ÇA 123", .invalidCharacters), ("34 AW 123", .invalidCharacters), ("82 AB 123", .unknownCode), ("00 AB 123", .unknownCode),
-        ("", .invalidFormat), ("3", .invalidFormat), ("34", .invalidFormat), ("3A AB 123", .invalidFormat), ("34 ABC 1234", .invalidFormat),
+        ("", .invalidLength), (" - ", .invalidLength), ("3", .invalidFormat), ("34", .invalidFormat), ("3A AB 123", .invalidFormat), ("34 ABC 1234", .invalidFormat),
         ("34 AB 12A", .invalidFormat), ("34 AB 000", .invalidFormat),
     ] as [(String, ValidationError)])
     func licensePlates(text: String, error: ValidationError) {
@@ -67,9 +67,61 @@ import Turkuaz
         #expect(throws: ValidationError.invalidCharacters) { try LicensePlate(validating: text) }
     }
 
+    /// Copied text often has these around it.
+    @Test(arguments: ["\n", "\r\n", " \n ", "\t", "\u{A0}", "\u{202F}", "\u{2028}"])
+    func spacesAndLineBreaksAroundAValue(space: String) throws {
+        func around(_ text: String) -> [String] { [text + space, space + text, space + text + space] }
+        for text in around("10000000146") { #expect(try TCKN(validating: text).rawValue == "10000000146") }
+        for text in around("1234567890") { #expect(try VKN(validating: text).rawValue == "1234567890") }
+        for text in around("TR330006100519786457841326") {
+            #expect(try TurkishIBAN(validating: text).rawValue == "TR330006100519786457841326")
+        }
+        for text in around("+90 532 123 45 67") + around("(0532) 123 45 67") {
+            #expect(try PhoneNumber(validating: text).rawValue == "5321234567")
+        }
+        for text in around("34 ABC 123") { #expect(try LicensePlate(validating: text).rawValue == "34ABC123") }
+        for text in around("34710") { #expect(try PostalCode(validating: text).rawValue == "34710") }
+        for text in around("1.250,50 TL") + around("₺1.250,50") { #expect(try TurkishMoney(validating: text).kurus == 125_050) }
+        for text in around("Kadıköy") { #expect(District(name: text, in: try Province(validating: 34)) != nil) }
+        for text in around("İstanbul") { #expect(Province(name: text)?.plateCode == 34) }
+        // A stored day has one way of writing it.
+        for text in around("2026-10-29") { #expect(TurkishDate(text) == nil) }
+    }
+
+    /// A line break in the middle can mean two values, so it stays an error.
+    @Test(arguments: ["\n", "\r\n", "\t"])
+    func lineBreaksInsideAValue(space: String) {
+        #expect(throws: ValidationError.invalidCharacters) { try TCKN(validating: "100000\(space)00146") }
+        #expect(throws: ValidationError.invalidCharacters) { try VKN(validating: "12345\(space)67890") }
+        #expect(throws: ValidationError.invalidCharacters) { try TurkishIBAN(validating: "TR3300061005\(space)19786457841326") }
+        #expect(throws: ValidationError.invalidCharacters) { try PhoneNumber(validating: "0532\(space)1234567") }
+        #expect(throws: ValidationError.invalidCharacters) { try LicensePlate(validating: "34\(space)ABC123") }
+        #expect(throws: ValidationError.invalidCharacters) { try PostalCode(validating: "34\(space)710") }
+        #expect(throws: ValidationError.invalidCharacters) { try TurkishMoney(validating: "1.250\(space)TL") }
+    }
+
+    @Test(arguments: ["", " ", "\n", " \r\n\t"])
+    func nothingToRead(text: String) {
+        #expect(throws: ValidationError.invalidLength) { try TCKN(validating: text) }
+        #expect(throws: ValidationError.invalidLength) { try VKN(validating: text) }
+        #expect(throws: ValidationError.invalidLength) { try TurkishIBAN(validating: text) }
+        #expect(throws: ValidationError.invalidLength) { try PhoneNumber(validating: text) }
+        #expect(throws: ValidationError.invalidLength) { try LicensePlate(validating: text) }
+        #expect(throws: ValidationError.invalidLength) { try PostalCode(validating: text) }
+        #expect(throws: ValidationError.invalidLength) { try TurkishMoney(validating: text) }
+    }
+
+    /// The accent belongs to the space, so this isn't only a space.
+    @Test func aSpaceWithAnAccentIsNoSpace() {
+        #expect(throws: ValidationError.invalidCharacters) { try TCKN(validating: "10000000146 \u{301}") }
+        #expect(throws: ValidationError.invalidCharacters) { try TCKN(validating: " \u{301}10000000146") }
+    }
+
     @Test func veryLongInputIsRejected() {
         let long = String(repeating: "9", count: 100_000)
         #expect(TCKN(long) == nil && VKN(long) == nil && TurkishIBAN("TR" + long) == nil && PhoneNumber(long) == nil && LicensePlate("34A" + long) == nil)
+        let spaces = String(repeating: "\n", count: 100_000)
+        #expect(TCKN(spaces + "1" + spaces) == nil && TCKN(spaces + "10000000146" + spaces) != nil)
     }
 }
 

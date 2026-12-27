@@ -13,7 +13,8 @@ What was really checked, and how. Building isn't the same as working, so the two
 | macOS | Tested | CI on every pull request with Xcode 26.6, and by hand on macOS 27.3 with Xcode 27.3 |
 | Linux | Tested | CI on every pull request, with Swift 6.0 and 6.4 |
 | iOS | Tested in a simulator | CI on every pull request, with iOS 26.5 on 27 December 2026. By hand with iOS 27.3 on the same day. |
-| iPhone, iPad and other devices | Only built | Nobody has run the tests on a real device. |
+| iPhone | Tested | By hand on an iPhone 16 Pro with iOS 27.2.1 on 27 December 2026, with version 1.0.0-rc.1 |
+| iPad and other devices | Only built | Nobody has run the tests on one. |
 | tvOS, watchOS, visionOS, Mac Catalyst | Only built | By hand on 27 December 2026 with Xcode 27.3, for simulators and devices |
 | Android, Wasm | Only built, an old version | [Swift Package Index](https://swiftpackageindex.com/HaydarTaha/Turkuaz/builds) built 0.1.2. We haven't tried a newer version. |
 | Windows | Not checked | |
@@ -43,7 +44,7 @@ Tried on 27 December 2026 with Xcode 27.3. The first three were new projects out
 | A Swift package for a command line app on macOS | 0.6.0 | Built and run |
 | A library that depends on Turkuaz, in the Swift 5 language mode, and an app that uses both | 0.6.0, 0.7.0 | Built and run. Both got the same copy of Turkuaz. |
 | An Xcode project for an iOS app, the example app with the package link changed to GitHub | 0.6.0, 0.7.0 | Built. 0.7.0 was also run in a simulator with iOS 27.3. |
-| The example app, with the code of 0.7.0 from this repository | 0.7.0 | Built and run in a simulator with iOS 27.3 |
+| The example app, with the code from this repository | 0.7.0, 0.8.0 | Built and run in a simulator with iOS 27.3 |
 
 CocoaPods and Carthage aren't supported.
 

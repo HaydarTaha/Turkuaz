@@ -15,6 +15,14 @@ extension Array where Element == Int {
 }
 
 extension String {
+    /// The text without the spaces and line breaks around it, which copied text often has. Those inside stay.
+    var trimmed: String {
+        // Not by character, because a space with an accent on top would count as a space.
+        var scalars = unicodeScalars.drop { $0.properties.isWhitespace }
+        while let last = scalars.last, last.properties.isWhitespace { scalars.removeLast() }
+        return String(scalars)
+    }
+
     /// Splits the text into groups of the given sizes, with a space between them.
     func grouped(_ sizes: [Int]) -> String {
         var rest = self[...]

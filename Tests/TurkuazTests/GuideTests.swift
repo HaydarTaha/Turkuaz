@@ -16,8 +16,7 @@ import Turkuaz
         #expect(VKN("123 456 7890")?.rawValue == "1234567890")
         #expect(VKN("1234567891") == nil)
         #expect(VKN("2222222222") == nil)
-        // Unlike an identity number, a tax number is printed in full.
-        #expect(VKN("1234567890")?.description == "1234567890")
+        #expect(VKN("1234567890")?.description == "123*******")
         #expect(VKN("1234567890")?.masked == "123*******")
     }
 
@@ -62,6 +61,13 @@ import Turkuaz
         let rate = try #require(Decimal(string: "0.175"))
         #expect(TurkishMoney(kurus: 9_999).multiplied(by: rate, rounding: .plain)?.formatted == "₺17,50")
         #expect(TurkishMoney(decimalValue: try #require(Decimal(string: "1250.50")))?.kurus == 125_050)
+        // A server that sends lira: the whole number is read as kuruş.
+        func amounts(in json: String) throws -> [TurkishMoney] { try JSONDecoder().decode([TurkishMoney].self, from: Data(json.utf8)) }
+        for json in ["[1250.00]", "[1250]"] {
+            let decoded = try amounts(in: json)
+            #expect(decoded.map(\.formatted) == ["₺12,50"])
+        }
+        #expect(throws: DecodingError.self) { try amounts(in: "[1250.50]") }
     }
 
     @Test func holidays() throws {
@@ -112,7 +118,7 @@ import Turkuaz
     }
 
     @Test func phoneNumbers() throws {
-        for text in ["5321234567", "0532 123 45 67", "+90 (532) 123 45 67", "00905321234567"] {
+        for text in ["5321234567", "0532 123 45 67", "+90 (532) 123 45 67", "+90 (0532) 123 45 67", "(+90 532) 123 45 67", "00905321234567"] {
             #expect(PhoneNumber(text)?.e164 == "+905321234567")
         }
         let phone = try #require(PhoneNumber("5321234567"))
@@ -121,6 +127,9 @@ import Turkuaz
         #expect(phone.kind == .mobile)
         #expect(PhoneNumber("0216 345 67 89")?.kind == .landline)
         #expect(PhoneNumber("0850 123 45 67")?.kind == .nonGeographic)
+        #expect(PhoneNumber("0570 123 45 67")?.kind == .nonGeographic)
+        let encoded = try JSONEncoder().encode([try #require(PhoneNumber("+905321234567"))])
+        #expect(String(decoding: encoded, as: UTF8.self) == #"["5321234567"]"#)
         #expect(PhoneNumber("0213 345 67 89") == nil)
         #expect(PhoneNumber("0823 123 45 67") == nil)
         #expect(PhoneNumber("+1 532 123 4567") == nil)
@@ -152,12 +161,12 @@ import Turkuaz
         #expect("kız".turkishSearchKey() == "kiz")
     }
 
-    /// What people see when a value is printed. Only some types hide a part of it.
+    /// What people see when a value is printed. The first four hide a part of it, and a plate doesn't.
     @Test func printing() {
         #expect(TCKN("10000000146")?.description == "100********")
         #expect(TurkishIBAN("TR330006100519786457841326")?.description == "TR33 **** 1326")
-        #expect(VKN("1234567890")?.description == "1234567890")
-        #expect(PhoneNumber("5321234567")?.description == "0532 123 45 67")
+        #expect(VKN("1234567890")?.description == "123*******")
+        #expect(PhoneNumber("5321234567")?.description == "0532 *** ** 67")
         #expect(LicensePlate("34ABC123")?.description == "34 ABC 123")
         #expect(Province(plateCode: 34)?.description == "İstanbul")
         #expect(PostalCode("34000")?.description == "34000")

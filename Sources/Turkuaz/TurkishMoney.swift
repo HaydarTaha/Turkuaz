@@ -43,6 +43,7 @@ public struct TurkishMoney: RawRepresentable, Hashable, Comparable, Codable, Sen
     ///
     /// A dot only separates groups of three digits, and a comma only comes before one or two decimals. Anything else throws
     /// `ValidationError.invalidFormat`, also `1.25` and `1,250.50`, because guessing could be wrong by a factor of 100.
+    /// An amount that is too large throws `ValidationError.invalidLength`.
     public init(validating text: String) throws(ValidationError) {
         self.init(kurus: try TurkishMoneyParser.kurus(in: text))
     }
@@ -206,7 +207,7 @@ private enum TurkishMoneyParser {
 
     static func kurus(in text: String) throws(ValidationError) -> Int64 {
         // "-" is on keyboards, and "−" is the real minus sign that some apps write.
-        var rest = text.map { $0 == "\u{2212}" ? "-" : $0.isASCII ? Character($0.uppercased()) : $0 }[...]
+        var rest = text.trimmed.map { $0 == "\u{2212}" ? "-" : $0.isASCII ? Character($0.uppercased()) : $0 }[...]
         guard rest.allSatisfy({ ($0.isASCII && $0.isWholeNumber) || spaces.contains($0) || "-.,₺TLRY".contains($0) }) else { throw .invalidCharacters }
         trim(&rest)
         let isNegative = rest.first == "-"

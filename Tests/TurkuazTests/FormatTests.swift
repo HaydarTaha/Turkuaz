@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import Turkuaz
 
@@ -89,6 +90,46 @@ import Testing
         #expect(PhoneNumber(text) == nil)
     }
 
+    /// The regulator writes its own number like the first one, and PTT like the last one but with a landline.
+    @Test(arguments: [
+        "+90 (0532) 123 45 67", "+90 (0) 532 123 45 67", "+90 0532 123 45 67", "+9005321234567", "90 (0532) 123 45 67", "9005321234567",
+        "0090 (0532) 123 45 67", "009005321234567", "(+90) 532 123 45 67", "(+90) 0532 123 45 67", "( +90 532 ) 123 45 67",
+        "(+90 532) 123 45 67",
+    ])
+    func acceptsAZeroAfterTheCountryCodeAndAPlusInParentheses(text: String) {
+        #expect(PhoneNumber(text)?.rawValue == "5321234567")
+        let landline = text.replacingOccurrences(of: "532", with: "312").replacingOccurrences(of: "123", with: "345")
+        #expect(PhoneNumber(landline)?.rawValue == "3123454567")
+    }
+
+    @Test(arguments: [
+        // A digit too few or too many, or a second zero.
+        ("+90 (0532) 123 45 6", .unknownCode), ("+90 (0532) 123 45 678", .invalidLength), ("+90 00532 123 45 67", .invalidLength),
+        ("90 0532 123 45 678", .invalidLength), ("0090 0532 123 45 678", .invalidLength), ("(+90 532) 123 45 6", .invalidLength),
+        // The zero before the country code, and the country code twice.
+        ("0 90 532 123 45 67", .invalidLength), ("+90 90 532 123 45 67", .invalidLength), ("+0090 532 123 45 67", .invalidPrefix),
+        // Other countries, also with a zero after their code.
+        ("(+1 532) 123 45 67", .invalidPrefix), ("(+49) 0532 1234567", .invalidPrefix), ("+(1) 532 123 45 67", .invalidPrefix),
+        // A plus anywhere else.
+        ("0(+90 532) 123 45 67", .invalidCharacters), ("(+90 +532) 123 45 67", .invalidCharacters), ("(++90 532) 123 45 67", .invalidCharacters),
+        ("-+90 532 123 45 67", .invalidCharacters), ("532 123 45 67 (+90)", .invalidCharacters),
+        // The other rules still count.
+        ("+90 (0213) 345 67 89", .unknownCode), ("(+90 212) 145 67 89", .invalidFormat), ("+90 (0632) 123 45 67", .unknownCode),
+        ("(+", .invalidPrefix), ("(", .invalidLength),
+    ] as [(String, ValidationError)])
+    func refusesWrongCountryCodesAndZeros(text: String, error: ValidationError) {
+        #expect(throws: error) { try PhoneNumber(validating: text) }
+    }
+
+    /// 900 is a code of its own, so 90 and a 0 can only be read as a prefix when there are 13 digits.
+    @Test func numbersThatStartWith900() {
+        #expect(PhoneNumber("900 123 45 67")?.formatted == "0900 123 45 67")
+        #expect(PhoneNumber("0900 123 45 67")?.formatted == "0900 123 45 67")
+        #expect(PhoneNumber("+90 (0900) 123 45 67")?.formatted == "0900 123 45 67")
+        #expect(PhoneNumber("900 123 45 678") == nil)
+        #expect(PhoneNumber("900 123 45 67 89") == nil)
+    }
+
     /// The codes BTK's numbering plan lists, and no others.
     @Test func acceptsOnlyTheListedNonGeographicCodes() {
         let accepted = (800...999).filter { PhoneNumber("\($0)1234567") != nil }
@@ -104,8 +145,7 @@ import Testing
         #expect(number.internationalFormatted == "+90 532 123 45 67")
         #expect(number.e164 == "+905321234567")
         #expect(number.masked == "0532 *** ** 67")
-        // Printed in full, unlike an identity number or an IBAN.
-        #expect(number.description == "0532 123 45 67")
+        #expect(number.description == "0532 *** ** 67")
     }
 
     @Test func keepsAPrefixThatIsPartOfTheNumber() {
@@ -126,6 +166,13 @@ import Testing
         #expect(PhoneNumber("0512 123 45 67")?.kind == .nonGeographic)
         #expect(PhoneNumber("0592 123 45 67")?.kind == .nonGeographic)
         #expect(PhoneNumber("0850 123 45 67")?.kind == .nonGeographic)
+    }
+
+    /// 512, 570 to 575 and 594 are in BTK's plan, and 592 is in the regulation.
+    @Test func codesThatStartWith5ButArentMobile() {
+        let codes = (500...599).filter { PhoneNumber("\($0)1234567")?.kind == .nonGeographic }
+        #expect(codes == [512, 570, 571, 572, 573, 574, 575, 592, 594])
+        #expect((500...599).allSatisfy { PhoneNumber("\($0)1234567") != nil })
     }
 }
 
