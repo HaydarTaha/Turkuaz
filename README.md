@@ -57,7 +57,7 @@ In Xcode, choose File > Add Package Dependencies and paste `https://github.com/H
 Or add it to the dependencies in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.1.2")
+.package(url: "https://github.com/HaydarTaha/Turkuaz", from: "0.2.0")
 ```
 
 and to your target:
