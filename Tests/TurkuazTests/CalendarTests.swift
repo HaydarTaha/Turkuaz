@@ -94,7 +94,7 @@ private func moment(_ text: String) throws -> Date {
         #expect(TurkishDate(try moment("2026-10-28T21:00:00Z")) == day("2026-10-29"))
         #expect(TurkishDate(try moment("2026-10-29T20:59:59Z")) == day("2026-10-29"))
         #expect(TurkishDate(try moment("2026-12-31T21:00:00Z")) == day("2027-01-01"))
-        #expect(day("2026-10-29").startOfDay == (try moment("2026-10-28T21:00:00Z")))
+        #expect(try moment("2026-10-28T21:00:00Z") == day("2026-10-29").startOfDay)
         // In winter, until 2016, Turkey was two hours ahead.
         #expect(TurkishDate(try moment("2015-01-15T21:59:59Z")) == day("2015-01-15"))
         #expect(TurkishDate(try moment("2015-01-15T22:00:00Z")) == day("2015-01-16"))
