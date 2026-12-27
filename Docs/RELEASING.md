@@ -19,6 +19,17 @@
 
 - [ ] Create the tag and the GitHub release from `main`, with the changelog text. Never move a tag that is already out.
 
+## Release candidates
+
+The list above applies, with these differences:
+
+- [ ] The tag has a hyphen and a number, such as `1.0.0-rc.1`. If something has to be fixed, the next one is `1.0.0-rc.2`.
+- [ ] The install line in both README files stays at the last normal version. Only the part about trying it early names the candidate.
+- [ ] On GitHub, the release is marked as a prerelease and not as "Latest": `gh release create 1.0.0-rc.1 --prerelease --latest=false`. Check that the last normal version still is.
+- [ ] A new project can install it with `exact:`, and a project with `from:` and the last normal version doesn't get it.
+
+For the final version, remove the part about trying it early, and change the install line. People with `from: "0.7.0"` don't get 1.0.0 by themselves, so the release notes have to say it.
+
 ## After
 
 - [ ] A new project can install the version and run an example.

@@ -2,7 +2,11 @@
 
 Bug reports and corrections are welcome, in English or Turkish. For anything bigger than a fix, please open an issue first, so we can agree on it before you spend time on it.
 
-**Never post real personal data**, such as someone's identity number, IBAN, phone number or plate. Use made up values, like the ones in the tests.
+**Never post real personal data**, such as someone's identity number, IBAN, phone number, plate or address. Use made up values, like the ones in the tests.
+
+## Tell us how it went
+
+If you tried Turkuaz in a project, [this form](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml) asks which version, platform and types you used, and what was unclear. It helps just as much to hear that everything worked. For a value that gives a wrong result, use the [form for a wrong result](https://github.com/HaydarTaha/Turkuaz/issues/new?template=wrong_result.yml).
 
 ## Make a change
 

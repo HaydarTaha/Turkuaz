@@ -24,6 +24,16 @@ Sonra hedefinize (target) ekleyin:
 
 En az iOS 15, macOS 12, tvOS 15, watchOS 8 veya visionOS 1 ve Xcode 16 gerekir.
 
+### 1.0'ı erken deneyin
+
+1.0.0-rc.1 bir sürüm adayıdır. Kodu 0.7.0 ile aynıdır, yani yalnızca 1.0'ı denemeye yardım etmek isterseniz gerekir. Tam olarak bu sürümü istemeniz gerekir:
+
+```swift
+.package(url: "https://github.com/HaydarTaha/Turkuaz", exact: "1.0.0-rc.1")
+```
+
+`exact` kendiliğinden güncellenmez, bu yüzden denemeniz bitince satırı eski hâline getirin. Sonucu [bu formdan](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml) Türkçe olarak yazabilirsiniz. Lütfen gerçek kişilere ait numara veya adres paylaşmayın.
+
 ## TC kimlik ve vergi numarası doğrulama
 
 ```swift

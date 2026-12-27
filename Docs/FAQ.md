@@ -42,10 +42,11 @@ No. It has no network code, no tracking and no dependencies.
 
 ### Which version should I use?
 
-The latest. Only that one gets fixes. [Versions and promises](VERSIONING.md) says what can change, and [Moving to a newer version](MIGRATION.md) helps with an old one.
+The latest one without a hyphen. Only that one gets fixes. A version such as `1.0.0-rc.1` is for [trying the next one](VERSIONING.md#release-candidates). [Versions and promises](VERSIONING.md) says what can change, and [Moving to a newer version](MIGRATION.md) helps with an old one.
 
 ## Get help
 
+- **You tried it and want to say how it went:** use [this form](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml).
 - **A question, a bug or an idea:** [open an issue](https://github.com/HaydarTaha/Turkuaz/issues/new/choose), in English or Turkish.
 - **A crash, or personal data that shows up where it shouldn't:** use the [private form](../SECURITY.md) instead.
 
