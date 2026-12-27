@@ -105,7 +105,7 @@ import Turkuaz
         #expect(split(TurkishMoney(kurus: 2), into: 5).map(\.kurus) == [1, 1, 0, 0, 0])
         #expect(split(TurkishMoney(kurus: 5), into: 0).isEmpty && split(TurkishMoney(kurus: 5), into: -3).isEmpty && split(.zero, into: .min).isEmpty)
 
-        let totals = Array(-60...60) + [Int64.min, .min + 1, .max - 1, .max]
+        let totals: [Int64] = Array(-60...60) + [.min, .min + 1, .max - 1, .max]
         for total in totals {
             for count in Array(1...13) + [1000] {
                 let parts = split(TurkishMoney(kurus: total), into: count).map(\.kurus)
