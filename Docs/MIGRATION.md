@@ -1,6 +1,7 @@
 # Moving to a newer version
 
 - **To 0.7.0, from any older version:** `province` of a licence plate has another type. Read the next part.
+- **From 0.7.0 to 1.0.0-rc.1:** the code is the same, so nothing changes. [Release candidates](VERSIONING.md#release-candidates) shows how to install it.
 - **From 0.2.1 or older:** some saved values no longer open, and decoding errors have another text. Read the rest too.
 
 ## From 0.6.1 or older to 0.7.0

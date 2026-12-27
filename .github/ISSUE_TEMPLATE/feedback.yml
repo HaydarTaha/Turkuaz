@@ -1,0 +1,39 @@
+name: Feedback after trying it
+description: You tried Turkuaz in a project. Tell us how it went, good or bad.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public. Please don't post a real identity number, IBAN, phone number, plate or address.** Use made up values. You don't have to name your app or company. Türkçe de yazabilirsiniz.
+  - type: input
+    id: version
+    attributes:
+      label: Turkuaz version
+      placeholder: 1.0.0-rc.1
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Where did you run it?
+      description: The system and its version, a device or a simulator, and the Xcode or Swift version.
+      placeholder: iPhone with iOS 27.3, Xcode 27.3
+    validations:
+      required: true
+  - type: input
+    id: types
+    attributes:
+      label: Which types did you use?
+      placeholder: TCKN, TurkishIBAN, District
+  - type: textarea
+    id: result
+    attributes:
+      label: What worked, and what didn't?
+      description: If a value gave a wrong result, the form for a wrong result is the better place.
+    validations:
+      required: true
+  - type: textarea
+    id: unclear
+    attributes:
+      label: What was unclear or missing?
+      description: For example a name, a guide, or something you had to look up in the code.

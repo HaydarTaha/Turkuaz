@@ -1,10 +1,38 @@
 # Changelog
 
-Versions follow [semantic versioning](https://semver.org). Before 1.0, a breaking change goes into a new minor version. A rule that becomes stricter because the old one was wrong goes into a patch, and is listed here.
+Versions follow [semantic versioning](https://semver.org). Before 1.0, a breaking change goes into a new minor version. A rule that becomes stricter because the old one was wrong goes into a patch, and is listed here. [Versions and promises](Docs/VERSIONING.md) says what changes with 1.0.
 
 ## Unreleased
 
 Nothing yet.
+
+## 1.0.0-rc.1 - 2026-12-27
+
+A release candidate, so that people can try 1.0 before it's final. The code of the library is the same as in 0.7.0. If nobody finds a bug, 1.0.0 will have the same code too.
+
+Swift Package Manager doesn't install it by itself. [Trying a release candidate](Docs/VERSIONING.md#release-candidates) shows how to ask for it.
+
+### What 1.0 will promise
+
+- Code that compiles with 1.0.0 keeps compiling with every 1.x version. The one exception is a `switch` that lists every `TurkishMoney.Style`.
+- Values saved by 1.0.0 keep the form they are stored in.
+- `ValidationError` gets no new cases in 1.x.
+- A rule that becomes stricter goes into a minor version, with a note about the saved values that no longer open.
+
+[Versions and promises](Docs/VERSIONING.md) has the details and the known risks. Nobody outside the project has given feedback yet.
+
+### What to try
+
+- Update a project that uses an older version. [Moving to a newer version](Docs/MIGRATION.md) lists what can go wrong.
+- Open values that your app has already saved.
+- Run it on a real device, on tvOS, watchOS or visionOS, or on an old system such as iOS 15. We haven't.
+- Use it in a library that other projects depend on.
+
+Then [tell us how it went](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml), also if everything worked. Please use made up values only.
+
+### Added
+
+- A form for feedback.
 
 ## 0.7.0 - 2026-12-27
 

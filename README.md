@@ -110,7 +110,17 @@ Turkuaz needs iOS 15, macOS 12, tvOS 15, watchOS 8 or visionOS 1, and Xcode 16. 
 
 The tests also run on Linux. [Compatibility](Docs/COMPATIBILITY.md) lists what was tested and what was only built.
 
-The full [documentation](https://swiftpackageindex.com/HaydarTaha/Turkuaz/documentation/turkuaz) is on the Swift Package Index.
+The [documentation](https://swiftpackageindex.com/HaydarTaha/Turkuaz/documentation/turkuaz) is also on the Swift Package Index, but it can be for an older version. The guides linked above are always up to date.
+
+### Try 1.0 early
+
+1.0.0-rc.1 is a release candidate. It has the same code as 0.7.0, so you only need it if you want to help test 1.0. You have to ask for exactly this version:
+
+```swift
+.package(url: "https://github.com/HaydarTaha/Turkuaz", exact: "1.0.0-rc.1")
+```
+
+In Xcode, choose Exact Version and type `1.0.0-rc.1`. Change the line back when you are done, because `exact` never updates. [Release candidates](Docs/VERSIONING.md#release-candidates) has more, and [this form](https://github.com/HaydarTaha/Turkuaz/issues/new?template=feedback.yml) is the place to tell us how it went.
 
 ## Try it
 
