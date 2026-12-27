@@ -1,6 +1,6 @@
 /// Why a value isn't valid.
 ///
-/// It never contains the value itself, so it's safe to log. A version before 1.0 may add more cases. From 1.0 on, only a new major version can.
+/// It never contains the value itself, so it's safe to log. Only a new major version can add more cases.
 public enum ValidationError: Error, Hashable, Sendable {
     /// There is a character that can't be in this kind of value.
     case invalidCharacters

@@ -4,7 +4,7 @@ Where the dates in `TurkishCalendar` come from, why it works the way it does, an
 
 ## Fixed days
 
-They come from [law 2429](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2429.pdf) on national and public holidays, read on 27 December 2026. Its last change came into force on 29 October 2016 with [law 6752](https://www.resmigazete.gov.tr/eskiler/2016/10/20161029-3.htm), which added 15 July. The law also says how long the religious holidays are and that half days start at 13:00.
+They come from [law 2429](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2429.pdf) on national and public holidays, read on 28 December 2026. Its last change came into force on 29 October 2016 with [law 6752](https://www.resmigazete.gov.tr/eskiler/2016/10/20161029-3.htm), which added 15 July. The law also says how long the religious holidays are and that half days start at 13:00.
 
 All three covered years are after that change, so they have the same list. An earlier year would need its own: the first 15 July that was a holiday is the one in 2017, and the first 1 May the one in 2009.
 
